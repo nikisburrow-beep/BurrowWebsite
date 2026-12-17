@@ -33,7 +33,8 @@
     window.fd('form', { formId: FORM_ID, containerEl: '#' + el.id });
     // Swap the fallback out only once Flodesk has put a real form in.
     const ready = () => {
-      if (el.querySelector('input[type="email"]')) {
+      // Flodesk renders its email field as type="text", so look for its submit button.
+      if (el.querySelector('form button[type="submit"]')) {
         el.closest('.signup').classList.add('fd-ready');
         return true;
       }

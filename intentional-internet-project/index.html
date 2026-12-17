@@ -83,16 +83,18 @@ p{margin:0}
 /* Flodesk inline form, restyled to match. Flodesk renders its own markup inside the container. */
 .fd-wrap [class*="__title"],.fd-wrap [class*="__subtitle"],.fd-wrap [class*="__content"] > [class*="__title"]{display:none!important}
 .fd-wrap [class*="__container"],.fd-wrap form,.fd-wrap [class*="__form"]{background:transparent!important;padding:0!important;margin:0!important;max-width:none!important;width:100%!important;box-shadow:none!important}
-.fd-wrap [class*="__fields"]{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;margin:0 0 10px!important}
-.fd-wrap [class*="__field"]{margin:0!important;width:auto!important}
+.fd-wrap [class*="__content"]{display:block!important}
+.fd-wrap [class*="__fields"]{display:flex!important;gap:10px!important;margin:0 0 10px!important}
+.fd-wrap [class*="__field"]{margin:0!important;width:auto!important;flex:1 1 0!important;max-width:none!important}
 .fd-wrap input[type="text"],.fd-wrap input[type="email"]{width:100%!important;height:54px!important;padding:0 16px!important;font:16px var(--sans)!important;color:var(--ink)!important;background:#fff!important;border:1.5px solid var(--ink)!important;border-radius:2px!important;box-shadow:none!important}
-.fd-wrap [class*="__label"]{font:13px var(--sans)!important;color:#4a3f38!important}
+/* Flodesk floats its label inside the field as the placeholder */
+.fd-wrap [class*="__label"]{font:16px var(--sans)!important;color:#7a6f68!important;text-align:left!important;padding-left:16px!important}
+.fd-wrap input[type="text"]{text-align:left!important}
 .fd-wrap button[type="submit"],.fd-wrap [class*="__button"]{width:100%!important;height:56px!important;background:var(--blue)!important;color:#fff!important;font:600 16px var(--sans)!important;letter-spacing:.02em!important;text-transform:none!important;border:0!important;border-radius:2px!important;margin:0!important}
 .fd-wrap [class*="__footer"]{margin:0!important;padding:0!important}
 .fd-wrap [class*="__success"]{font:500 17px/1.5 var(--sans)!important;color:inherit!important}
 .dark .fd-wrap input{border-color:transparent!important}
-.dark .fd-wrap [class*="__label"]{color:var(--bone)!important}
-@media(max-width:480px){.fd-wrap [class*="__fields"]{grid-template-columns:1fr}}
+@media(max-width:480px){.fd-wrap [class*="__fields"]{flex-direction:column!important}}
 /* fallback form: shown until the Flodesk form renders, or if it never does (blocked script).
    It posts to the same Flodesk segment through our edge function. */
 .signup.fd-ready .fb{display:none}
