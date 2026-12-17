@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Intentional Internet Project</title>
+<meta name="description" content="A free 30-day experiment to rewire your relationship with social media + make 2027 the year you create more than you consume. Hosted by Xanthe Appleyard + Niki Dunagin, sponsored by Burrow.">
+<meta property="og:title" content="The Intentional Internet Project">
+<meta property="og:description" content="A free 30-day experiment to rewire your relationship with social media + make 2027 the year you create more than you consume (like, a lot more).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://burrow.world/intentional-internet-project">
+<meta property="og:image" content="https://burrow.world/intentional-internet-project/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://burrow.world/intentional-internet-project">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bone:#f3eee4;--paper:#faf7f1;--ink:#1c1714;--esp:#2a1d18;--brown:#3b160e;--blue:#2558b7;--sky:#cfe0f5;--pink:#efacab;--serif:"Libre Baskerville",Georgia,serif;--sans:Archivo,system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bone);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.12;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.hl{background:var(--pink);color:var(--ink);padding:.05em .25em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;background:var(--blue);color:#fff;font:600 16px/1 var(--sans);letter-spacing:.02em;text-decoration:none;border:0;border-radius:2px;cursor:pointer}
+.btn:hover{background:#1d469a}.btn:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.label{font:600 13px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.wordmark{font-family:Fraunces,Georgia,serif;font-weight:300;letter-spacing:-.01em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<style>
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:#2a1d18}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.5)}
+.hero-copy{position:relative;padding:28px 22px 40px;display:flex;flex-direction:column;gap:20px;width:100%;max-width:1180px;margin:0 auto}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:auto}
+.chip{display:inline-block;background:var(--bone);color:var(--ink);padding:7px 11px}
+.hero h1{font-size:clamp(40px,7vw,84px);line-height:1.02;max-width:12em}
+.hero .sub{font-size:clamp(18px,2vw,22px);line-height:1.5;max-width:32em}
+.dates{font:500 15px/1.45 var(--sans)}
+.dates b{font-weight:600}
+.hosts{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.4}
+.faces{display:flex;flex:none}.faces img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #fff}.faces img+img{margin-left:-12px}
+.hero-copy{min-height:100svh;justify-content:center;align-items:center;text-align:center;padding-top:90px!important}
+.hero h1,.hero .sub{margin-left:auto;margin-right:auto}
+.hero .signup{margin:0 auto}.hero .sub .hl{white-space:nowrap}.hero .fine{text-align:center}
+.hosts{justify-content:center;text-align:left}
+.hero .top{position:absolute;top:24px;left:22px;right:22px}
+@media(max-width:440px){.hero .chip{font-size:11px;padding:6px 9px}.hero .top{flex-wrap:nowrap}}
+@media(min-width:900px){.hero-copy{padding:56px 56px 64px}.hero .top{top:40px;left:56px;right:56px}}
+</style>
+<header class="hero dark" id="top">
+  <img src="/intentional-internet-project/hero.webp" alt="Two hands almost touching in soft screen light" fetchpriority="high">
+  <div class="hero-copy">
+    <div class="top"><span class="label chip d-chip">Free experience / January 2027</span><p class="count" data-count hidden><i aria-hidden="true"></i>Join <b data-count-n></b> already in</p><span class="wordmark" style="font-size:22px">burrow</span></div>
+    <h1>The Intentional Internet Project</h1>
+    <p class="sub">A free 30-day experiment to rewire your relationship with social media + make 2027 the year you create more than you consume <span class="hl">(like, A LOT more).</span></p>
+    <div class="signup">
+    <div class="fd-wrap" id="fd-form-6b18341063616a7c234cdd0e"></div><form class="fb" data-fb>
+      <label for="fn-a">First name</label><input id="fn-a" name="first" autocomplete="given-name" placeholder="First name" required>
+      <label for="em-a">Email address</label><input id="em-a" name="email" type="email" autocomplete="email" placeholder="Email address" required>
+      <button class="btn" type="submit">Join the project</button>
+    </form>
+    <p class="ok" data-ok>Cheers! Check your inbox.</p>
+    <p class="fine">It's free. No credit card needed.</p>
+  </div>
+    <p class="dates"><b>Pre-work starts December 21st</b> / Project begins January 4th</p>
+    <div class="hosts"><span class="faces"><img src="/intentional-internet-project/xanthe.webp" alt="Xanthe Appleyard"><img src="/intentional-internet-project/niki.webp" alt="Niki Dunagin"></span><span>Hosted by Xanthe Appleyard + Niki Dunagin<br>Sponsored by Burrow</span></div>
+  </div>
+</header>
+
+<!-- ===== FORM STYLES (Flodesk override + fallback) ===== -->
+<style>
+.signup{width:100%;max-width:560px}
+.signup .fd-wrap:empty{display:none}
+/* Flodesk inline form, restyled to match. Flodesk renders its own markup inside the container. */
+.fd-wrap [class*="__title"],.fd-wrap [class*="__subtitle"],.fd-wrap [class*="__content"] > [class*="__title"]{display:none!important}
+.fd-wrap [class*="__container"],.fd-wrap form,.fd-wrap [class*="__form"]{background:transparent!important;padding:0!important;margin:0!important;max-width:none!important;width:100%!important;box-shadow:none!important}
+.fd-wrap [class*="__fields"]{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;margin:0 0 10px!important}
+.fd-wrap [class*="__field"]{margin:0!important;width:auto!important}
+.fd-wrap input[type="text"],.fd-wrap input[type="email"]{width:100%!important;height:54px!important;padding:0 16px!important;font:16px var(--sans)!important;color:var(--ink)!important;background:#fff!important;border:1.5px solid var(--ink)!important;border-radius:2px!important;box-shadow:none!important}
+.fd-wrap [class*="__label"]{font:13px var(--sans)!important;color:#4a3f38!important}
+.fd-wrap button[type="submit"],.fd-wrap [class*="__button"]{width:100%!important;height:56px!important;background:var(--blue)!important;color:#fff!important;font:600 16px var(--sans)!important;letter-spacing:.02em!important;text-transform:none!important;border:0!important;border-radius:2px!important;margin:0!important}
+.fd-wrap [class*="__footer"]{margin:0!important;padding:0!important}
+.fd-wrap [class*="__success"]{font:500 17px/1.5 var(--sans)!important;color:inherit!important}
+.dark .fd-wrap input{border-color:transparent!important}
+.dark .fd-wrap [class*="__label"]{color:var(--bone)!important}
+@media(max-width:480px){.fd-wrap [class*="__fields"]{grid-template-columns:1fr}}
+/* fallback form: shown until the Flodesk form renders, or if it never does (blocked script).
+   It posts to the same Flodesk segment through our edge function. */
+.signup.fd-ready .fb{display:none}
+.fb .err{grid-column:1/-1;margin:0;font-size:14px;color:#ffd6d5}
+.fb button[disabled]{opacity:.7;cursor:progress}
+.fb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fb label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fb input{height:54px;padding:0 16px;font:16px var(--sans);color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:2px;width:100%}
+.dark .fb input{border-color:transparent}
+.fb .btn{grid-column:1/-1;width:100%;height:56px}
+.fine{margin-top:10px;font-size:14px;line-height:1.4}
+.count[hidden]{display:none!important}
+.count{display:inline-flex;align-items:center;gap:0;white-space:pre;background:var(--bone);color:var(--ink);padding:9px 16px;border-radius:999px;font-size:15px;line-height:1.2}
+.count b{font:700 19px/1 var(--sans)}
+.d-chip{display:none}
+@media(max-width:899px){.hero .count{padding:6px 12px;font-size:13px}.hero .count b{font-size:15px}.hero .count i{width:8px;height:8px;margin-right:8px}
+ .hero .hosts{flex-direction:column;gap:8px;text-align:center;font-size:14px}.hero .hosts .faces img{width:38px;height:38px}
+ .hero .signup{margin-bottom:24px}}
+@media(min-width:900px){.d-chip{display:inline-block}.hero .count{position:absolute;left:50%;top:calc(100svh - 40px - 37px - 28px);transform:translateX(-50%);z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.28)}}
+.count i{margin-right:10px;width:10px;height:10px;border-radius:50%;background:#e0706e;box-shadow:0 0 0 0 rgba(224,112,110,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(224,112,110,0)}100%{box-shadow:0 0 0 0 rgba(224,112,110,0)}}
+.ok{display:none;padding:18px;background:var(--pink);color:var(--ink);font-size:17px;line-height:1.5}
+@media(max-width:480px){.fb{grid-template-columns:1fr}}
+</style>
+
+<!-- ===== THE PROBLEM ===== -->
+<style>
+.q{background:var(--esp);color:var(--bone);padding:100px 0}
+.q .top{display:grid;gap:40px;align-items:start}
+.q h2{font-size:clamp(36px,5vw,64px);line-height:1.06}
+.q .aside{margin-top:16px;font:400 19px/1.4 var(--serif);opacity:.75}
+.q .body{margin-top:28px;font-size:18px;max-width:30em}
+.pl{list-style:none;margin:0;padding:0}
+.pl li{display:grid;grid-template-columns:22px 1fr;gap:14px;padding:20px 0;border-top:1px solid rgba(243,238,228,.3);font-size:18px;line-height:1.55}
+.pl li:last-child{border-bottom:1px solid rgba(243,238,228,.3)}
+.pl svg{margin-top:4px}
+.pl u{text-decoration-thickness:1.5px;text-underline-offset:3px}
+.q .end{margin-top:80px;text-align:center}
+.q .anti{font:400 clamp(22px,2.6vw,30px)/1.45 var(--serif);max-width:30em;margin:0 auto 32px}
+@media(min-width:900px){.q .top{grid-template-columns:1.05fr .95fr;column-gap:80px;align-items:center}.q .body{display:none}.q .end{margin-top:120px}}
+@media(max-width:600px){.q{padding:72px 0}.q .end{margin-top:56px}}
+</style>
+<section class="q">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2>How many hours of 2026 did you lose to the algorithm?</h2>
+        <p class="aside">(no judgement, btw)</p>
+        <p class="body">When we answered that question honestly, it icked us out, which is exactly why The Intentional Internet Project was born.</p>
+      </div>
+      <ul class="pl">
+        <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 6.3L19 8l-5.1 4.2L15.6 19 10 15.3 4.4 19l1.7-6.8L1 8l6.6-.7z" fill="#efacab"/></svg><span>When your saves folder is bursting with fun things to do in your city, but you spend most of your free time sitting on the couch <u>saving them.</u></span></li>
+        <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 6.3L19 8l-5.1 4.2L15.6 19 10 15.3 4.4 19l1.7-6.8L1 8l6.6-.7z" fill="#efacab"/></svg><span>When you can't remember a <u>single</u> quote from any of the books you read this year, but you've had that one TikTok sound stuck in your head for weeks.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l2.4 6.3L19 8l-5.1 4.2L15.6 19 10 15.3 4.4 19l1.7-6.8L1 8l6.6-.7z" fill="#efacab"/></svg><span>When you keep planning to start (the vlog series, the Substack, the podcast) but you've spent a suspicious amount of time absorbing other people's thoughts instead of pressing <u>publish</u> on your own.</span></li>
+      </ul>
+    </div>
+    <div class="end">
+      <p class="anti">The Intentional Internet Project is <span class="hl">an antidote to that:</span> an invitation to start the year reimagining the way we use the online space to support our creativity instead of stifling it.</p>
+      <a class="btn" href="#join">Yes please</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECT DETAILS ===== -->
+<style>
+.pd{padding:96px 0}
+.pd .grid{display:grid;gap:56px}
+.pd .stage{display:grid;gap:16px;align-content:start}
+.pd .when-l{display:inline-block;background:var(--blue);color:#fff;padding:7px 11px;justify-self:start}
+.pd h2{font-size:clamp(30px,3.6vw,42px)}
+.pd .stage p{font-size:18px;max-width:34em}
+.steps{list-style:none;margin:8px 0 0;padding:0;display:grid}
+.steps li{display:grid;grid-template-columns:1fr;gap:4px;padding:16px 0;border-top:1.5px solid var(--ink);font-size:17.5px}
+.steps li:last-child{border-bottom:1.5px solid var(--ink)}
+.steps b{font:600 14px/1.5 var(--sans);letter-spacing:.05em;text-transform:uppercase}
+.pd .go{margin-top:48px;text-align:center}
+@media(max-width:600px){.pd{padding:72px 0}.pd .grid{gap:48px}}
+.m-only{display:grid;gap:16px}.d-only{display:none!important}
+@media(min-width:900px){.m-steps{display:none!important}}
+@media(min-width:900px){.pd .grid{grid-template-columns:1fr 1fr;column-gap:72px}.m-only{display:none}.d-only{display:grid!important}}
+</style>
+<section class="pd" id="details">
+  <div class="wrap">
+    <div class="grid">
+      <div class="stage">
+        <span class="label when-l">[ Project details ] December 21</span>
+        <h2>The pre-work begins December 21st.</h2>
+        <div class="m-only">
+        <p>You'll be able to use the liminal what-day-is-it holiday break space to work on your first assignment: <span class="hl">building your 2026 thought archive.</span></p>
+        <p>We'll share prompts for you to compile the media that impacted you most, the conversations you want to revisit, the cultural moments that shaped you and the core memories you made (online and off). Combined with the experiment in January, this will become the foundation for your most original, inspired ideas come the new year.</p>
+        </div>
+        <ul class="steps d-only">
+          <li><b>Over the break</b><span>You'll be able to use the liminal what-day-is-it holiday break space to work on your first assignment: <span class="hl">building your 2026 thought archive.</span></span></li>
+          <li><b>The prompts</b><span>We'll share prompts for you to compile the media that impacted you most, the conversations you want to revisit, the cultural moments that shaped you and the core memories you made (online and off).</span></li>
+          <li><b>Why it matters</b><span>Combined with the experiment in January, this will become the foundation for your most original, inspired ideas come the new year.</span></li>
+        </ul>
+      </div>
+      <div class="stage">
+        <span class="label when-l">January 4</span>
+        <h2>On January 4th, the experiment begins.</h2>
+        <ul class="steps m-steps">
+          <li><b>To kick off</b><span>You'll be invited to make some commitments around your digital hygiene and social media boundaries as a whole, for the 30 days.</span></li>
+          <li><b>Each day</b><span>You'll be prompted to actually process something you came upon on the internet: whether it's a thread that made you think, a reel that made you giggle, a Pinterest quote that motivated you, or something more tangible like a mural that moved you or a quote from a magazine.</span></li>
+          <li><b>Every week</b><span>At the end of every week, we'll look back at what caught our attention and actually make a content piece out of it, strengthening the muscle of moving an idea from saved → shared.</span></li>
+          <li><b>We'll wrap up</b><span>With completely new patterns around how we consume content online, and a web of thoughts, ideas, and inspiration that we can continue to build throughout the rest of the year.</span></li>
+        </ul>
+        <ul class="steps d-only">
+          <li><b>To kick off</b><span>You'll be invited to make some commitments around your digital hygiene and social media boundaries as a whole, for the 30 days.</span></li>
+          <li><b>Each day + every week</b><span>You'll be prompted to actually process something you came upon on the internet: whether it's a thread that made you think, a reel that made you giggle, a Pinterest quote that motivated you, or something more tangible like a mural that moved you or a quote from a magazine. At the end of every week, we'll look back at what caught our attention and actually make a content piece out of it, strengthening the muscle of moving an idea from saved → shared.</span></li>
+          <li><b>We'll wrap up</b><span>With completely new patterns around how we consume content online, and a web of thoughts, ideas, and inspiration that we can continue to build throughout the rest of the year.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="go"><a class="btn" href="#join">I'm in</a></div>
+  </div>
+</section>
+
+<!-- ===== BAND ===== -->
+<style>.band{background:var(--blue);color:#fff;text-align:center;padding:22px;font:500 clamp(17px,2.2vw,22px)/1.3 var(--sans);letter-spacing:.04em;text-transform:uppercase}</style>
+<div class="band">Mindless scrolling → meaningful sharing</div>
+
+<!-- ===== BURROW ===== -->
+<style>
+.bw{background:var(--esp);color:var(--bone);padding:100px 0 110px}
+.bw .head{text-align:center;max-width:780px;margin:0 auto;display:grid;gap:22px}
+.bw h2{font-size:clamp(32px,5vw,56px)}
+.bw .lead{font:400 21px/1.55 var(--serif)}
+.bw p{font-size:18px}
+.shots{position:relative;margin:48px auto 0;aspect-ratio:1/0.92;max-width:520px}
+.shots img{position:absolute;width:80%;border-radius:6px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.shots img:nth-child(2){top:0;right:0}
+.shots img:nth-child(3){top:30%;left:0}
+.shots img:nth-child(1){bottom:0;right:4%;z-index:2}
+@media(min-width:800px){.shots{display:flex;gap:16px;max-width:1240px;aspect-ratio:auto;margin-top:60px}.shots img{position:static;width:auto;min-width:0}.shots img:nth-child(1){flex:2.1}.shots img:nth-child(2){flex:1.57}.shots img:nth-child(3){flex:1.9}}
+.tc{display:grid;column-gap:48px;row-gap:28px;margin:60px auto 44px;max-width:1000px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.tc div{border-top:1.5px solid var(--bone);padding-top:20px;font-size:18px}
+.tc b{display:block;font:400 26px/1.2 var(--serif);margin-bottom:12px}
+</style>
+<section class="bw">
+  <div class="wrap">
+    <div class="head">
+      <p class="label">Sponsored by <span class="wordmark" style="font-size:20px;text-transform:none;letter-spacing:0">burrow</span></p>
+      <h2>Burrow is the space to continue the thinking</h2>
+      <p class="lead">There is no feed and no algorithm choosing for you. Your saves, curiosities, and own thoughts come first, collide, and expand into something only you could ever create.</p>
+    </div>
+    <div class="shots">
+      <img src="/intentional-internet-project/burrow-home.webp" alt="Burrow home screen with loose thoughts and saved articles">
+      <img src="/intentional-internet-project/burrow-collection.webp" alt="A Burrow collection of saved writings">
+      <img src="/intentional-internet-project/burrow-map.webp" alt="A Burrow thought map linking notes about the internet">
+    </div>
+    <div class="tc">
+      <div><b>Your archive lives in Burrow</b>Your personal archive and daily experiments will all be hosted on Burrow <span class="hl">(your access will be free as a participant of this experience!)</span>.</div>
+      <div><b>Your people live in Circle</b>We'll be dropping all prompts and resources into a community on Circle, and you'll be able to connect with everyone else doing the project there, too!</div>
+    </div>
+    <div style="text-align:center"><a class="btn" href="#join">Join for freeee</a></div>
+  </div>
+</section>
+
+<!-- ===== HOSTS ===== -->
+<style>
+.hs{padding:100px 0}
+.hs h2{font-size:clamp(30px,4.4vw,50px);margin-bottom:8px}
+.hs .sub{font:600 14px var(--sans);letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.hs-d{display:none}
+@media(min-width:900px){.hs .hs-m{display:none}.hs .hs-d{display:block;margin-bottom:18px}.hs .po-line{max-width:none}}
+.hs .po-line{font:400 clamp(21px,2.4vw,26px)/1.4 var(--serif);max-width:24em;margin:0 auto 44px}
+.more-btn{display:none;margin-top:10px;min-height:44px;padding:0;background:none;border:0;font:600 15px var(--sans);color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:759px){.host .rest{display:none}.host.open .rest{display:inline}.more-btn{display:inline-block}.host.open .more-btn{display:none}.hs{padding:72px 0}.host{padding:32px 0}}
+.hs{text-align:center}
+.hs .two{display:grid;gap:0;max-width:1000px;margin:0 auto;text-align:left}
+.host{display:grid;grid-template-columns:1fr;gap:20px;align-items:start;padding:40px 0;border-top:1.5px solid var(--ink)}
+.host:last-child{border-bottom:1.5px solid var(--ink)}
+.host img{width:170px;aspect-ratio:4/5;object-fit:cover}
+.host h3{font-size:30px}
+.host .role{display:inline-block;margin:10px 0 18px;background:var(--pink);padding:4px 8px}
+.host .lead{font:400 21px/1.45 var(--serif);margin-bottom:12px}
+.host p{font-size:17px;line-height:1.65;max-width:38em}
+@media(min-width:760px){.host{grid-template-columns:240px 1fr;gap:44px;padding:48px 0}.host img{width:240px}}
+</style>
+<section class="hs">
+  <div class="wrap">
+    <h2 class="hs-m">Wait, who's "we"?</h2>
+    <p class="sub hs-m">Meet your hosts</p>
+    <h2 class="hs-d">Meet your hosts</h2>
+    <p class="po-line">We would both describe ourselves as passionately online.</p>
+    <div class="two">
+      <div class="host"><img src="/intentional-internet-project/xanthe.webp" alt="Xanthe Appleyard"><div><h3>Xanthe Appleyard</h3><span class="label role">Social media strategist</span><p class="lead">I, for better (and sometimes worse), am in love with the internet.</p><p>Ever since I could reach the keyboard, I've been finding ways to express myself digitally: first Neopets, then Xanga, then Tumblr.<span class="rest"> When Instagram was invented, I immediately inserted myself: managing for the local bakery in exchange for free biscotti, and then going back to college so I could start a career in it. Since then, I've helped thousands of creatives reclaim the internet as a playground for connection, blending work + play on their platforms to grow an invested community based on who they are, not just what they sell.</span></p><button class="more-btn" type="button">Read more</button></div></div>
+      <div class="host"><img src="/intentional-internet-project/niki.webp" alt="Niki Dunagin"><div><h3>Niki Dunagin</h3><span class="label role">Co-founder of Burrow</span><p class="lead">I've lived more years with an online presence than without.</p><p>I don't know an internet without community. I have always found my people around the world by creating online.<span class="rest"> For me, "this is cool to me" was always enough to build community. I still love consuming, creating, and connecting online, and I believe in bringing back the art of conversation to the online space. Burrow is my passion project turned tech platform to give people a quiet room on the internet where they can be the best of humanity: curious and creating, just for the sake of being curious and the desire to create.</span></p><button class="more-btn" type="button">Read more</button></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="band">Doom scroll → dream scroll</div>
+
+<!-- ===== FINAL CTA ===== -->
+<style>
+.fin{position:relative;color:#fff;padding:110px 0 90px;background:#123a7a}
+.fin>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.fin .wrap{position:relative;display:grid;gap:20px;justify-items:center;text-align:center}
+.fin h2{font-size:clamp(30px,4.8vw,54px);max-width:17em}
+.fin .signup{margin-top:10px}
+.foot{background:var(--esp);color:var(--bone);padding:28px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:14px}
+.foot a{color:var(--bone)}
+</style>
+<section class="fin dark" id="join">
+  <img src="/intentional-internet-project/join.webp" alt="">
+  <div class="wrap">
+    <p class="label">If you're ready to</p>
+    <h2>try a new approach to consuming content that will usher in your most creatively fulfilled year yet</h2>
+    <p style="font-size:18px">Drop your deets below (it's free!)</p>
+    <div class="signup">
+    <div class="fd-wrap" id="fd-form-6b18341063616a7c234cdd0e-b"></div><form class="fb" data-fb>
+      <label for="fn-b">First name</label><input id="fn-b" name="first" autocomplete="given-name" placeholder="First name" required>
+      <label for="em-b">Email address</label><input id="em-b" name="email" type="email" autocomplete="email" placeholder="Email address" required>
+      <button class="btn" type="submit">Join the project</button>
+    </form>
+    <p class="ok" data-ok>Cheers! Check your inbox.</p>
+    <p class="fine">It's free. No credit card needed.</p>
+  </div>
+    <p class="label" style="margin-top:6px">Pre-work starts December 21st / Project begins January 4th</p>
+  </div>
+</section>
+<footer class="foot"><span>Hosted by Xanthe Appleyard + Niki Dunagin · Sponsored by <span class="wordmark" style="font-size:17px">burrow</span></span><a href="#top">Back to top</a></footer>
+
+<!-- ===== STICKY MOBILE CTA ===== -->
+<style>
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--bone);border-top:1.5px solid var(--ink);display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .25s}
+.stick.on{transform:none}
+.stick p{font-size:14px;line-height:1.3;flex:1}
+.stick .btn{min-height:48px;padding:0 20px;flex:none}
+@media(min-width:900px){.stick{display:none}}
+</style>
+<div class="stick" id="stick" aria-hidden="true"><p><b>Free 30-day experiment</b><br>Starts Jan 4 · pre-work Dec 21</p><a class="btn" href="#join" tabindex="-1">Join free</a></div>
+
+<script src="/intentional-internet-project/page.js" defer></script>
+</body>
+</html>
