@@ -39,7 +39,11 @@ h1 em { font-size: 1.12em; line-height: .95; }
   radial-gradient(42% 45% at 27% 46%, #ff9f9ee6, #ffc3c299 45%, #ffc3c200 100%),
   radial-gradient(42% 45% at 73% 54%, #6f90d8e6, #a9bfea99 45%, #a9bfea00 100%); }
 .flood h2, .flood > p { position: relative; z-index: 1; }
-.web > svg path { stroke: #4e73c4; }
+/* Connection notes and lines, as the app draws them (ConnectionLine.tsx). */
+.web { height: 800px; } .web > svg path { stroke: rgb(111 93 82 / .45); stroke-width: 1.5; stroke-linecap: round; }
+.note { position: absolute; z-index: 1; width: 206px; translate: -50% -50%; padding: 12px 16px; border: 1.5px dashed #d4848b; border-radius: 10px; background: color-mix(in srgb, #d4848b 22%, #fdf8f3); box-shadow: 0 1px 4px rgb(138 63 44 / .08); color: #4a1525; font: italic 13px/1.55 var(--sans); }
+.n1 { top: 19%; } .n2 { top: 19%; } .n3 { top: 85%; } .n4 { top: 84%; }
+.p1 { left: 32%; top: 36%; } .p2 { left: 67%; top: 36%; } .p3 { left: 33%; top: 62.5%; } .p4 { left: 68%; top: 63%; }
 
 .tile { color: var(--grey); } .tile h3 { font-size: 29px; letter-spacing: -.03em; line-height: 1.12; } .tile p { font-size: 15px; }
 .sky, .sand, .rose { background: var(--soft); } .vis .bw { box-shadow: 0 24px 50px -30px rgb(59 22 14 / .5); }
@@ -60,4 +64,5 @@ h1 em { font-size: 1.12em; line-height: .95; }
 .last .mouth { background: radial-gradient(50% 50% at 50% 50%, #b5695a 0, #7d3a2c 40%, #55231a 72%, #3b160e 100%); }
 .huge { font-weight: 400; font-size: clamp(40px, 4.9vw, 72px); letter-spacing: -.045em; }
 footer small { font-family: var(--mono); }
-@media (max-width: 767px) { .screen::before { inset: -60px -30% -60px; } .flood { padding-top: 0; } .creed { padding-bottom: 30px; } h1 { font-size: 10vw; line-height: 1.05; } h1 em { font-size: 1.2em; } .chips { font-size: 15px; } .chips i { font-size: 14px; } .tile h3 { font-size: 26px; } .tabs button { font-size: 12px; padding: 11px 9px; } }
+@media (max-width: 1000px) { .web { height: 880px; } .note { width: 172px; padding: 10px 13px; } }
+@media (max-width: 767px) { .web { height: auto; gap: 14px; } .note { position: static; translate: none; width: 214px; } .p1 { order: 2; } .p2 { order: 4; } .p3, .p4 { display: none; } .screen::before { inset: -60px -30% -60px; } .flood { padding-top: 0; } .creed { padding-bottom: 30px; } h1 { font-size: 10vw; line-height: 1.05; } h1 em { font-size: 1.2em; } .chips { font-size: 15px; } .chips i { font-size: 14px; } .tile h3 { font-size: 26px; } .tabs button { font-size: 12px; padding: 11px 9px; } }
