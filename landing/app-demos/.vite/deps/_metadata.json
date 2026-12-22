@@ -1,0 +1,91 @@
+{
+  "hash": "ab4a8e4c",
+  "configHash": "1775b292",
+  "lockfileHash": "707c5dc5",
+  "browserHash": "987804aa",
+  "optimized": {
+    "react": {
+      "src": "../../../../../../../tmp/app/node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "1742a9f0",
+      "needsInterop": true
+    },
+    "react-dom": {
+      "src": "../../../../../../../tmp/app/node_modules/react-dom/index.js",
+      "file": "react-dom.js",
+      "fileHash": "85f4e1ea",
+      "needsInterop": true
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../../../../../../tmp/app/node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "ac0aa46f",
+      "needsInterop": true
+    },
+    "react/jsx-runtime": {
+      "src": "../../../../../../../tmp/app/node_modules/react/jsx-runtime.js",
+      "file": "react_jsx-runtime.js",
+      "fileHash": "26f72b81",
+      "needsInterop": true
+    },
+    "react-dom/client": {
+      "src": "../../../../../../../tmp/app/node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "c34c8088",
+      "needsInterop": true
+    },
+    "react-router": {
+      "src": "../../../../../../../tmp/app/node_modules/react-router/dist/development/index.mjs",
+      "file": "react-router.js",
+      "fileHash": "1402a0c7",
+      "needsInterop": false
+    },
+    "motion/react": {
+      "src": "../../../../../../../tmp/app/node_modules/motion/dist/es/react.mjs",
+      "file": "motion_react.js",
+      "fileHash": "2801e17e",
+      "needsInterop": false
+    },
+    "lucide-react": {
+      "src": "../../../../../../../tmp/app/node_modules/lucide-react/dist/esm/lucide-react.js",
+      "file": "lucide-react.js",
+      "fileHash": "f898a926",
+      "needsInterop": false
+    },
+    "vaul": {
+      "src": "../../../../../../../tmp/app/node_modules/vaul/dist/index.mjs",
+      "file": "vaul.js",
+      "fileHash": "41701b51",
+      "needsInterop": false
+    },
+    "@radix-ui/react-dialog": {
+      "src": "../../../../../../../tmp/app/node_modules/@radix-ui/react-dialog/dist/index.mjs",
+      "file": "@radix-ui_react-dialog.js",
+      "fileHash": "706b5a5c",
+      "needsInterop": false
+    },
+    "posthog-js": {
+      "src": "../../../../../../../tmp/app/node_modules/posthog-js/dist/module.mjs",
+      "file": "posthog-js.js",
+      "fileHash": "99546b98",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-U2XTYLXH": {
+      "file": "chunk-U2XTYLXH.js"
+    },
+    "chunk-36AE2CGJ": {
+      "file": "chunk-36AE2CGJ.js"
+    },
+    "chunk-DSAENSIN": {
+      "file": "chunk-DSAENSIN.js"
+    },
+    "chunk-DOZBASQO": {
+      "file": "chunk-DOZBASQO.js"
+    },
+    "chunk-PR4QN5HX": {
+      "file": "chunk-PR4QN5HX.js"
+    }
+  }
+}

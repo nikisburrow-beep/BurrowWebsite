@@ -1,0 +1,94 @@
+/* Written by app-demos/build.mjs from the Burrow app's own styles. */
+.bw { --color-black: #000; --color-white: #fff; --spacing: 0.25rem; --text-lg: 1.125rem; --font-weight-medium: 500; --radius-2xl: 1rem; --blur-sm: 8px; --default-transition-duration: 150ms; --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); --foreground: #2D1B1E; --card: #FDF8F3; --primary: #4A1525; --muted: #E8DDD1; --muted-foreground: #6F5D52; --muted-foreground-soft: #6F5D52; --muted-foreground-faint: #6F5D52; --accent: #D4848B; --accent-text-soft: #9F3741; --border: rgba(74, 21, 37, 0.15); --ring: #D4848B; }
+.bw * { --tw-border-style: solid; --tw-gradient-from: #0000; --tw-gradient-via: #0000; --tw-gradient-to: #0000; --tw-gradient-from-position: 0%; --tw-gradient-via-position: 50%; --tw-gradient-to-position: 100%; }
+.bw :is(*, ::after, ::before, ::backdrop, ::file-selector-button) { box-sizing: border-box; margin: 0px; padding: 0px; border: 0px solid; }
+.bw :is(h1, h2, h3, h4, h5, h6) { font-size: inherit; font-weight: inherit; }
+.bw :is(img, svg, video, canvas, audio, iframe, embed, object) { display: block; vertical-align: middle; }
+.bw :is(img, video) { max-width: 100%; height: auto; }
+.bw :is(.absolute) { position: absolute; }
+.bw :is(.relative) { position: relative; }
+.bw :is(.inset-0) { inset: calc(var(--spacing) * 0); }
+.bw :is(.bottom-2) { bottom: calc(var(--spacing) * 2); }
+.bw :is(.left-2) { left: calc(var(--spacing) * 2); }
+.bw :is(.mt-1) { margin-top: calc(var(--spacing) * 1); }
+.bw :is(.mt-1\.5) { margin-top: calc(var(--spacing) * 1.5); }
+.bw :is(.mt-2) { margin-top: calc(var(--spacing) * 2); }
+.bw :is(.mt-2\.5) { margin-top: calc(var(--spacing) * 2.5); }
+.bw :is(.mb-1\.5) { margin-bottom: calc(var(--spacing) * 1.5); }
+.bw :is(.ml-auto) { margin-left: auto; }
+.bw :is(.line-clamp-2) { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.bw :is(.line-clamp-3) { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.bw :is(.line-clamp-6) { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; }
+.bw :is(.block) { display: block; }
+.bw :is(.flex) { display: flex; }
+.bw :is(.inline-flex) { display: inline-flex; }
+.bw :is(.h-24) { height: calc(var(--spacing) * 24); }
+.bw :is(.h-full) { height: 100%; }
+.bw :is(.min-h-\[2\.5em\]) { min-height: 2.5em; }
+.bw :is(.w-full) { width: 100%; }
+.bw :is(.shrink-0) { flex-shrink: 0; }
+.bw :is(.cursor-pointer) { cursor: pointer; }
+.bw :is(.flex-col) { flex-direction: column; }
+.bw :is(.flex-wrap) { flex-wrap: wrap; }
+.bw :is(.items-center) { align-items: center; }
+.bw :is(.justify-end) { justify-content: flex-end; }
+.bw :is(.gap-0\.5) { gap: calc(var(--spacing) * 0.5); }
+.bw :is(.gap-1) { gap: calc(var(--spacing) * 1); }
+.bw :is(.gap-1\.5) { gap: calc(var(--spacing) * 1.5); }
+.bw :is(.gap-2) { gap: calc(var(--spacing) * 2); }
+.bw :is(.gap-3) { gap: calc(var(--spacing) * 3); }
+.bw :is(.truncate) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bw :is(.overflow-hidden) { overflow: hidden; }
+.bw :is(.rounded-2xl) { border-radius: var(--radius-2xl); }
+.bw :is(.rounded-full) { border-radius: calc(infinity * 1px); }
+.bw :is(.border) { border-style: var(--tw-border-style); border-width: 1px; }
+.bw :is(.border-t) { border-top-style: var(--tw-border-style); border-top-width: 1px; }
+.bw :is(.border-border\/20) { border-color: var(--border); border-color: color-mix(in oklab, var(--border) 20%, transparent); }
+.bw :is(.border-border\/30) { border-color: var(--border); border-color: color-mix(in oklab, var(--border) 30%, transparent); }
+.bw :is(.bg-accent\/8) { background-color: var(--accent); background-color: color-mix(in oklab, var(--accent) 8%, transparent); }
+.bw :is(.bg-card) { background-color: var(--card); }
+.bw :is(.bg-card\/75) { background-color: var(--card); background-color: color-mix(in oklab, var(--card) 75%, transparent); }
+.bw :is(.bg-gradient-to-t) { --tw-gradient-position: to top in oklab; background-image: linear-gradient(var(--tw-gradient-stops)); }
+.bw :is(.from-black\/60) { --tw-gradient-from: color-mix(in srgb, #000 60%, transparent); --tw-gradient-from: color-mix(in oklab, var(--color-black) 60%, transparent); }
+.bw :is(.via-transparent) { --tw-gradient-via: transparent; --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-via-stops); }
+.bw :is(.to-transparent) { --tw-gradient-to: transparent; --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position)); }
+.bw :is(.object-cover) { object-fit: cover; }
+.bw :is(.p-3) { padding: calc(var(--spacing) * 3); }
+.bw :is(.p-3\.5) { padding: calc(var(--spacing) * 3.5); }
+.bw :is(.px-1\.5) { padding-inline: calc(var(--spacing) * 1.5); }
+.bw :is(.px-2) { padding-inline: calc(var(--spacing) * 2); }
+.bw :is(.px-3\.5) { padding-inline: calc(var(--spacing) * 3.5); }
+.bw :is(.px-4) { padding-inline: calc(var(--spacing) * 4); }
+.bw :is(.py-0\.5) { padding-block: calc(var(--spacing) * 0.5); }
+.bw :is(.py-3) { padding-block: calc(var(--spacing) * 3); }
+.bw :is(.py-3\.5) { padding-block: calc(var(--spacing) * 3.5); }
+.bw :is(.py-4) { padding-block: calc(var(--spacing) * 4); }
+.bw :is(.pt-2\.5) { padding-top: calc(var(--spacing) * 2.5); }
+.bw :is(.text-left) { text-align: left; }
+.bw :is(.whitespace-pre-wrap) { white-space: pre-wrap; }
+.bw :is(.text-accent-text-soft) { color: var(--accent-text-soft); }
+.bw :is(.text-accent\/70) { color: var(--accent); color: color-mix(in oklab, var(--accent) 70%, transparent); }
+.bw :is(.text-foreground\/60) { color: var(--foreground); color: color-mix(in oklab, var(--foreground) 60%, transparent); }
+.bw :is(.text-foreground\/75) { color: var(--foreground); color: color-mix(in oklab, var(--foreground) 75%, transparent); }
+.bw :is(.text-muted-foreground) { color: var(--muted-foreground); }
+.bw :is(.text-muted-foreground-faint) { color: var(--muted-foreground-faint); }
+.bw :is(.text-muted-foreground-soft) { color: var(--muted-foreground-soft); }
+.bw :is(.text-muted-foreground\/25) { color: var(--muted-foreground); color: color-mix(in oklab, var(--muted-foreground) 25%, transparent); }
+.bw :is(.text-muted-foreground\/40) { color: var(--muted-foreground); color: color-mix(in oklab, var(--muted-foreground) 40%, transparent); }
+.bw :is(.text-primary) { color: var(--primary); }
+.bw :is(.text-white) { color: var(--color-white); }
+.bw :is(.opacity-0) { opacity: 0; }
+.bw :is(.backdrop-blur-sm) { --tw-backdrop-blur: blur(var(--blur-sm)); backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,); }
+.bw :is(.transition-all) { transition-property: all; transition-timing-function: var(--tw-ease, var(--default-transition-timing-function)); transition-duration: var(--tw-duration, var(--default-transition-duration)); }
+.bw :is(.transition-colors) { transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to; transition-timing-function: var(--tw-ease, var(--default-transition-timing-function)); transition-duration: var(--tw-duration, var(--default-transition-duration)); }
+.bw :is(.transition-opacity) { transition-property: opacity; transition-timing-function: var(--tw-ease, var(--default-transition-timing-function)); transition-duration: var(--tw-duration, var(--default-transition-duration)); }
+.bw :is(.transition-transform) { transition-property: transform, translate, scale, rotate; transition-timing-function: var(--tw-ease, var(--default-transition-timing-function)); transition-duration: var(--tw-duration, var(--default-transition-duration)); }
+.bw :is(.duration-300) { --tw-duration: 300ms; transition-duration: 300ms; }
+.bw :is(.duration-500) { --tw-duration: 500ms; transition-duration: 500ms; }
+.bw :is(*) { border-color: var(--border); outline-color: var(--ring); outline-color: color-mix(in oklab, var(--ring) 50%, transparent); }
+.bw :is(p, h1, h2, h3, h4, a, li, blockquote, figcaption) { overflow-wrap: break-word; }
+@media (pointer: coarse) { .bw :is(*) { -webkit-tap-highlight-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .bw :is(*, ::before, ::after) { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+.bw :is(h3) { font-size: var(--text-lg); font-weight: var(--font-weight-medium); line-height: 1.4; font-family: Libre Baskerville, Georgia, serif; }
+.bw :is(*) { scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+@media (hover: none), (pointer: coarse) { .bw :is([class*="group-hover:opacity-100"], [class*="group-hover/"]) { opacity: 1 !important; } }

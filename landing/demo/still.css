@@ -1,0 +1,4 @@
+html:not(.is-on), html:not(.is-on) body, html:not(.is-on) #root { overflow: hidden !important; }
+html:not(.is-on) :is(.overflow-auto, .overflow-y-auto, .overflow-y-scroll) { overflow: hidden !important; }
+html:not(.is-on) * { touch-action: pan-y !important; }
+html, body, #root { overscroll-behavior: auto !important; scrollbar-width: none; }

@@ -38,31 +38,32 @@ body { font-family: "Libre Baskerville", Baskerville, Georgia, serif; }
 .hl-brand small { font-size: 12px; letter-spacing: .1em; opacity: .75; }
 .hl-nav-links { letter-spacing: .08em; }
 
-/* Hero: the same cards, placed around the headline instead of falling behind it. */
+/* Hero: cards fall behind the headline, as on the live page (page.js). */
 .hl-hero { min-height: min(100svh, 940px); padding: 110px 0 70px; }
 .hl-hero h1 { font-weight: 400; font-size: clamp(36px, 4.9vw, 72px); line-height: 1.14; max-width: none; }
 .hl-hero h1 .hl-script { font-size: 1.3em; line-height: .7; }
 .hl-hero-copy { max-width: 780px; gap: 26px; background: rgb(255 255 255 / .55); border-color: rgb(59 22 14 / .1); box-shadow: 0 40px 80px -50px #2a1a1047; will-change: auto; }
 .hl-hero-sub { line-height: 1.8; font-size: 16px; }
 .hl-hero-bunny { display: none; }
-.bl-rain { -webkit-mask-image: none; mask-image: none; max-width: 1560px; margin-inline: auto; }
-.bl-rain-slot, .bl-rain-card { will-change: auto; }
-.bl-rain .bl-rain-slot { display: block; transform: none; }
-.bl-rain-slot { animation: hl-float 7s ease-in-out infinite; }
-.bl-rain .s3 { left: 3%; top: 13%; width: 226px; rotate: -5deg; }
-.bl-rain .s2 { left: 3%; top: 60%; width: 248px; rotate: 4deg; animation-delay: -2s; }
-.bl-rain .s12 { left: 29%; top: 83%; width: 206px; rotate: -4deg; animation-delay: -4s; }
-.bl-rain .s10 { left: auto; right: 3.5%; top: 13%; width: 236px; rotate: 4deg; animation-delay: -3s; }
-.bl-rain .s7 { left: auto; right: 4%; top: 38%; width: 218px; rotate: -4deg; animation-delay: -5s; }
-.bl-rain .s8 { left: auto; right: 7%; top: 69%; width: 222px; rotate: 5deg; animation-delay: -1s; }
-.bl-rain .s11 { left: auto; right: 28%; top: 82%; width: 214px; rotate: 3deg; animation-delay: -6s; }
-.bl-rain .bl-rain-card.is-coll .bl-rain-thumb { aspect-ratio: 2.7; object-position: top; }
+.hl-nav { z-index: 5; }
+.bl-rain { position: absolute; inset: 0; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 11% 89%, transparent); mask-image: linear-gradient(transparent, #000 11% 89%, transparent); }
+.bl-rain-slot { position: absolute; will-change: transform; }
+.bl-rain .bl-rain-card { pointer-events: auto; padding: 0; background: none; border: 0; border-radius: 16px; overflow: visible; box-shadow: 0 26px 50px -30px rgb(74 21 37 / .45); will-change: transform; transition: scale .55s cubic-bezier(.33, 1, .68, 1); }
+.bl-rain.is-live .bl-rain-card:hover { scale: 1.06; }
+.bl-rain .s1 { left: -6%; top: 5%; rotate: -6deg; width: clamp(166px, 16.7vw, 240px); }
+.bl-rain .s2 { left: 3%; top: 29%; rotate: 4deg; width: clamp(179px, 18vw, 257px); }
+.bl-rain .s3 { left: 12%; top: 61%; rotate: -3deg; width: clamp(161px, 16.4vw, 233px); }
+.bl-rain .s4 { left: 21%; top: 11%; rotate: 5deg; width: clamp(176px, 17.6vw, 251px); }
+.bl-rain .s5 { left: 30%; top: 45%; rotate: -7deg; width: clamp(165px, 16.6vw, 236px); }
+.bl-rain .s6 { left: 39%; top: 73%; rotate: 3deg; width: clamp(173px, 17.3vw, 247px); }
+.bl-rain .s7 { left: 48%; top: 7%; rotate: -4deg; width: clamp(174px, 17.4vw, 248px); }
+.bl-rain .s8 { left: 57%; top: 37%; rotate: 6deg; width: clamp(161px, 16.4vw, 233px); }
+.bl-rain .s9 { left: 66%; top: 65%; rotate: -5deg; width: clamp(181px, 18.1vw, 257px); }
+.bl-rain .s10 { left: 75%; top: 19%; rotate: 3deg; width: clamp(166px, 16.7vw, 240px); }
+.bl-rain .s11 { left: 84%; top: 51%; rotate: -6deg; width: clamp(176px, 17.6vw, 251px); }
+.bl-rain .s12 { left: 92%; top: 79%; rotate: 4deg; width: clamp(165px, 16.6vw, 236px); }
+.bl-rain.is-live .bl-rain-slot { top: 0; rotate: none; }
 .hl-grain { -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
-.bl-rain-quote { font-size: 13px; line-height: 1.6; }
-.bl-rain-headline, .bl-rain-card.is-coll .bl-rain-headline { font-size: 13px; line-height: 1.45; font-weight: 700; }
-.bl-rain-desc, .bl-rain-src, .bl-rain-meta, .bl-rain-domain, .bl-rain-count, .bl-rain-num { font-size: 11px; line-height: 1.5; }
-.bl-rain-tag { font-size: 10.5px; line-height: 1.2; }
-@keyframes hl-float { 50% { translate: 0 -8px; } }
 
 /* A whole world: was 2.6 screens of pinned scrolling, now one plain section. */
 .hl-world { height: auto; padding: var(--sec) var(--gutter); }
@@ -75,26 +76,8 @@ body { font-family: "Libre Baskerville", Baskerville, Georgia, serif; }
 
 /* What lives in a burrow: cards you can read, on one line. */
 .hl-inv-grid { gap: 40px 20px; margin-top: 48px; }
-.hl .hl-inv-card { aspect-ratio: auto; height: 232px; border-radius: 14px; border-color: var(--line); container-type: inline-size; transition: none; }
+.hl .hl-inv-card { display: grid; align-items: center; aspect-ratio: auto; height: 264px; padding: 16px; border-radius: 14px; border: 0; background: #f3eae0; box-shadow: none; transition: none; }
 .hl-inv-card:hover { transform: none; }
-.hx-tc, .hx-tc.is-map { --tc-card: #fff; position: static; width: 100%; height: 100%; padding: 20px; border-radius: 0; box-shadow: none; font-family: var(--serif); font-size: 10px; background: var(--tc-card); }
-.hx-tc.is-step { --tc-card: var(--pinkish); }
-.hx-tc-title { font-family: var(--serif); font-weight: 700; font-size: 14px; line-height: 1.45; margin-bottom: 8px; }
-.hx-tc-text { font-size: 13px; line-height: 1.65; -webkit-line-clamp: 4; }
-.is-step .hx-tc-text { -webkit-line-clamp: 7; }
-.hx-tc-tags { flex: none; flex-wrap: wrap; height: 35px; margin-top: auto; padding-top: 12px; gap: 6px; }
-.hx-tc-tags span { font-size: 11px; background: #d4848b26; color: #9c4650; }
-.hx-tc-label { font-size: 12px; color: #9c4650; }
-.hx-tc.is-link, .hx-tc.is-map { padding: 0; }
-.hx-tc.is-link > img { height: 108px; }
-.hx-tc-body { padding: 12px 16px; }
-.hx-tc-site { font-size: 11px; }
-.hx-tc.is-link .hx-tc-title { margin-bottom: 4px; }
-.hx-tc.is-link .hx-tc-text { -webkit-line-clamp: 2; font-size: 12px; line-height: 1.5; }
-.hx-map-head { padding: 12px 16px; background: #fff; }
-.hx-map-head h4 { font-family: var(--serif); font-weight: 700; font-size: 11.5px; }
-.hx-map-by, .hx-map-modes { display: none; }
-.hx-tc.is-map .hx-map-svg { background: #f3eae0; font-family: var(--serif); }
 .hl-inv-grid figure { gap: 14px; }
 .hl-inv-grid figcaption { gap: 4px; }
 .hl-inv-grid figcaption span { font-size: 16px; }
@@ -109,8 +92,8 @@ body { font-family: "Libre Baskerville", Baskerville, Georgia, serif; }
 .hl-how-tabs button[aria-selected=true] { background: var(--acc-ink); border-color: var(--acc-ink); color: var(--bg); }
 .hl-how-tabs button[aria-selected=true] > span { color: inherit; }
 .hl-how-tabs button:focus-visible { outline-color: var(--ink); }
-.hl-how .hl-how-frame { aspect-ratio: 32 / 15; height: auto; overflow: visible; background: #f3e8de; box-shadow: 0 50px 90px -60px rgb(42 26 16 / .4); }
-.hl-how-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 15px; }
+.hl-how .hl-how-frame { aspect-ratio: auto; height: auto; overflow: visible; background: #f3eae0; box-shadow: 0 50px 90px -60px rgb(42 26 16 / .4); }
+.hl-how-frame .hl-demo { border-radius: 15px; }
 .hl-crop.is-tl, .hl-crop.is-bl { left: -18px; }
 .hl-crop.is-tr, .hl-crop.is-br { right: -18px; }
 .hl-how-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 12px clamp(32px, 6vw, 80px); margin-top: 48px; }
@@ -118,14 +101,18 @@ body { font-family: "Libre Baskerville", Baskerville, Georgia, serif; }
 .hl-how-copy h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.35; letter-spacing: -.01em; text-wrap: balance; }
 .hl-how-copy p { margin: 0; line-height: 1.8; color: var(--body); }
 
-/* Live collection: a still that links out, so the page has one scroll. */
+/* Demos: Burrow itself in a frame, over a picture of it until it has loaded. */
+.hl-demo { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #f3eae0; }
+.hl-demo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.hl-demo iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; opacity: 0; transition: opacity .4s; }
+.hl-demo.is-ready iframe { opacity: 1; }
+.hl-demo-note { margin: 34px 0 -22px; text-align: center; font-family: var(--mono); font-size: 13px; color: var(--mute); }
+
+/* Live collection */
 .hl-live-inner { gap: 32px; }
 .hl-browser { box-shadow: 0 40px 70px -50px rgb(42 26 16 / .35); }
 .hl-browser-bar { font-size: 12px; }
-.hl-browser-view { position: relative; height: auto; overflow: hidden; background: #f3e8de; }
-.hl-browser-view img { width: 100%; margin: 0; }
-.hl-browser-view::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, #f3e8de 88%); }
-.hl-browser-more { position: absolute; z-index: 1; bottom: 28px; left: 50%; translate: -50%; white-space: nowrap; padding: 13px 22px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-style: italic; font-size: 15px; }
+.hl-browser-view { height: auto; overflow: hidden; }
 
 /* You walk away with something */
 .hl-walk { padding-inline: var(--gutter); }
@@ -199,22 +186,12 @@ body { font-family: "Libre Baskerville", Baskerville, Georgia, serif; }
 
 .hl-trial { display: none; }
 
-/* Fewer hero cards as the sides get narrower. */
-@media (max-width: 1320px) {
-  .bl-rain .s3 { left: -2%; }
-  .bl-rain .s2 { left: -3%; }
-  .bl-rain .s10 { right: -2%; }
-  .bl-rain .s7 { right: -3%; }
-  .bl-rain .s8 { right: -1%; }
-}
-@media (max-width: 1140px) {
-  .hl-hero { min-height: 0; padding: 300px 0 200px; }
-  .hl-hero-copy { max-width: 680px; }
-  .bl-rain .bl-rain-slot:is(.s2, .s3, .s8) { display: none; }
-  .bl-rain .s7 { left: 7%; right: auto; top: 88px; }
-  .bl-rain .s10 { right: 7%; top: 92px; }
-  .bl-rain .s12 { left: 9%; top: auto; bottom: 56px; }
-  .bl-rain .s11 { right: 9%; top: auto; bottom: 60px; }
+/* Narrower heroes drop the cards the live page drops. */
+@media (max-width: 1180px) { .bl-rain .bl-rain-slot:is(.s5, .s10) { display: none; } }
+@media (max-width: 1000px) {
+  .bl-rain .bl-rain-slot:is(.s3, .s8, .s12) { display: none; }
+  .bl-rain .s1 { left: -10%; } .bl-rain .s2 { left: 1%; } .bl-rain .s4 { left: 16%; }
+  .bl-rain .s6 { left: 34%; } .bl-rain .s7 { left: 48%; }
 }
 @media (max-width: 1000px) {
   .hl-inv-grid { display: flex; overflow-x: auto; gap: 16px; padding-bottom: 12px; }
@@ -242,12 +219,11 @@ body { font-family: "Libre Baskerville", Baskerville, Georgia, serif; }
   .hl-saving .hl-two, .hl-believe .hl-two, .hl-faq .hl-two, .hl-how-copy, .hl-ways-grid { grid-template-columns: minmax(0, 1fr); }
   .hl-how-tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter); margin-bottom: 26px; scrollbar-width: none; }
   .hl-how-tabs button { flex: none; }
-  .hl-how .hl-how-frame { width: 250px; aspect-ratio: 25 / 38; margin-inline: auto; border: 5px solid var(--ink); border-radius: 30px; overflow: hidden; }
-  .hl-how-frame img { border-radius: 0; }
+  .hl-demo { aspect-ratio: 37 / 62; }
+  .hl-how .hl-how-frame { max-width: 380px; margin-inline: auto; border: 5px solid var(--ink); border-radius: 30px; overflow: hidden; }
+  .hl-how-frame .hl-demo { border-radius: 0; }
   .hl-how-frame .hl-crop { display: none; }
-  .hl-how-frame picture { display: block; height: 100%; }
   .hl-how-copy { margin-top: 30px; }
-  .hl-browser-view img { width: 190%; max-width: none; margin-left: -45%; }
   .hl-browser-bar span { font-size: 11px; }
   .hl-walk-box { padding: 36px 22px; }
   .hl-lineup { gap: 14px 8px; }

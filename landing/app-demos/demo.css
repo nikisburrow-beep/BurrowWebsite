@@ -1,0 +1,3 @@
+.demo-elsewhere { min-height: 60vh; display: grid; place-content: center; gap: 12px; text-align: center; font-size: 15px; }
+.demo-elsewhere a { color: var(--accent-text); text-decoration: underline; }
+.is-public .app-nav, .is-public nav[aria-label="Primary"], .is-public [data-testid="mobile-tab-bar"] { display: none; }

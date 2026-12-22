@@ -12,3 +12,7 @@ Static pages served through Cloudflare on burrow.world.
   burrow.world yet; the live home page is built elsewhere.
   `live.css` holds the rules carried over from the live page; `clean.css` holds
   everything the clean-up changes.
+  The product demos are the Burrow app itself on sample data, and the cards are
+  the app's own cards. `demo/`, `cards.css` and the cards inside `index.html` are
+  generated: change `app-demos/` and run
+  `BURROW_APP=/path/to/burrow node landing/app-demos/build.mjs`.
