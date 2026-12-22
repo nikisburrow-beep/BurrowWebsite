@@ -25,4 +25,10 @@ h1 em { font-size: .84em; letter-spacing: -.045em; line-height: 1.12; }
 .last .mouth { background: radial-gradient(50% 50% at 50% 50%, #ffe1df 0, #ffc3c2 34%, #ff8f98 60%, #8a78bb 84%, #4167ba 100%); }
 /* Labels in Burrow's brown, rose and blue. */
 .c1, .c4 { color: #6b3a30; } .c2, .c5 { color: #a8434f; } .c3 { color: #4167ba; }
+/* The wordmark, in the header and footer. */
+.mark { font-family: var(--serif); font-weight: 700; letter-spacing: -.045em; }
+/* "Saving was never the hard part": Burrow blue, fading out through pink like the burrow does. */
+.flood { color: #f3f6ff; background: linear-gradient(#4167ba calc(100% - 380px), #8a78bb calc(100% - 255px), #ff9fa6 calc(100% - 150px), #ffd9d7 calc(100% - 65px), #fff); }
+.flood h2 { color: #fff; } .flood .tiny { color: #3b160e; }
+.screen .hl-demo { box-shadow: 0 40px 80px -40px rgb(38 52 105 / .55); }
 @media (max-width: 767px) { h1 { font-size: 11.2vw; } h1 em { font-size: .86em; } .tile h3 { font-size: 27px; } }
