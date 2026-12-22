@@ -76,7 +76,7 @@
     const cross = (to, top, bottom, loops) => {
       hang(top);
       const n = 120;
-      const r = loops ? (tight ? 28 : 56) : 0;
+      const r = loops ? Math.max(28, Math.min(56, width * 0.038)) : 0;
       const bump = (t) => (t > 0.24 && t < 0.76 ? Math.sin(((t - 0.24) / 0.52) * Math.PI) ** 2 : 0);
       let [go, turn] = [[0], [0]];
       for (let i = 0; i < n; i += 1) {
