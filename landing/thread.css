@@ -23,7 +23,7 @@ main { position: relative; } main > section { position: relative; }
 .thread { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; } .thread path { fill: none; stroke: var(--go); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 
 .hero { padding-top: clamp(48px, 5vw, 84px); text-align: center; overflow-x: clip; }
-h1 { color: var(--ink); font: 700 clamp(46px, 7.1vw, 116px)/1.09 var(--serif); letter-spacing: -.055em; } h1 span { display: block; } h1 u { text-decoration: none; }
+h1 { color: var(--ink); font: 400 clamp(46px, 7.4vw, 122px)/1.09 var(--serif); letter-spacing: -.055em; } h1 span { display: block; } h1 u { text-decoration: none; }
 .def { max-width: 33em; margin: 34px auto 0; padding-inline: 24px; text-wrap: balance; } .def b, .entry b { color: var(--ink); font-family: var(--serif); font-weight: 700; } .def i, .entry > i { color: var(--blue); font-family: var(--serif); font-weight: 400; } .def b, .def i { font-size: .94em; margin-right: .2em; }
 .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
 .mouth { position: absolute; left: 0; right: 0; bottom: 0; height: var(--lip); border-radius: 50%; background: radial-gradient(64% 96% at 50% 100%, #ffdad8 0, #ffc3c2 30%, #ffdedb 50%, #eef3fb 64%, #a9c6ee 80%, #3f78c8 100%); }
