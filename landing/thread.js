@@ -46,6 +46,7 @@
     };
     const width = box.width;
     const phone = width < 768;
+    const tight = width < 1360; // less room between sections, so smaller loops and turns
     const inset = phone ? 14 : Math.max(20, Math.min(width * 0.038, 62));
     const lead = at(document.querySelector('h1 u'));
     const under = lead.bottom - lead.width * 0.01;
@@ -63,30 +64,24 @@
       }
       [x, y] = d;
     };
-    // Down a margin, swaying a little.
+    // Straight down a margin.
     const hang = (to) => {
       const long = to - y;
-      if (long < 40) return;
-      const sways = Math.max(1, Math.round(long / 620));
-      const sway = (phone ? 1.2 : 3.5) * Math.min(1, Math.max(0, long / 400 - 0.4));
+      if (long < 1) return;
       const n = Math.ceil(long / 45);
-      for (let i = 1; i <= n; i += 1) {
-        const turn = (i / n) * sways;
-        const side = Math.floor(turn) % 2 ? -1 : 1;
-        points.push([x + side * sway * (1 - Math.cos(turn * 2 * Math.PI)) ** 2, y + (long * i) / n]);
-      }
+      for (let i = 1; i <= n; i += 1) points.push([x, y + (long * i) / n]);
       y = to;
     };
     // Across to the other margin above a section. Every other time it turns a loop on the way.
     const cross = (to, top, bottom, loops) => {
       hang(top);
-      const n = 90;
-      const r = loops ? (phone ? 17 : 30) : 0;
-      const bump = (t) => (t > 0.32 && t < 0.68 ? Math.sin(((t - 0.32) / 0.36) * Math.PI) ** 2 : 0);
+      const n = 120;
+      const r = loops ? (tight ? 28 : 56) : 0;
+      const bump = (t) => (t > 0.24 && t < 0.76 ? Math.sin(((t - 0.24) / 0.52) * Math.PI) ** 2 : 0);
       let [go, turn] = [[0], [0]];
       for (let i = 0; i < n; i += 1) {
         const b = bump((i + 0.5) / n);
-        go.push(go[i] + 1 - (loops ? 0.94 * b : 0));
+        go.push(go[i] + 1 - (loops ? 0.97 * b : 0));
         turn.push(turn[i] + b);
       }
       const from = x;
@@ -94,8 +89,8 @@
       for (let i = 1; i <= n; i += 1) {
         const t = go[i] / go[n];
         const angle = (turn[i] / turn[n]) * 2 * Math.PI;
-        const over = t ** 3 * (t * (6 * t - 15) + 10);
-        const down = t + (0.72 * Math.sin(2 * Math.PI * t)) / (2 * Math.PI);
+        const over = t * t * (3 - 2 * t);
+        const down = 3 * t * (1 - t) ** 2 * 0.86 + 3 * t * t * (1 - t) * 0.14 + t ** 3;
         points.push([
           from + (to - from) * over + Math.sign(to - from) * r * Math.sin(angle),
           start + (bottom - start) * down - r * (1 - Math.cos(angle)),
@@ -103,25 +98,51 @@
       }
       [x, y] = [to, bottom];
     };
+    // Round off every change of direction: even spacing, then a soft average along the line.
+    const soften = (list, spread) => {
+      const gap = 6;
+      const even = [list[0]];
+      let carry = 0;
+      for (let i = 1; i < list.length; i += 1) {
+        const [a, b] = [list[i - 1], list[i]];
+        const long = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        let at = gap - carry;
+        for (; at <= long; at += gap) even.push([a[0] + ((b[0] - a[0]) * at) / long, a[1] + ((b[1] - a[1]) * at) / long]);
+        carry = long - (at - gap);
+      }
+      even.push(list[list.length - 1]);
+      const soft = even.map((_, i) => {
+        const reachable = Math.min(Math.ceil((spread * 3) / gap), i, even.length - 1 - i);
+        const sum = [0, 0, 0];
+        for (let k = -reachable; k <= reachable; k += 1) {
+          const weight = Math.exp(-0.5 * ((k * gap) / spread) ** 2);
+          sum[0] += even[i + k][0] * weight;
+          sum[1] += even[i + k][1] * weight;
+          sum[2] += weight;
+        }
+        return [sum[0] / sum[2], sum[1] / sum[2]];
+      });
+      return soft.filter((_, i) => i % 3 === 0 || i === soft.length - 1);
+    };
 
-    const w = lead.width;
-    bend([lead.left, under], [lead.left + w * 0.3, under + w * 0.07], [lead.left + w * 0.6, under - w * 0.03], [lead.right, under], 14);
     const reachX = width - inset;
-    bend([lead.right, under], [lead.right + (reachX - lead.right) * 0.62, under + w * 0.05], [reachX, under + 70], [reachX, under + 260], 24);
+    bend([lead.left, under + 4], [lead.right + (reachX - lead.right) * 0.55, under - 6], [reachX, under - 4], [reachX, under + (phone ? 270 : 400)], 40);
     main.querySelectorAll('[data-side]').forEach((section, i) => {
       const { top } = at(section);
       const pad = parseFloat(getComputedStyle(section).paddingTop);
-      const spare = phone ? 34 : 90;
-      cross(section.dataset.side === 'l' ? inset : width - inset, top - spare, top + pad + spare * 0.7, i % 2 === 1);
+      const spare = tight ? 42 : 80;
+      cross(section.dataset.side === 'l' ? inset : width - inset, top - spare, top + pad + (tight ? 40 : 100), i % 2 === 1);
     });
     const end = button.left + button.width / 2;
-    hang(button.top - 230);
-    bend([x, y], [x, y + 170], [end, button.top - 130], [end, button.top + 20], 26);
+    const drop = tight ? 215 : 330;
+    hang(button.top - drop);
+    bend([x, y], [x, y + drop * 0.7], [end, button.top - drop * 0.58], [end, button.top + 20], 26);
 
+    const line = soften(points, tight ? 16 : 30);
     const f = (v) => v.toFixed(1);
-    let d = `M ${f(points[0][0])} ${f(points[0][1])}`;
-    for (let i = 0; i < points.length - 1; i += 1) {
-      const [a, b, c, e] = [points[i - 1] || points[i], points[i], points[i + 1], points[i + 2] || points[i + 1]];
+    let d = `M ${f(line[0][0])} ${f(line[0][1])}`;
+    for (let i = 0; i < line.length - 1; i += 1) {
+      const [a, b, c, e] = [line[i - 1] || line[i], line[i], line[i + 1], line[i + 2] || line[i + 1]];
       d += ` C ${f(b[0] + (c[0] - a[0]) / 6)} ${f(b[1] + (c[1] - a[1]) / 6)} ${f(c[0] - (e[0] - b[0]) / 6)} ${f(c[1] - (e[1] - b[1]) / 6)} ${f(c[0])} ${f(c[1])}`;
     }
     path.setAttribute('d', d);
