@@ -31,4 +31,20 @@ h1 em { font-size: .84em; letter-spacing: -.045em; line-height: 1.12; }
 .flood { color: #f3f6ff; background: linear-gradient(#4167ba calc(100% - 380px), #8a78bb calc(100% - 255px), #ff9fa6 calc(100% - 150px), #ffd9d7 calc(100% - 65px), #fff); }
 .flood h2 { color: #fff; } .flood .tiny { color: #3b160e; }
 .screen .hl-demo { box-shadow: 0 40px 80px -40px rgb(38 52 105 / .55); }
+/* Notes on the links between cards, in the app's connection style. */
+.web { height: 800px; }
+.note { position: absolute; z-index: 1; width: 206px; translate: -50% -50%; padding: 12px 16px; border: 1.5px dashed #d4848b; border-radius: 10px; background: color-mix(in srgb, #d4848b 22%, #fdf8f3); box-shadow: 0 1px 4px rgb(138 63 44 / .08); color: #4a1525; font: italic 13px/1.55 var(--sans); }
+.n1 { top: 19%; } .n2 { top: 19%; } .n3 { top: 85%; } .n4 { top: 84%; }
+.p1 { left: 32%; top: 36%; } .p2 { left: 67%; top: 36%; } .p3 { left: 33%; top: 62.5%; } .p4 { left: 68%; top: 63%; }
+/* The app's map, small enough to read (MapNode.tsx, ConnectionLine.tsx). Lines and dragging: map.js. */
+.map { position: relative; width: 100%; height: 390px; overflow: hidden; border-radius: 12px; background: repeating-linear-gradient(#4a15250d 0 1px, #0000 1px 34px), repeating-linear-gradient(90deg, #4a15250d 0 1px, #0000 1px 34px), #faf4ec; }
+.lines { position: absolute; inset: 0; width: 100%; height: 100%; } .lines path { fill: none; stroke: #6f5d52; stroke-width: 1.5; stroke-linecap: round; opacity: .4; }
+.node { position: absolute; left: var(--x); top: var(--y); width: 178px; translate: -50% -50%; padding: 11px 12px; border: 1px solid #4a152512; border-left: 3px solid #4a1525; border-radius: 12px; background: #fdf8f3; box-shadow: 0 10px 15px -3px #2d1b1e1a, 0 4px 6px -4px #2d1b1e1a; cursor: grab; user-select: none; }
+.node:active { cursor: grabbing; } .node.is-top { z-index: 1; }
+.node b { display: block; margin-bottom: 4px; color: #4a1525; font-size: 12px; font-weight: 400; line-height: 1.4; } .map .node p { max-width: none; margin: 0; color: #2d1b1ecc; font-size: 11px; line-height: 1.5; }
+.node span { display: block; width: fit-content; max-width: 100%; margin-top: 7px; padding: 2px 7px; border-radius: 99px; background: #e8ddd180; overflow: hidden; } .node i { display: block; font-size: 8.5px; font-style: normal; line-height: 1.4; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; } .node i::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 4px; border-radius: 50%; background: #c08a4a; vertical-align: 1px; }
+.node small { display: flex; align-items: center; gap: 3px; margin-top: 6px; font-size: 9px; line-height: 1; } .node small svg { width: 10px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.tip { position: absolute; left: 50%; bottom: 10px; translate: -50% 0; font: 11px/1 var(--sans); color: #85655b; } @media (hover: none) { .tip { display: none; } }
+@media (max-width: 1000px) { .web { height: 880px; } .note { width: 172px; padding: 10px 13px; } }
+@media (max-width: 767px) { .map { height: 440px; } .tip { display: none; } .node { width: 142px; padding: 9px 10px; } .k3, .k4 { display: none; } .k1 { --x: 27% !important; --y: 17% !important; } .k2 { --x: 73% !important; --y: 32% !important; } .k0 { --x: 31% !important; --y: 58% !important; } .k5 { --x: 71% !important; --y: 84% !important; } .web { height: auto; gap: 14px; } .note { position: static; translate: none; width: 214px; } .p1 { order: 2; } .p2 { order: 4; } .p3, .p4 { display: none; } }
 @media (max-width: 767px) { h1 { font-size: 11.2vw; } h1 em { font-size: .86em; } .tile h3 { font-size: 27px; } }
