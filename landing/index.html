@@ -3,204 +3,437 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Burrow: a home for thinking</title>
+<title>Burrow — A home for thinking</title>
 <meta name="description" content="Save what finds you, see where it leads you. Burrow is a living extension of your mind, where the thinking stays yours all the way down.">
-<meta name="theme-color" content="#f2ece1">
+<meta name="theme-color" content="#faf7f2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="live.css">
+<link rel="stylesheet" href="clean.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="nav wrap">
-  <a class="logo" href="#main">Burrow</a>
-  <nav aria-label="Main">
-    <a href="#how">How it works</a>
-    <a href="https://thinker.burrow.world/">Thinker quiz</a>
-    <a href="#pricing">Pricing</a>
-    <a class="login" href="https://app.burrow.world/">Log in</a>
-  </nav>
-  <a class="btn small" href="https://app.burrow.world/">Join Burrow</a>
-</header>
-
+<div class="hl"><a class="hl-skip" href="#main">Skip to content</a>
+<nav aria-label="Primary" class="hl-nav"><a class="hl-brand" href="#top"><span>Burrow</span><small>est. 2026</small></a>
+<div class="hl-nav-links"><a href="https://thinker.burrow.world">Thinker quiz</a><a href="#pricing">Pricing</a><a class="hl-nav-join" href="https://app.burrow.world">Join →</a></div>
+</nav>
 <main id="main">
-  <section class="hero wrap">
-    <div class="hero-copy">
-      <h1>A home for thinking, <em>not just saving.</em></h1>
-      <p class="lead">Save what finds you, see where it leads you. Burrow is built to be a living extension of your mind, from first thought, all the way down.</p>
-      <div class="actions">
-        <a class="btn" href="https://app.burrow.world/">Start your free trial</a>
-        <a class="link" href="https://thinker.burrow.world/">Find your thinking type</a>
-      </div>
-      <p class="fine">Two weeks free, then $15 a month or $150 a year.</p>
-    </div>
-    <div class="hero-art">
-      <img class="arch" src="img/reader.webp" width="502" height="640" alt="Painting of a woman in a white blouse reading a letter at her desk">
-      <svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 14 C 0 34, 2 54, 18 68 S 60 100, 78 78"/></svg>
-      <article class="card h1c"><p>Saving is not the same as thinking.</p><footer>collecting vs thinking</footer></article>
-      <article class="card h2c"><p>It is a conversation with the parts of yourself that don’t get…</p><footer>Writing isn’t therapy, by Lois Mac</footer></article>
-      <article class="card h3c"><p>Depth is a decision you make twice.</p><footer>the craft</footer></article>
-    </div>
-  </section>
-
-  <section class="deep">
-    <div class="wrap gap-grid">
-      <h2>Saving was never the hard part.</h2>
-      <div class="prose">
-        <p>You already save plenty. Screenshots, tabs, highlights, links sent to yourself, a notes app full of lines that made sense at the time. The collection grows and almost none of it gets used, which is the quiet cost of a tool that stops at keeping.</p>
-        <p>Burrow begins where the saving does. It holds what you save and asks a different question of it: what does this have to do with what you already think?</p>
-      </div>
-    </div>
-    <div class="wrap">
-      <h3 class="lives">What lives in a burrow</h3>
-      <div class="cards">
-        <figure class="tall"><div class="card pic"><img src="img/leopard.webp" width="960" height="540" loading="lazy" alt="Mosaic of a figure riding a leopard"><h4>Riding the Leopard</h4><p>You are here to experience, or: why differentiation is a moral obligation.</p><footer>Not Boring by Packy McCormick</footer></div><figcaption><b>Bookmarks</b> pages you meant to come back to</figcaption></figure>
-        <figure><div class="card"><h4>Traffic Jam of Thoughts</h4><p>okay so i was thinking about this on my walk — what if the reason we struggle to write is not that we have nothing to say but that we…</p></div><figcaption><b>Voice to text</b> thoughts said out loud on a walk</figcaption></figure>
-        <figure><div class="card"><h4>The Dark Surprise</h4><p>“It is a curious thing, the death of a loved one. We all know that our time in this world is limited…”</p></div><figcaption><b>Clippings</b> a paragraph worth keeping</figcaption></figure>
-        <figure><div class="card"><h4>Science Is Just Philosophy That Kept Going</h4><p>love that “Schrödinger’s Kittens” are now actual real experiments testing the fabric of the universe.</p></div><figcaption><b>Annotations</b> what you thought while reading</figcaption></figure>
-        <figure><div class="card"><h4>Underdog Permission Slip</h4><p>wait, here’s the actual tangent — what if the reason everyone loves underdog stories isn’t empathy for the underdog but SECRET…</p></div><figcaption><b>Tangents</b> the turn you took instead</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="how wrap" id="how">
-    <h2>How a thought moves through Burrow</h2>
-    <article class="step">
-      <div><h3>Save it the moment it finds you.</h3><p>A link, a line from a book, a screenshot, a thought you said out loud. Capture from your phone, your browser, or a shortcut, and it lands as a card. No sorting required on the way in.</p></div>
-      <img src="img/capture.webp" width="1600" height="750" loading="lazy" alt="Burrow’s home screen, with loose thoughts laid out as cards">
-    </article>
-    <article class="step flip">
-      <div><h3>Sit with it.</h3><p>The Thinking Space is where a card gets to be more than a bookmark. Add what you noticed, what it reminded you of, what you disagree with. Perspectives offers another angle on the card in front of you when you want one, and stays quiet when you don’t.</p></div>
-      <img src="img/thinking-space.webp" width="1600" height="750" loading="lazy" alt="The Thinking Space, bringing back three thoughts to revisit">
-    </article>
-    <article class="step full">
-      <img src="img/map.webp" width="1800" height="844" loading="lazy" alt="A collection laid out as a map, with trails drawn between its cards">
-      <div><h3>See what it belongs to.</h3><p>Your Library holds every card in a grid or on a map. Link two cards and a trail begins; follow it later and you’ll find the route your thinking took, detours included. The map is where you see the shape of what you’ve been circling for months without noticing.</p></div>
-    </article>
-    <div class="pair">
-      <article>
-        <img src="img/collection.webp" width="960" height="720" loading="lazy" alt="A collection called The Bad Memory that Created the Personal Essay">
-        <h3>Gather what’s gathering.</h3>
-        <p>When a handful of cards keep turning up together, make a Collection. It’s the rabbit hole with a floor, somewhere to put everything about one question so you can return to it instead of starting over.</p>
-        <a class="link" href="https://app.burrow.world/c/the-bad-memory-that-created-the-personal-essay-c62b8eb5">Open this collection</a>
-      </article>
-      <article>
-        <img src="img/writings.webp" width="480" height="360" loading="lazy" alt="A draft in Writings, with images placed beside the text">
-        <h3>Write from what you already know. <span class="soon">Coming soon</span></h3>
-        <p>Writings opens a plain page inside Burrow, with your cards a click away. Pull one in and it becomes a citation. Publish it, or keep it for yourself. Nothing here writes for you; it just gets the research out of the other tabs.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="pink">
-    <div class="wrap">
-      <h2>Burrow doesn’t do the thinking for you.</h2>
-      <div class="two">
-        <p>Plenty of tools now want to think on your behalf. They summarize what you saved before you read it, tag it before you decided what it was, and hand you a conclusion you never worked for. Burrow holds everything, resurfaces what’s ready to be used, and leaves the thinking to you.</p>
-        <p>Most tools are built to keep you on task. Burrow is built for the moment you wander off: the paragraph that sent you chasing a completely different question, the idea that turned into a late night. Those detours are where most real thinking starts, and you can follow them without losing the trail back.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="quiz" id="quiz">
-    <div class="wrap quiz-head">
-      <h2>There’s a pattern to how you think.</h2>
-      <div>
-        <p>Some people pull a problem apart. Some follow it somewhere unexpected. Some hold off deciding until it’s right. Fourteen questions find your thinking type, including the blind spot that comes with it.</p>
-        <div class="actions"><a class="btn" href="https://thinker.burrow.world/">Take the quiz</a><span class="fine">14 questions, about 4 minutes</span></div>
-      </div>
-    </div>
-    <div class="windows wrap" aria-hidden="true">
-      <img src="img/thinker-1.webp" alt="" loading="lazy"><img src="img/thinker-7.webp" alt="" loading="lazy"><img src="img/thinker-3.webp" alt="" loading="lazy"><img src="img/thinker-2.webp" alt="" loading="lazy"><img src="img/thinker-6.webp" alt="" loading="lazy"><img src="img/thinker-5.webp" alt="" loading="lazy"><img src="img/thinker-9.webp" alt="" loading="lazy"><img src="img/thinker-10.webp" alt="" loading="lazy"><img src="img/thinker-8.webp" alt="" loading="lazy"><img src="img/thinker-4.webp" alt="" loading="lazy">
-    </div>
-  </section>
-
-  <section class="deep believe">
-    <div class="wrap gap-grid">
-      <h2>What we believe</h2>
-      <div class="prose">
-        <p class="big">We believe thinking needs time and space, and both are getting harder to find.</p>
-        <p>There are enough spaces built for consuming. We wanted one built for the part that comes after, where what you’ve taken in has somewhere to go and a chance to become your own. We believe every thought deserves attention, including the small ones, and that you should be able to look back at a year and see evidence of your own mind at work.</p>
-        <p>Sometimes you walk away with an essay. Sometimes it’s a decision you’d been putting off, or a direction you didn’t have that morning. Sometimes it’s just knowing what you actually think about the question someone asked at dinner.</p>
-        <p class="sign">Team Burrow</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="pricing wrap" id="pricing">
-    <h2>One space. Two ways in.</h2>
-    <p class="lead">Full access either way. Pick the pace that suits you.</p>
-    <div class="plans">
-      <article>
-        <h3>Monthly</h3>
-        <p class="price">$15 <span>a month</span></p>
-        <p>after a 2-week free trial</p>
-        <ul><li>Full access to everything inside Burrow</li><li>Month to month, no commitment</li><li>Cancel anytime, keep access through your billing period</li></ul>
-        <a class="btn ghost" href="https://app.burrow.world/">Start your free trial</a>
-      </article>
-      <article class="year">
-        <h3>Yearly <span>2 months free</span></h3>
-        <p class="price">$150 <span>a year</span></p>
-        <p>after a 2-week free trial</p>
-        <ul><li>Full access to everything inside Burrow</li><li>Monthly founder recordings</li><li><em>Think Like Tech</em>, a dispatch every two weeks</li></ul>
-        <a class="btn" href="https://app.burrow.world/">Start your free trial</a>
-      </article>
-    </div>
-  </section>
-
-  <section class="faq wrap" id="faq">
-    <h2>What people ask</h2>
-    <div>
-      <details open><summary>What is Burrow?</summary><p>A space for your thoughts to grow. Capture ideas the moment they hit, connect them visually, and follow a thought all the way down.</p></details>
-      <details><summary>Who is Burrow for?</summary><p>Thinkers, writers, founders, researchers: anyone who collects half-formed thoughts and wants somewhere to develop them.</p></details>
-      <details><summary>How is Burrow different from a note-taking app?</summary><p>Most note apps store thoughts in isolation. Burrow is a spatial canvas, not a list, so connections show and your thinking has shape.</p></details>
-      <details><summary>Does Burrow work on mobile?</summary><p>Burrow is currently optimized for desktop use. Mobile access is something we’re actively working on.</p></details>
-      <details><summary>Is there a free trial?</summary><p>Yes. Every plan starts with two weeks free, full access, no commitment. Questions first? <a href="mailto:niki@burrow.world">niki@burrow.world</a>.</p></details>
-      <details><summary>Can I cancel anytime?</summary><p>Yes. You can cancel your subscription at any time, and you’ll retain access through the end of your billing period.</p></details>
-    </div>
-  </section>
-
-  <section class="club" id="research-club">
-    <div class="wrap gap-grid">
-      <div>
-        <h2>Spend a month with one question.</h2>
-        <p>Curiosity is easy to start and hard to keep. The Research Club is a free monthly cohort that keeps you on one question for a full month. Coming soon.</p>
-      </div>
-      <form id="club-form" action="https://app.kit.com/forms/9632772/subscriptions" method="post">
-        <label for="rc-question">A question you can’t stop thinking about <span>(optional)</span></label>
-        <input id="rc-question" name="fields[research_question]" type="text" maxlength="300" autocomplete="off">
-        <div class="two-in">
-          <div><label for="rc-name">First name</label><input id="rc-name" name="first_name" type="text" maxlength="100" autocomplete="given-name" required></div>
-          <div><label for="rc-email">Email</label><input id="rc-email" name="email_address" type="email" autocomplete="email" required></div>
-        </div>
-        <button class="btn on-dark" type="submit">Join the next cohort</button>
-        <p id="club-status" role="status"></p>
-      </form>
-    </div>
-  </section>
-
-  <section class="close wrap">
-    <div class="den" aria-hidden="true"><img src="img/bunny.webp" width="320" height="320" loading="lazy" alt=""></div>
-    <div>
-      <h2>bur·row</h2>
-      <dl>
-        <dt>verb</dt><dd>to dig past the surface of a thought and stay long enough to see what’s underneath.</dd>
-        <dt>noun</dt><dd>the home you return to when you’re ready to know what you actually think.</dd>
-      </dl>
-      <div class="actions"><a class="btn" href="https://app.burrow.world/">Join Burrow</a><span class="fine">Two weeks free. Your cards are yours either way.</span></div>
-    </div>
-  </section>
+<section aria-labelledby="hero-title" class="hl-hero" id="top"><svg aria-hidden="true" class="hl-grain" xmlns="http://www.w3.org/2000/svg"><filter id="hl-grain"><feturbulence basefrequency="0.65" numoctaves="4" seed="3" stitchtiles="stitch" type="fractalNoise"></feturbulence><fecolormatrix type="matrix" values="0 0 0 0 0.231  0 0 0 0 0.086  0 0 0 0 0.055  -2.4 0 0 0 1.25"></fecolormatrix></filter><rect filter="url(#hl-grain)" height="100%" width="100%"></rect></svg><div class="hl-hero-rain">
+<div aria-hidden="true" class="bl-rain">
+<div class="bl-rain-slot s2">
+<div class="bl-rain-card">
+<p class="bl-rain-quote">Because writing isn’t a vehicle for self-improvement. It’s not a productivity tool or a branding exercise or a route to enlightenment. It doesn’t make you clean or deft or morally superior. It is a conversation with the parts of yourself that don’t get …</p>
+<span class="bl-rain-src"><i>↗</i>Writing isn’t therapy, by Lois Mac</span><div class="bl-rain-tags"><span class="bl-rain-count"><svg aria-hidden="true" class="bl-rain-lnk" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.2" viewbox="0 0 16 10"><path d="M6.6 5H9.4"></path><path d="M6.9 2.4H4.3a2.6 2.6 0 0 0 0 5.2h2.6"></path><path d="M9.1 2.4h2.6a2.6 2.6 0 0 1 0 5.2H9.1"></path></svg> 1</span><span class="bl-rain-tag">reads from the internet</span><span class="bl-rain-tag">writing practice</span></div>
+</div>
+</div>
+<div class="bl-rain-slot s3">
+<div class="bl-rain-card is-link">
+<img alt="" class="bl-rain-thumb" height="250" src="img/rain-1.webp" width="400"/><span class="bl-rain-domain"><svg aria-hidden="true" class="bl-rain-lnk" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.2" viewbox="0 0 16 10"><path d="M6.6 5H9.4"></path><path d="M6.9 2.4H4.3a2.6 2.6 0 0 0 0 5.2h2.6"></path><path d="M9.1 2.4h2.6a2.6 2.6 0 0 1 0 5.2H9.1"></path></svg> aeon.co</span><p class="bl-rain-headline">Why is pop culture obsessed with battles between good and evil? | Aeon Essays</p>
+<p class="bl-rain-desc">Pop culture today is obsessed with the battle between good and evil. Traditional folktales neve…</p>
+<div class="bl-rain-tags"><span class="bl-rain-tag">rabbit holes to explore (aug ’26)</span></div>
+</div>
+</div>
+<div class="bl-rain-slot s7">
+<div class="bl-rain-card is-coll">
+<img alt="" class="bl-rain-thumb" height="200" src="img/rain-3.webp" width="400"/>
+<div class="bl-rain-coll-body"><span class="bl-rain-meta">◯ 27 thoughts</span><p class="bl-rain-headline">Can AI Learn to Have Taste?</p>
+</div>
+</div>
+</div>
+<div class="bl-rain-slot s8">
+<div class="bl-rain-card"><span class="bl-rain-num">01</span><p class="bl-rain-quote">Saving is not the same as thinking.</p>
+<div class="bl-rain-tags"><span class="bl-rain-tag">collecting vs thinking</span></div>
+</div>
+</div>
+<div class="bl-rain-slot s10">
+<div class="bl-rain-card">
+<p class="bl-rain-quote">burrow, noun. The home you return to when you are ready to know what you actually think.</p>
+<span class="bl-rain-src"><i>↗</i>Burrow Dictionary</span><div class="bl-rain-tags"><span class="bl-rain-tag">definitions</span></div>
+</div>
+</div>
+<div class="bl-rain-slot s11">
+<div class="bl-rain-card">
+<p class="bl-rain-quote">Your folders are full and nothing has happened.</p>
+<div class="bl-rain-tags"><span class="bl-rain-count"><svg aria-hidden="true" class="bl-rain-lnk" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.2" viewbox="0 0 16 10"><path d="M6.6 5H9.4"></path><path d="M6.9 2.4H4.3a2.6 2.6 0 0 0 0 5.2h2.6"></path><path d="M9.1 2.4h2.6a2.6 2.6 0 0 1 0 5.2H9.1"></path></svg> 2</span><span class="bl-rain-tag">field notes</span></div>
+</div>
+</div>
+<div class="bl-rain-slot s12">
+<div class="bl-rain-card">
+<p class="bl-rain-quote">Depth is a decision you make twice.</p>
+<div class="bl-rain-tags"><span class="bl-rain-tag">the craft</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="hl-hero-copy">
+<img alt="" class="hl-hero-bunny" height="320" src="img/bunny.webp" width="320"/>
+<h1 id="hero-title">A home for <em class="hl-script">thinking,</em><br/>not just saving.</h1>
+<p class="hl-hero-sub"><em>Save what finds you, see where it leads you.</em><br/>Burrow is built to be a living extension of your mind, from first thought, <em>all the way down</em>.</p>
+<div class="hl-hero-ctas"><a class="hl-btn hl-btn--blue" href="https://app.burrow.world">Join Burrow →</a><a class="hl-soft-link" href="#mission">or read a little first</a></div>
+</div>
+</section>
+<section aria-labelledby="world-title" class="hl-world" id="mission">
+<div aria-hidden="true" class="hl-dots"></div>
+<div class="hl-world-inner">
+<h2 class="hl-h-xl" id="world-title">A whole world, made of <span class="hx-hl">your own thinking.</span></h2>
+<p class="hl-body">Everything you save and everything you think about it lives in one space. The article, your reaction to it, the quote it reminded you of, and the question you’re still turning over all sit together, close enough to find each other. Every card has room to be picked up again: written under, rearranged, linked to the one beside it, returned to a year later with the whole conversation still there.</p>
+</div>
+</section>
+<section aria-labelledby="saving-title" class="hl-sec hl-saving">
+<div class="hl-two">
+<div class="hl-saving-head"><span aria-hidden="true" class="hl-note">let's be honest ↓</span><h2 class="hl-h-lg" id="saving-title">Saving was never <em>the hard part.</em></h2>
+</div>
+<div class="hl-saving-copy">
+<p class="hl-body">You already save plenty. Screenshots, tabs, highlights, links sent to yourself, a notes app full of lines that made sense at the time. The collection grows and almost none of it gets used, which is the quiet cost of a tool that stops at keeping. Burrow begins where the saving does. It holds what you save and asks a different question of it: what does this have to do with what you already think?</p>
+<a class="hl-soft-link" href="#pricing">already sold? see pricing →</a></div>
+</div>
+</section>
+<section aria-labelledby="inv-title" class="hl-inv">
+<div aria-hidden="true" class="hl-dots"></div>
+<h2 class="hl-h-sm hl-center" id="inv-title">What lives in a <em>burrow</em></h2>
+<div aria-label="Ten kinds of thing to keep in Burrow" class="hl-inv-grid" role="group" tabindex="0">
+<figure>
+<div class="hl-inv-card">
+<article class="hx-tc is-link">
+<img alt="" decoding="async" loading="lazy" src="img/riding-the-leopard.webp"/>
+<div class="hx-tc-body"><span class="hx-tc-site"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" viewbox="0 0 16 16"><circle cx="8" cy="8" r="6.2"></circle><path d="M1.8 8h12.4M8 1.8c1.8 1.9 2.6 3.9 2.6 6.2S9.8 12.3 8 14.2C6.2 12.3 5.4 10.3 5.4 8S6.2 3.7 8 1.8Z"></path></svg>Not Boring by Packy McCormick</span><h4 class="hx-tc-title">Riding the Leopard</h4><p class="hx-tc-text is-1">You are here to experience, or: why differentiation is a moral obligation.</p>
+</div>
+</article></div>
+<figcaption><span>bookmarks</span><small>pages you meant to come back to</small></figcaption></figure>
+<figure>
+<div class="hl-inv-card">
+<article class="hx-tc is-map">
+<header class="hx-map-head">
+<div><h4>Can AI Learn to Have Taste?</h4><span class="hx-map-by">by Niki Dunagin · 26 thoughts</span></div>
+<div aria-hidden="true" class="hx-map-modes"><span>Reader</span><span class="is-on">Map</span></div>
+</header><svg aria-label="Map of the collection “Can AI Learn to Have Taste?”: 26 connected thoughts" class="hx-map-svg" preserveaspectratio="xMidYMid slice" role="img" viewbox="-671 -804 2492 1990.2"><defs><pattern height="32" id="hxg_R_14j4daq_" patternunits="userSpaceOnUse" width="32"><circle class="hx-map-grid" cx="1.5" cy="1.5" r="1.5"></circle></pattern><filter height="140%" id="hxs_R_14j4daq_" width="120%" x="-10%" y="-10%"><fedropshadow dx="0" dy="6" flood-color="#2d1b1e" flood-opacity="0.09" stddeviation="8"></fedropshadow></filter></defs><rect fill="url(#hxg_R_14j4daq_)" height="1990.2" width="2492" x="-671" y="-804"></rect><g class="hx-map-links"><path d="M 833 351.7 Q 874.8425 223.125 839 92.75"></path><path d="M 833 351.7 Q 626.9071324330707 319.881727921835 424 368"></path><path d="M 839 92.75 Q 1075.5036878246738 -10.596800968047816 1269 -181.4"></path><path d="M 796 606.6 Q 631.5955260675747 453.6305293497997 424 368"></path><path d="M 424 368 Q 212.7868453604986 509.4837209972584 56 709.6"></path><path d="M 1234 493.6 Q 1283.4487154770536 308.19987820211827 1253 118.75"></path><path d="M 1253 118.75 Q 1413.927617632882 281.3501460885105 1621 378.6"></path><path d="M 424 368 Q 370.61104251838253 545.8215656747685 397 729.6"></path><path d="M 424 368 Q 288.1797967525772 170.9168642683277 95 29.599999999999994"></path><path d="M -98 264.6 Q 155.22764468827864 355.53761579031476 424 368"></path><path d="M 1527 2.5999999999999943 Q 1374.3885345032456 23.847263916395192 1253 118.75"></path><path d="M 508 123.6 Q 429.34 233.20000000000002 424 368"></path><path d="M 32 -354.4 Q 24.027700762024978 -155.9240759062697 95 29.599999999999994"></path><path d="M 95 29.599999999999994 Q -188.1342954308915 -2.383913938926227 -469 45.599999999999994"></path><path d="M -343 -328.4 Q -149.31410634212676 -118.42911011773316 95 29.599999999999994"></path><path d="M -98 264.6 Q -183.53097770782477 -47.173879361859896 -343 -328.4"></path><path d="M -98 264.6 Q -305.2949716219734 343.9302889207222 -471 491.6"></path><path d="M -242 811.6 Q -80.04650935362162 798.4445118884389 56 709.6"></path><path d="M -242 811.6 Q 160.03966160236118 497.07637529327167 508 123.6"></path><path d="M 536 -167.4 Q 482.18388960863354 -25.73110340535485 508 123.6"></path><path d="M 640 1046.6 Q 550.2458662279856 863.7648407148248 397 729.6"></path><path d="M 796 606.6 Q 865.684958147584 783.7383826503151 1002 916.6"></path><path d="M 1290 735.6 Q 1298.3 606.2 1234 493.6"></path><path d="M -471 491.6 Q 381.4530792111666 532.5999724804852 1234 493.6"></path><path d="M 1269 -181.4 Q 1109.3957833442532 -278.0142149256799 924 -298.9"></path><path d="M 667 -664.4 Q 482.0496332879909 -559.28975143644 349 -393.3"></path></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="79.4" rx="16" width="260" x="703" y="312"></rect><text class="hx-map-body" font-size="12.5" x="719" y="341.5">Can AI learn to have taste?</text><g><rect class="hx-map-pill" height="18" rx="9" width="52" x="719" y="357.4"></rect><circle class="hx-map-dot" cx="728" cy="366.4" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="735" y="370">taste</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="1104" y="424"></rect><g class="hx-map-src"><path d="M 1120 447 h 4 M 1121 444.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M 1123 444.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="1129" y="450.5">Taste is the new intelligence</text></g><text class="hx-map-body" font-size="12.5" x="1120" y="474.5">Every platform, every scroll, every</text><text class="hx-map-body" font-size="12.5" x="1120" y="493.9">second—more inputs, more noise, more</text><text class="hx-map-body" font-size="12.5" x="1120" y="513.3">things trying to hook your…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="1120" y="529.2"></rect><circle class="hx-map-dot" cx="1129" cy="538.2" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="1136" y="541.8000000000001">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="-74" y="640"></rect><g class="hx-map-src"><path d="M -58 663 h 4 M -57 660.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M -55 660.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="-49" y="666.5">WTF is taste and why is it the new inte…</text></g><text class="hx-map-body" font-size="12.5" x="-58" y="690.5">There's a growing narrative that</text><text class="hx-map-body" font-size="12.5" x="-58" y="709.9">taste is the new superpower - the</text><text class="hx-map-body" font-size="12.5" x="-58" y="729.3">trait that separates originality…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="-58" y="745.2"></rect><circle class="hx-map-dot" cx="-49" cy="754.2" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="-42" y="757.8000000000001">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="378" y="54"></rect><g class="hx-map-src"><path d="M 394 77 h 4 M 395 74.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M 397 74.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="403" y="80.5">WTF is taste and why is it the new inte…</text></g><text class="hx-map-body" font-size="12.5" x="394" y="104.5">To appreciate, discern, and judge</text><text class="hx-map-body" font-size="12.5" x="394" y="123.9">with authority, you need more than</text><text class="hx-map-body" font-size="12.5" x="394" y="143.3">surface-level familiarity. Consider…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="394" y="159.2"></rect><circle class="hx-map-dot" cx="403" cy="168.2" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="410" y="171.79999999999998">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="267" y="660"></rect><g class="hx-map-src"><path d="M 283 683 h 4 M 284 680.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M 286 680.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="292" y="686.5">WTF is taste and why is it the new inte…</text></g><text class="hx-map-body" font-size="12.5" x="283" y="710.5">True taste is stubbornly</text><text class="hx-map-body" font-size="12.5" x="283" y="729.9">individualistic. It emerges quietly,</text><text class="hx-map-body" font-size="12.5" x="283" y="749.3">gradually, often through personal…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="283" y="765.2"></rect><circle class="hx-map-dot" cx="292" cy="774.2" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="299" y="777.8000000000001">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="-228" y="195"></rect><g class="hx-map-src"><path d="M -212 218 h 4 M -211 215.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M -209 215.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="-203" y="221.5">WTF is taste and why is it the new inte…</text></g><text class="hx-map-body" font-size="12.5" x="-212" y="245.5">So, even if your taste is</text><text class="hx-map-body" font-size="12.5" x="-212" y="264.9">thoughtful, the platform pressures</text><text class="hx-map-body" font-size="12.5" x="-212" y="284.3">you to flatten it into something…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="-212" y="300.2"></rect><circle class="hx-map-dot" cx="-203" cy="309.2" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="-196" y="312.8">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="666" y="537"></rect><g class="hx-map-src"><path d="M 682 560 h 4 M 683 557.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M 685 557.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="691" y="563.5">WTF is taste and why is it the new inte…</text></g><text class="hx-map-body" font-size="12.5" x="682" y="587.5">But when everyone starts talking</text><text class="hx-map-body" font-size="12.5" x="682" y="606.9">about taste, especially in the same</text><text class="hx-map-body" font-size="12.5" x="682" y="626.3">aesthetic tone and on the same…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="682" y="642.2"></rect><circle class="hx-map-dot" cx="691" cy="651.2" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="698" y="654.8000000000001">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="-35" y="-40"></rect><g class="hx-map-src"><path d="M -19 -17 h 4 M -18 -19.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M -16 -19.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="-10" y="-13.5">WTF is taste and why is it the new inte…</text></g><text class="hx-map-body" font-size="12.5" x="-19" y="10.5">But the way taste is being packaged</text><text class="hx-map-body" font-size="12.5" x="-19" y="29.9">- polished and made for virality -</text><text class="hx-map-body" font-size="12.5" x="-19" y="49.3">feels like it's diluting the very…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="-19" y="65.19999999999999"></rect><circle class="hx-map-dot" cx="-10" cy="74.19999999999999" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="-3" y="77.8">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="1139" y="-251"></rect><g class="hx-map-src"><path d="M 1155 -228 h 4 M 1156 -230.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M 1158 -230.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="1164" y="-224.5">Your AI is showing - by Ellen</text></g><text class="hx-map-body" font-size="12.5" x="1155" y="-200.5">By its very nature, AI can't give</text><text class="hx-map-body" font-size="12.5" x="1155" y="-181.1">you anything truly original. And</text><text class="hx-map-body" font-size="12.5" x="1155" y="-161.7">that's where it's always going to…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="1155" y="-145.8"></rect><circle class="hx-map-dot" cx="1164" cy="-136.8" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="1171" y="-133.20000000000002">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="79.4" rx="16" width="260" x="219" y="-433"></rect><text class="hx-map-body" font-size="12.5" x="235" y="-403.5">When does taste become trend?</text><g><rect class="hx-map-pill" height="18" rx="9" width="35.2" x="235" y="-387.6"></rect><circle class="hx-map-dot" cx="244" cy="-378.6" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="251" y="-375">ai</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="1397" y="-67"></rect><g class="hx-map-src"><path d="M 1413 -44 h 4 M 1414 -46.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M 1416 -46.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="1422" y="-40.5">Taste is the new intelligence</text></g><text class="hx-map-body" font-size="12.5" x="1413" y="-16.5">The internet has flattened</text><text class="hx-map-body" font-size="12.5" x="1413" y="2.8999999999999986">information access so thoroughly</text><text class="hx-map-body" font-size="12.5" x="1413" y="22.299999999999997">that hoarding knowledge is no longe…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="1413" y="38.199999999999996"></rect><circle class="hx-map-dot" cx="1422" cy="47.199999999999996" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="1429" y="50.8">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="1491" y="309"></rect><g class="hx-map-src"><path d="M 1507 332 h 4 M 1508 329.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M 1510 329.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="1516" y="335.5">Taste is the new intelligence</text></g><text class="hx-map-body" font-size="12.5" x="1507" y="359.5">In an age where AI can generate</text><text class="hx-map-body" font-size="12.5" x="1507" y="378.9">anything, the question is no longer</text><text class="hx-map-body" font-size="12.5" x="1507" y="398.3">"can it be made?" but "is it worth…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="1507" y="414.2"></rect><circle class="hx-map-dot" cx="1516" cy="423.2" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="1523" y="426.8">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="103.5" rx="16" width="260" x="1123" y="67"></rect><g class="hx-map-src"><path d="M 1139 90 h 4 M 1140 87.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M 1142 87.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="1148" y="93.5">badgirlmedia.com</text></g><text class="hx-map-title" font-size="14" x="1139" y="118">Taste Is the New Intelligence</text><g><rect class="hx-map-pill" height="18" rx="9" width="102.39999999999999" x="1139" y="136.5"></rect><circle class="hx-map-dot" cx="1148" cy="145.5" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="1155" y="149.1">Internet Reads</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="103.5" rx="16" width="260" x="709" y="41"></rect><g class="hx-map-src"><path d="M 725 64 h 4 M 726 61.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M 728 61.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="734" y="67.5">thecontentgirl.substack.com</text></g><text class="hx-map-title" font-size="14" x="725" y="92">Your AI Is Showing</text><g><rect class="hx-map-pill" height="18" rx="9" width="102.39999999999999" x="725" y="110.5"></rect><circle class="hx-map-dot" cx="734" cy="119.5" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="741" y="123.1">Internet Reads</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="122" rx="16" width="260" x="294" y="307"></rect><g class="hx-map-src"><path d="M 310 330 h 4 M 311 327.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M 313 327.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="319" y="333.5">thechequebook.substack.com</text></g><text class="hx-map-title" font-size="14" x="310" y="358">WTF Is Taste, and Why Is It the</text><text class="hx-map-title" font-size="14" x="310" y="376.5">New…</text><g><rect class="hx-map-pill" height="18" rx="9" width="102.39999999999999" x="310" y="395"></rect><circle class="hx-map-dot" cx="319" cy="404" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="326" y="407.6">Internet Reads</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="-599" y="-24"></rect><g class="hx-map-src"><path d="M -583 -1 h 4 M -582 -3.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M -580 -3.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="-574" y="2.5">Burrow — A calm space for thought</text></g><text class="hx-map-body" font-size="12.5" x="-583" y="26.5">Taste as an idea is supposed to</text><text class="hx-map-body" font-size="12.5" x="-583" y="45.9">stand out against the boring trends,</text><text class="hx-map-body" font-size="12.5" x="-583" y="65.3">but once the tastemakers create a…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="-583" y="81.19999999999999"></rect><circle class="hx-map-dot" cx="-574" cy="90.19999999999999" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="-567" y="93.79999999999998">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="-473" y="-398"></rect><g class="hx-map-src"><path d="M -457 -375 h 4 M -456 -377.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M -454 -377.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="-448" y="-371.5">Burrow — A calm space for thought</text></g><text class="hx-map-body" font-size="12.5" x="-457" y="-347.5">Algorithms reward what is</text><text class="hx-map-body" font-size="12.5" x="-457" y="-328.1">consumable, aka what is trending.</text><text class="hx-map-body" font-size="12.5" x="-457" y="-308.7">Therefore algorithms are rewarding…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="-457" y="-292.8"></rect><circle class="hx-map-dot" cx="-448" cy="-283.8" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="-441" y="-280.2">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="-98" y="-424"></rect><g class="hx-map-src"><path d="M -82 -401 h 4 M -81 -403.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M -79 -403.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="-73" y="-397.5">Burrow — A calm space for thought</text></g><text class="hx-map-body" font-size="12.5" x="-82" y="-373.5">AI may not be capable of signaling</text><text class="hx-map-body" font-size="12.5" x="-82" y="-354.1">what is taste and what is trend, but</text><text class="hx-map-body" font-size="12.5" x="-82" y="-334.7">it can learn to follow what the…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="-82" y="-318.8"></rect><circle class="hx-map-dot" cx="-73" cy="-309.8" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="-66" y="-306.2">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="-601" y="422"></rect><g class="hx-map-src"><path d="M -585 445 h 4 M -584 442.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M -582 442.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="-576" y="448.5">Burrow — A calm space for thought</text></g><text class="hx-map-body" font-size="12.5" x="-585" y="472.5">Platforms have made it where taste</text><text class="hx-map-body" font-size="12.5" x="-585" y="491.9">has to be consumable to be seen.</text><text class="hx-map-body" font-size="12.5" x="-585" y="511.3">Edges have to be smoothed and…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="-585" y="527.2"></rect><circle class="hx-map-dot" cx="-576" cy="536.2" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="-569" y="539.8000000000001">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="-372" y="742"></rect><g class="hx-map-src"><path d="M -356 765 h 4 M -355 762.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M -353 762.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="-347" y="768.5">Burrow — A calm space for thought</text></g><text class="hx-map-body" font-size="12.5" x="-356" y="792.5">Taste isn't a trait, it's a</text><text class="hx-map-body" font-size="12.5" x="-356" y="811.9">skillset. It's a skill that takes</text><text class="hx-map-body" font-size="12.5" x="-356" y="831.3">time, study, precision, but that's…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="-356" y="847.2"></rect><circle class="hx-map-dot" cx="-347" cy="856.2" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="-340" y="859.8000000000001">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="406" y="-237"></rect><g class="hx-map-src"><path d="M 422 -214 h 4 M 423 -216.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M 425 -216.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="431" y="-210.5">Burrow — A calm space for thought</text></g><text class="hx-map-body" font-size="12.5" x="422" y="-186.5">If AI studies (or is fed) fashion,</text><text class="hx-map-body" font-size="12.5" x="422" y="-167.1">architecture, design, etc- can it</text><text class="hx-map-body" font-size="12.5" x="422" y="-147.7">start discerning what is "tasteful"…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="422" y="-131.8"></rect><circle class="hx-map-dot" cx="431" cy="-122.80000000000001" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="438" y="-119.20000000000002">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="872" y="847"></rect><g class="hx-map-src"><path d="M 888 870 h 4 M 889 867.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M 891 867.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="897" y="873.5">Burrow — A calm space for thought</text></g><text class="hx-map-body" font-size="12.5" x="888" y="897.5">Maybe it's not taste that's being</text><text class="hx-map-body" font-size="12.5" x="888" y="916.9">flattened, but the concept of it.</text><text class="hx-map-body" font-size="12.5" x="888" y="936.3">Taste has become it's own problem…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="888" y="952.2"></rect><circle class="hx-map-dot" cx="897" cy="961.2" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="904" y="964.8000000000001">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="510" y="977"></rect><g class="hx-map-src"><path d="M 526 1000 h 4 M 527 997.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M 529 997.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="535" y="1003.5">Burrow — A calm space for thought</text></g><text class="hx-map-body" font-size="12.5" x="526" y="1027.5">Another way to look at taste is</text><text class="hx-map-body" font-size="12.5" x="526" y="1046.9">instead of looking at it as a skill</text><text class="hx-map-body" font-size="12.5" x="526" y="1066.3">or a magic touch, it's a daily…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="526" y="1082.2"></rect><circle class="hx-map-dot" cx="535" cy="1091.2" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="542" y="1094.8">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="1160" y="666"></rect><g class="hx-map-src"><path d="M 1176 689 h 4 M 1177 686.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M 1179 686.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="1185" y="692.5">Burrow — A calm space for thought</text></g><text class="hx-map-body" font-size="12.5" x="1176" y="716.5">When everyone can have an opinion</text><text class="hx-map-body" font-size="12.5" x="1176" y="735.9">and everyone can share knowledge</text><text class="hx-map-body" font-size="12.5" x="1176" y="755.3">faster than ever, can everyone have…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="1176" y="771.2"></rect><circle class="hx-map-dot" cx="1185" cy="780.2" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="1192" y="783.8000000000001">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="118.19999999999999" rx="16" width="260" x="794" y="-358"></rect><text class="hx-map-body" font-size="12.5" x="810" y="-328.5">If AI can't create anything original</text><text class="hx-map-body" font-size="12.5" x="810" y="-309.1">because it is only capable of</text><text class="hx-map-body" font-size="12.5" x="810" y="-289.7">generating off something else, is…</text><g><rect class="hx-map-pill" height="18" rx="9" width="175.2" x="810" y="-273.8"></rect><circle class="hx-map-dot" cx="819" cy="-264.8" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="826" y="-261.2">Can AI Learn to Have Taste?</text></g></g><g><rect class="hx-map-card" filter="url(#hxs_R_14j4daq_)" height="139.2" rx="16" width="260" x="537" y="-734"></rect><g class="hx-map-src"><path d="M 553 -711 h 4 M 554 -713.5 h -1.5 a 2.5 2.5 0 0 0 0 5 h 1.5 M 556 -713.5 h 1.5 a 2.5 2.5 0 0 1 0 5 h -1.5" fill="none" stroke-width="0.9"></path><text font-size="10.4" x="562" y="-707.5">Film Studio A24 Valued At $3.5 Billion…</text></g><text class="hx-map-body" font-size="12.5" x="553" y="-683.5">Thrive Capital invested $75 million</text><text class="hx-map-body" font-size="12.5" x="553" y="-664.1">into the studio, in addition to more</text><text class="hx-map-body" font-size="12.5" x="553" y="-644.7">support from existing investors…</text><g><rect class="hx-map-pill" height="18" rx="9" width="35.2" x="553" y="-628.8"></rect><circle class="hx-map-dot" cx="562" cy="-619.8" r="2.6"></circle><text class="hx-map-tag" font-size="10.4" x="569" y="-616.1999999999999">ai</text></g></g></svg></article></div>
+<figcaption><span>screenshots</span><small>the fastest way to keep what you saw</small></figcaption></figure>
+<figure>
+<div class="hl-inv-card">
+<article class="hx-tc"><h4 class="hx-tc-title">Traffic Jam of Thoughts</h4><p class="hx-tc-text">okay so i was thinking about this on my walk — what if the reason we struggle to write is not that we have nothing to say but that we…</p>
+<div class="hx-tc-tags"><span>voice to text</span><span>thoughts</span><span>ideas</span></div>
+</article></div>
+<figcaption><span>voice to text</span><small>thoughts said out loud on a walk</small></figcaption></figure>
+<figure>
+<div class="hl-inv-card">
+<article class="hx-tc"><h4 class="hx-tc-title">The Dark Surprise</h4><p class="hx-tc-text">“It is a curious thing, the death of a loved one. We all know that our time in this world is limited, and that eventually all of us will en…</p>
+<div class="hx-tc-tags"><span>clipping</span><span>literature</span><span>quote</span></div>
+</article></div>
+<figcaption><span>clippings</span><small>a paragraph worth keeping</small></figcaption></figure>
+<figure>
+<div class="hl-inv-card">
+<article class="hx-tc"><h4 class="hx-tc-title">Science Is Just Philosophy That Kept Going</h4><p class="hx-tc-text">love that “Schrödinger’s Kittens” are now actual real experiments testing the fabric of the universe. science is just philosophy that…</p>
+<div class="hx-tc-tags"><span>science</span></div>
+</article></div>
+<figcaption><span>annotations</span><small>what you thought while reading</small></figcaption></figure>
+<figure>
+<div class="hl-inv-card">
+<article class="hx-tc"><h4 class="hx-tc-title">Underdog Permission Slip</h4><p class="hx-tc-text">wait, here’s the actual tangent — what if the reason everyone loves underdog stories isn’t empathy for the underdog but SECRET…</p>
+<div class="hx-tc-tags"><span>tangent</span><span>ideas</span><span>writing</span></div>
+</article></div>
+<figcaption><span>tangents</span><small>the turn you took instead</small></figcaption></figure>
+<figure>
+<div class="hl-inv-card">
+<article class="hx-tc is-step"><span class="hx-tc-label">Step 4</span><p class="hx-tc-text">How can I help break the cycle? Showing what exists outside the cycle. Showing how I am actively going from launching services where I am the provider, to…</p>
+</article></div>
+<figcaption><span>threads</span><small>ideas that keep meeting each other</small></figcaption></figure>
+<figure>
+<div class="hl-inv-card">
+<article class="hx-tc"><h4 class="hx-tc-title">Borges Reference</h4><p class="hx-tc-text">[1] Borges, J.L. “The Garden of Forking Paths” (1941). The central metaphor here — that time is not a line but a labyrinth of possibilities —…</p>
+<div class="hx-tc-tags"><span>footnote</span><span>reference</span><span>borges</span></div>
+</article></div>
+<figcaption><span>sources</span><small>where it came from</small></figcaption></figure>
+<figure>
+<div class="hl-inv-card">
+<article class="hx-tc"><h4 class="hx-tc-title">The Case for Slow Reading</h4><p class="hx-tc-text">Draft: The Case for Slow Reading. We have built an entire culture around consuming content faster. Summaries, audiobooks at 2…</p>
+<div class="hx-tc-tags"><span>draft</span><span>essay</span><span>reading</span></div>
+</article></div>
+<figcaption><span>drafts</span><small>not finished, not lost</small></figcaption></figure>
+<figure>
+<div class="hl-inv-card">
+<article class="hx-tc"><h4 class="hx-tc-title">The Ordinary Becomes Extraordinary</h4><p class="hx-tc-text">someone filmed a random walk around the Berlin Wall in summer 1989 — just months before it fell. no dramatic context, just a city…</p>
+<div class="hx-tc-tags"><span>history</span></div>
+</article></div>
+<figcaption><span>content</span><small>what it all turned into</small></figcaption></figure>
+</div>
+</section>
+<section aria-labelledby="how-title" class="hl-how">
+<div aria-hidden="true" class="hl-how-grid"></div>
+<div class="hl-wrap hl-how-head">
+<h2 class="hl-how-title" id="how-title">How a thought moves through Burrow</h2>
+</div>
+<div class="hl-wrap hl-how-stage">
+<div aria-label="How a thought moves through Burrow" class="hl-how-tabs" role="tablist">
+<button aria-controls="step-0" aria-selected="true" id="step-tab-0" role="tab" type="button"><span>I</span> Capture</button>
+<button aria-controls="step-1" aria-selected="false" id="step-tab-1" role="tab" tabindex="-1" type="button"><span>II</span> Thinking Space</button>
+<button aria-controls="step-2" aria-selected="false" id="step-tab-2" role="tab" tabindex="-1" type="button"><span>III</span> Library and Trails</button>
+<button aria-controls="step-3" aria-selected="false" id="step-tab-3" role="tab" tabindex="-1" type="button"><span>IV</span> Collections</button>
+<button aria-controls="step-4" aria-selected="false" id="step-tab-4" role="tab" tabindex="-1" type="button"><span>V</span> Writings</button></div>
+<div aria-labelledby="step-tab-0" class="hl-step" id="step-0" role="tabpanel">
+<div class="hl-how-frame">
+<picture><source media="(max-width: 767px)" srcset="img/capture-m.webp"/><img alt="Loose thoughts laid out as cards on the Burrow home screen" height="750" src="img/capture.webp" width="1600"/></picture><span aria-hidden="true" class="hl-crop is-tl"></span><span aria-hidden="true" class="hl-crop is-tr"></span><span aria-hidden="true" class="hl-crop is-bl"></span><span aria-hidden="true" class="hl-crop is-br"></span></div>
+<div class="hl-how-copy">
+<h3>Save it the moment it finds you.</h3>
+<p>A link, a line from a book, a screenshot, a thought you said out loud. Capture from your phone, your browser, or a shortcut, and it lands as a card. No sorting required on the way in.</p>
+</div>
+</div>
+<div aria-labelledby="step-tab-1" class="hl-step" hidden="" id="step-1" role="tabpanel">
+<div class="hl-how-frame">
+<picture><source media="(max-width: 767px)" srcset="img/thinking-space-m.webp"/><img alt="The Thinking Space bringing back older thoughts" height="750" loading="lazy" src="img/thinking-space.webp" width="1600"/></picture><span aria-hidden="true" class="hl-crop is-tl"></span><span aria-hidden="true" class="hl-crop is-tr"></span><span aria-hidden="true" class="hl-crop is-bl"></span><span aria-hidden="true" class="hl-crop is-br"></span></div>
+<div class="hl-how-copy">
+<h3>Sit with it.</h3>
+<p>The Thinking Space is where a card gets to be more than a bookmark. Add what you noticed, what it reminded you of, what you disagree with. Perspectives offers another angle on the card in front of you when you want one, and stays quiet when you don’t.</p>
+</div>
+</div>
+<div aria-labelledby="step-tab-2" class="hl-step" hidden="" id="step-2" role="tabpanel">
+<div class="hl-how-frame">
+<picture><source media="(max-width: 767px)" srcset="img/library-m.webp"/><img alt="A collection laid out as a map of linked cards" height="750" loading="lazy" src="img/library.webp" width="1600"/></picture><span aria-hidden="true" class="hl-crop is-tl"></span><span aria-hidden="true" class="hl-crop is-tr"></span><span aria-hidden="true" class="hl-crop is-bl"></span><span aria-hidden="true" class="hl-crop is-br"></span></div>
+<div class="hl-how-copy">
+<h3>See what it belongs to.</h3>
+<p>Your Library holds every card in a grid or on a map. Link two cards and a trail begins; follow it later and you’ll find the route your thinking took, detours included. The map is where you see the shape of what you’ve been circling for months without noticing.</p>
+</div>
+</div>
+<div aria-labelledby="step-tab-3" class="hl-step" hidden="" id="step-3" role="tabpanel">
+<div class="hl-how-frame">
+<picture><source media="(max-width: 767px)" srcset="img/collections-m.webp"/><img alt="A grid of collections, each with a cover image" height="563" loading="lazy" src="img/collections.webp" width="1200"/></picture><span aria-hidden="true" class="hl-crop is-tl"></span><span aria-hidden="true" class="hl-crop is-tr"></span><span aria-hidden="true" class="hl-crop is-bl"></span><span aria-hidden="true" class="hl-crop is-br"></span></div>
+<div class="hl-how-copy">
+<h3>Gather what’s gathering.</h3>
+<p>When a handful of cards keep turning up together, make a Collection. It’s the rabbit hole with a floor, somewhere to put everything about one question so you can return to it instead of starting over.</p>
+</div>
+</div>
+<div aria-labelledby="step-tab-4" class="hl-step" hidden="" id="step-4" role="tabpanel">
+<div class="hl-how-frame">
+<picture><source media="(max-width: 767px)" srcset="img/writing-m.webp"/><img alt="A published edition, read as a page" height="600" loading="lazy" src="img/writing.webp" width="1280"/></picture><span aria-hidden="true" class="hl-crop is-tl"></span><span aria-hidden="true" class="hl-crop is-tr"></span><span aria-hidden="true" class="hl-crop is-bl"></span><span aria-hidden="true" class="hl-crop is-br"></span></div>
+<div class="hl-how-copy">
+<h3>Write from what you already know.</h3>
+<p>When you’re ready to say something longer, Writings opens a plain page inside Burrow, with your cards a click away. Pull one in and it becomes a citation. Publish it, or keep it for yourself. Nothing here writes for you; it just gets the research out of the other tabs.</p>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="live-title" class="hl-sec hl-live">
+<div class="hl-wrap-in hl-live-inner">
+<div class="hl-live-head">
+<h2 class="hl-h-lg" id="live-title">See a burrow, <em>still being dug.</em></h2>
+<a class="hl-mono-link" href="https://app.burrow.world/c/the-bad-memory-that-created-the-personal-essay-c62b8eb5" rel="noreferrer" target="_blank">open collection ↗</a></div>
+<div class="hl-browser">
+<div aria-hidden="true" class="hl-browser-bar"><i></i><i></i><i></i><span>app.burrow.world/c/the-bad-memory-that-created-the-personal-essay</span></div>
+<a class="hl-browser-view" href="https://app.burrow.world/c/the-bad-memory-that-created-the-personal-essay-c62b8eb5" title="Live collection: the bad memory that created the personal essay">
+<img alt="The Bad Memory that Created the Personal Essay — a Burrow collection" height="800" loading="lazy" src="img/collection.webp" width="1400"/><span class="hl-browser-more">Keep reading in Burrow ↗</span></a></div>
+</div>
+</section>
+<section aria-labelledby="walk-title" class="hl-walk">
+<div class="hl-walk-box"><span aria-hidden="true" class="hl-corner is-tl"></span><span aria-hidden="true" class="hl-corner is-tr"></span><span aria-hidden="true" class="hl-corner is-bl"></span><span aria-hidden="true" class="hl-corner is-br"></span><h2 class="hl-h-xl" id="walk-title">You walk away with <em class="hl-script">something.</em></h2>
+<p class="hl-body">Sometimes it’s an essay. Sometimes it’s a decision you’d been putting off, or a direction you didn’t have that morning. Sometimes it’s just knowing what you actually think about the question someone asked at dinner, which turns out to be most of what any of this was for.</p>
+</div>
+</section>
+<section aria-label="What it adds up to" class="hl-sec hl-point">
+<div class="hl-wrap-in hl-point-grid">
+<div>
+<h2 class="hl-h-md">Your curiosity is <em class="hl-circled">not a distraction.<svg aria-hidden="true" class="hx-circle" preserveaspectratio="none" viewbox="0 0 200 70"><path d="M28 12C80 2 190 4 194 30c3 24-70 38-130 34C14 60 2 46 10 30 16 18 40 10 60 10" fill="none" stroke="#ffc3c2" stroke-dasharray="420" stroke-linecap="round" stroke-width="2.5"></path></svg></em></h2>
+<p class="hl-body">Most tools are built to keep you on task. Burrow is built for the moment you wander off. The link you opened instead of “just a quick search,” the paragraph that sent you chasing a completely different question, the idea that turned into a late night. Those detours are where most real thinking starts, and Burrow makes sure you can follow them without losing the trail back.</p>
+</div>
+<div>
+<h2 class="hl-h-md">Burrow doesn’t do <em>the thinking for you.</em></h2>
+<p class="hl-body">Plenty of tools now want to think on your behalf. They summarize what you saved before you read it, tag it before you decided what it was, and hand you a conclusion you never worked for. Burrow holds everything, resurfaces what’s ready to be used, and leaves the thinking to you. What you make of it is still the part you do yourself, which is the only part that was ever worth anything.</p>
+</div>
+</div>
+</section>
+<section aria-labelledby="quiz-title" class="hl-quiz" id="thinker-quiz">
+<div aria-hidden="true" class="hl-quiz-grid"></div>
+<div class="hl-quiz-inner"><a aria-label="Take the thinker quiz" class="hl-lineup" href="https://thinker.burrow.world">
+<img alt="" loading="lazy" src="img/thinker-6.webp"/>
+<img alt="" loading="lazy" src="img/thinker-3.webp"/>
+<img alt="" loading="lazy" src="img/thinker-10.webp"/>
+<img alt="" loading="lazy" src="img/thinker-1.webp"/>
+<img alt="" loading="lazy" src="img/thinker-8.webp"/>
+<img alt="" loading="lazy" src="img/thinker-2.webp"/>
+<img alt="" loading="lazy" src="img/thinker-7.webp"/>
+<img alt="" loading="lazy" src="img/thinker-9.webp"/>
+<img alt="" loading="lazy" src="img/thinker-5.webp"/>
+<img alt="" loading="lazy" src="img/thinker-4.webp"/></a>
+<div class="hl-quiz-copy"><span aria-hidden="true" class="hl-note is-quiz">take the quiz</span><h2 class="hl-h-quiz" id="quiz-title">There’s a pattern to <em>how you think.</em></h2>
+<div class="hl-quiz-body">
+<p class="hl-body is-sm">Everyone has one. Some people pull a problem apart. Some follow it somewhere unexpected. Some hold off deciding until it’s right.<br/><br/>Fourteen questions find your thinking type and describe it closely enough that you’ll recognize yourself in the first line, including the blind spot that comes with it. You’ll walk away knowing how you think, and how that keeps showing up in everything you do.</p>
+<a class="hl-btn hl-btn--blue" href="https://thinker.burrow.world">Find out what yours is →</a><span class="hl-mono-note">14 questions · 4 minutes</span></div>
+</div>
+</div>
+</section>
+<section aria-labelledby="believe-title" class="hl-sec hl-believe">
+<div aria-hidden="true" class="hl-rings"></div>
+<div class="hl-two">
+<div class="hl-side hl-believe-head">
+<img alt="" class="hl-believe-bunny" src="img/bunny.webp"/>
+<h2 class="hl-h-lg" id="believe-title">What we <em>believe.</em></h2>
+</div>
+<div class="hl-believe-box"><span aria-hidden="true" class="hl-corner is-sm is-tl"></span><span aria-hidden="true" class="hl-corner is-sm is-tr"></span><span aria-hidden="true" class="hl-corner is-sm is-bl"></span><span aria-hidden="true" class="hl-corner is-sm is-br"></span><p class="hl-body">We believe thinking needs time and space, and both are getting harder to find. There are enough spaces built for consuming. We wanted one built for the part that comes after, where what you’ve taken in has somewhere to go and a chance to become your own. We believe every thought deserves attention, including the small ones, and that you should be able to look back at a year and see evidence of your own mind at work. We believe what you know deserves somewhere to grow, and somewhere to go once it has.</p>
+<p class="hl-sign">— Team Burrow</p>
+</div>
+</div>
+</section>
+<section aria-labelledby="writings-title" class="hl-sec hl-wr" id="writings">
+<div class="hl-wr-inner">
+<div class="hl-wr-copy">
+<div class="hl-wr-head"><span class="hx-soon"><i aria-hidden="true"></i>Coming soon</span><h2 class="hl-h-lg" id="writings-title">Soon, somewhere <em class="hl-script">to say it.</em></h2>
+</div>
+<p class="hl-body is-sm">A space to write with your sources, notes, and trails open beside you. Everything you’ve saved in Burrow, right where you need it when you sit down to work out what you think. No formatting to fuss over, works offline, and it’s yours alone.</p>
+<ol class="hl-wr-points">
+<li><span aria-hidden="true" class="hl-wr-num">01</span><span><b>Pull a card in</b> and it becomes a citation, its source attached.</span></li>
+<li><span aria-hidden="true" class="hl-wr-num">02</span><span><b>Publish it as an Edition,</b> or keep it for yourself.</span></li>
+</ol>
+<div class="hl-wr-cta"><a class="hl-btn hl-btn--blue" href="https://app.burrow.world">Start your free trial →</a><span class="hl-mono-note">Two weeks free · your cards will be waiting</span></div>
+<p class="hl-wr-aside">Our own essays, The Commonplace, will be written and published this way. You’ll find them here once Writings opens.</p>
+</div>
+<div class="hx-wr-demo">
+<img alt="Writings in Burrow — a draft with images placed beside the text" decoding="async" height="430" loading="lazy" src="img/writings.webp" width="720"/></div>
+</div>
+</section>
+<section aria-labelledby="rc-title" class="hl-rc" id="research-club">
+<div aria-hidden="true" class="hl-rc-grid"></div>
+<div class="hl-rc-inner"><svg aria-hidden="true" fill="none" height="34" stroke="#faf7f2" stroke-linecap="round" stroke-width="1.4" style="display:block;position:relative" viewbox="0 0 40 40" width="34"><path d="M20 20c0-1.4 1.2-2.4 2.6-2.2 2 .3 3.2 2.4 2.8 4.6-.6 3.2-3.8 5-7 4.3-4.3-.9-6.8-5.3-5.8-9.6 1.3-5.6 7-8.8 12.6-7.3 7 1.9 10.8 9.1 8.9 16.1-2.3 8.5-11.2 13.3-19.7 10.7"></path></svg><div class="hl-rc-kicker">The Research Club · a monthly cohort</div>
+<h2 class="hl-h-xl" id="rc-title">Spend a month with <em class="hl-script">one question.</em></h2>
+<p class="hl-body">Curiosity is easy to start and hard to keep. The Research Club keeps you on one question for a full month.</p>
+<form action="https://app.kit.com/forms/9632772/subscriptions" class="hl-rc-form" method="post">
+<label class="hl-sr-only" for="rc-question">A question you can't stop thinking about (optional)</label><input autocomplete="off" class="hl-rc-input" id="rc-question" maxlength="300" name="fields[research_question]" placeholder="What's a question you can't stop thinking about?" type="text"/><div class="hl-rc-fields">
+<label class="hl-sr-only" for="rc-name">First name</label><input autocomplete="given-name" class="hl-rc-input" id="rc-name" maxlength="100" name="first_name" placeholder="Your first name" required="" type="text"/><label class="hl-sr-only" for="rc-email">Email</label><input autocomplete="email" class="hl-rc-input" id="rc-email" name="email_address" placeholder="Your email" required="" type="email"/></div>
+<div class="hl-rc-row">
+<button class="hl-btn hl-btn--pink" type="submit">Join the next cohort</button><span>Free · coming soon</span></div>
+</form>
+</div>
+</section>
+<section aria-label="Ways in" class="hl-ways">
+<div class="hl-wrap-in hl-ways-grid"><a class="hl-way is-blue" href="https://thinker.burrow.world" id="quiz">
+<div class="hl-way-top"><span>Quiz</span><span>01</span></div>
+<div class="hl-way-scene">
+<img alt="" loading="lazy" src="img/stitch-1.webp"/></div>
+<div class="hl-way-copy">
+<h3>What kind of <em>thinker</em> are you?</h3>
+<p>A short quiz on how you collect, connect, and finish.</p>
+<span class="hl-way-cta">take the quiz →</span></div>
+</a>
+<div class="hl-way is-brown">
+<div class="hl-way-top"><span>Read</span><span>02</span></div>
+<div class="hl-way-scene">
+<img alt="" loading="lazy" src="img/stitch-2.webp"/></div>
+<div class="hl-way-copy">
+<h3>The Burrow <br/><em>blog.</em></h3>
+<p>Essays on thinking, attention, and note-keeping.</p>
+<span class="hl-way-cta">coming soon</span></div>
+</div>
+<a class="hl-way is-pink" href="https://app.burrow.world">
+<div class="hl-way-top"><span>Join</span><span>03</span></div>
+<div class="hl-way-scene">
+<img alt="" loading="lazy" src="img/stitch-3.webp"/></div>
+<div class="hl-way-copy">
+<h3>Come in.<br/><em>Join Burrow.</em></h3>
+<p>Two weeks free, full access while you're inside.</p>
+<span class="hl-way-cta">start your free trial →</span></div>
+</a></div>
+</section>
+<section aria-labelledby="pricing-title" class="hl-sec hl-pricing" id="pricing">
+<div class="hl-pricing-inner">
+<div class="hl-pricing-head">
+<h2 class="hl-h-xl" id="pricing-title">One space. <em>Two ways in.</em></h2>
+<p>Full access either way. Pick the pace that suits you.</p>
+</div>
+<div class="hl-plans">
+<div class="hl-plan">
+<div class="hl-plan-label">Monthly</div>
+<div class="hl-plan-price">$15<span>/month</span></div>
+<p class="hl-plan-note">after a 2-week free trial</p>
+<ul>
+<li><span>Full access to everything inside Burrow</span></li>
+<li><span>2-week free trial included</span></li>
+<li><span>Month to month, no commitment</span></li>
+<li><span>Cancel anytime, keep access through your billing period</span></li>
+</ul>
+<a class="hl-plan-btn" href="https://app.burrow.world">Start your free trial →</a></div>
+<div class="hl-plan is-yearly">
+<div class="hl-plan-badge">2 months free</div>
+<div class="hl-plan-label">Yearly</div>
+<div class="hl-plan-price">$150<span>/year</span></div>
+<p class="hl-plan-note">after a 2-week free trial</p>
+<ul>
+<li><span>Full access to everything inside Burrow</span></li>
+<li><span>Monthly founder recordings</span></li>
+<li><span><em>Think Like Tech</em>, a dispatch every two weeks for yearly members</span></li>
+<li><span>One payment a year, two months free</span></li>
+</ul>
+<a class="hl-plan-btn" href="https://app.burrow.world">Start your free trial →</a></div>
+</div>
+</div>
+</section>
+<section aria-labelledby="faq-title" class="hl-sec hl-faq">
+<div class="hl-two">
+<div class="hl-side">
+<h2 class="hl-h-lg" id="faq-title">What people <em>ask.</em></h2>
+</div>
+<div class="hl-faq-groups">
+<div>
+<div class="hl-faq-label">Product</div>
+<details>
+<summary>What is Burrow?<span aria-hidden="true" class="hl-faq-plus">+</span></summary>
+<p>A space for your thoughts to grow. Capture ideas the moment they hit, connect them visually, and follow a thought all the way down.</p>
+</details>
+<details>
+<summary>Who is Burrow for?<span aria-hidden="true" class="hl-faq-plus">+</span></summary>
+<p>Thinkers, writers, founders, researchers: anyone who collects half-formed thoughts and wants somewhere to develop them.</p>
+</details>
+<details>
+<summary>How is Burrow different from a note-taking app?<span aria-hidden="true" class="hl-faq-plus">+</span></summary>
+<p>Most note apps store thoughts in isolation. Burrow is a spatial canvas, not a list, so connections show and your thinking has shape.</p>
+</details>
+<details>
+<summary>Does Burrow work on mobile?<span aria-hidden="true" class="hl-faq-plus">+</span></summary>
+<p>Burrow is currently optimized for desktop use. Mobile access is something we’re actively working on.</p>
+</details>
+</div>
+<div>
+<div class="hl-faq-label">Pricing &amp; Billing</div>
+<details>
+<summary>How much does Burrow cost?<span aria-hidden="true" class="hl-faq-plus">+</span></summary>
+<p>$15/month or $150/year. Both include full access and start with a 2-week free trial.</p>
+</details>
+<details>
+<summary>Is there a free trial?<span aria-hidden="true" class="hl-faq-plus">+</span></summary>
+<p>Yes. Every plan starts with two weeks free, full access, no commitment. Questions first? <a href="mailto:niki@burrow.world">niki@burrow.world</a>.</p>
+</details>
+<details>
+<summary>Can I cancel anytime?<span aria-hidden="true" class="hl-faq-plus">+</span></summary>
+<p>Yes. You can cancel your subscription at any time, and you’ll retain access through the end of your billing period.</p>
+</details>
+<details>
+<summary>What’s in the yearly plan?<span aria-hidden="true" class="hl-faq-plus">+</span></summary>
+<p>$150/year, two months free. Full access plus monthly founder recordings and the <em>Think Like Tech</em> dispatch every two weeks.</p>
+</details>
+</div>
+</div>
+</div>
+</section>
+<section aria-labelledby="close-title" class="hl-sec hl-close">
+<div class="hl-close-inner">
+<div class="hl-defs">
+<div class="hl-def">
+<div><span>bur·row</span><b>verb</b></div>
+<p>to dig past the surface of a thought and stay long enough to see what’s underneath.</p>
+</div>
+<div class="hl-def">
+<div><span>bur·row</span><b>noun</b></div>
+<p>the home you return to when you’re ready to know what you actually think.</p>
+</div>
+</div>
+<div class="hl-close-cta"><svg aria-hidden="true" fill="none" height="40" stroke="#3b160e" stroke-linecap="round" stroke-width="1.4" style="display:block;position:relative" viewbox="0 0 40 40" width="40"><path d="M20 20c0-1.4 1.2-2.4 2.6-2.2 2 .3 3.2 2.4 2.8 4.6-.6 3.2-3.8 5-7 4.3-4.3-.9-6.8-5.3-5.8-9.6 1.3-5.6 7-8.8 12.6-7.3 7 1.9 10.8 9.1 8.9 16.1-2.3 8.5-11.2 13.3-19.7 10.7"></path></svg><h2 class="hl-body" id="close-title">Two weeks free, monthly or yearly. <em>Your cards are yours either way.</em></h2>
+<a class="hl-btn hl-btn--blue is-lg" href="https://app.burrow.world">Join Burrow →</a>
+<p class="hl-close-alt">Not ready? <a href="https://thinker.burrow.world">Find out what kind of thinker you are →</a></p>
+</div>
+</div>
+</section>
 </main>
-
-<footer class="foot wrap">
-  <a class="logo" href="#main">Burrow</a>
-  <nav aria-label="Footer">
-    <a href="#pricing">Pricing</a><a href="#research-club">Research Club</a><a href="https://instagram.com/burrow.world">Instagram</a><a href="https://threads.net/@burrow.world">Threads</a><a href="https://app.burrow.world/">Log in</a><a href="https://burrow.world/privacy">Privacy</a><a href="https://burrow.world/terms">Terms</a>
-  </nav>
-  <span>© Burrow 2026</span>
-</footer>
-<script src="form.js"></script>
+<footer class="hl-footer">
+<div>
+<nav aria-label="Footer"><a href="#pricing">Pricing</a><a href="#research-club">Research Club</a><a href="https://instagram.com/burrow.world">Instagram</a><a href="https://threads.net/@burrow.world">Threads</a><a href="https://app.burrow.world">Log in</a><a href="https://burrow.world/privacy">Privacy</a><a href="https://burrow.world/terms">Terms</a></nav>
+<span>© Burrow 2026</span></div>
+</footer><a class="hl-trial" hidden="" href="https://app.burrow.world"><span>Start your free trial<small>Two weeks free, full access.</small></span><i aria-hidden="true">→</i></a></div>
+<script src="page.js"></script>
 </body>
 </html>
