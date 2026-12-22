@@ -22,6 +22,7 @@ Static pages served through Cloudflare on burrow.world.
   `blend.html` combines the strongest parts of the Sublime and mymind studies in
   one page, in their styles. `blend-burrow.html` is the same page in Burrow's own
   colors and fonts (`blend-burrow.css`, loaded after `blend.css`).
+  `blend-niki.html` is the copy Niki is editing (`blend-niki.css`, also on top).
   `turf/` holds the scripts that made the grass wordmark (`img/turf.webp`):
   `volume.py` builds the shape from Nunito Black (`n.ttf`) and `render.html`
   draws it with three.js.
