@@ -18,11 +18,11 @@ h1 em { font-size: .84em; letter-spacing: -.045em; line-height: 1.12; }
 .is-go:hover { background: #ff7d88; }
 .pill { background: #ffe1df; color: #6b3a30; } .web > svg path { stroke: #e9a3a2; }
 .two .hot { background: #ffc3c2; color: #3b160e; }
-/* The burrow, top and bottom: pinky brown, lit from inside. */
-.mouth { background: radial-gradient(64% 96% at 50% 100%, #b9786e 0, #935249 30%, #6d362f 62%, #52241f 100%); }
+/* The burrow, top and bottom: very dark pink, lit light pink from inside. */
+.mouth { background: radial-gradient(64% 96% at 50% 100%, #ffc3c8 0, #f58c9b 26%, #c44a63 54%, #86203c 80%, #5e1029 100%); }
 .hole::before { background: radial-gradient(50% 50% at 50% 62%, #ffc3c2b3, #ffd9d780 48%, #fff0 100%); }
 .rise .bw { box-shadow: 0 22px 50px -26px rgb(90 45 38 / .5); }
-.last .mouth { background: radial-gradient(50% 50% at 50% 50%, #b9786e 0, #935249 40%, #6d362f 74%, #5f2c26 90%, #52241f 100%); }
+.last .mouth { background: radial-gradient(50% 50% at 50% 50%, #ffc3c8 0, #f58c9b 32%, #c44a63 60%, #86203c 84%, #5e1029 100%); }
 /* Labels in Burrow's brown, rose and blue. */
 .c1, .c4 { color: #6b3a30; } .c2, .c5 { color: #a8434f; } .c3 { color: #4167ba; }
 @media (max-width: 767px) { h1 { font-size: 11.2vw; } h1 em { font-size: .86em; } .tile h3 { font-size: 27px; } }
