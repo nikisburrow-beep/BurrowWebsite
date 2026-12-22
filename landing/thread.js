@@ -46,58 +46,121 @@
     };
     const width = box.width;
     const phone = width < 768;
-    const tight = width < 1360; // less room between sections, so smaller loops and turns
-    const inset = phone ? 14 : Math.max(20, Math.min(width * 0.038, 62));
+    const tight = width < 1360; // less room between sections, so smaller loops
+    const inset = phone ? 14 : Math.max(18, Math.min(width * 0.026, 44));
     const lead = at(document.querySelector('h1 u'));
-    const under = lead.bottom - lead.width * 0.01;
     const button = at(document.querySelector('.huge'));
     const points = [];
-    let x = width - inset;
-    let y = 0;
+    const curve = (a, b, c, d, n) => Array.from({ length: n + 1 }, (_, i) => {
+      const t = i / n;
+      const u = 1 - t;
+      return [0, 1].map((k) => u ** 3 * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t ** 3 * d[k]);
+    });
+    const add = (list) => points.push(...(points.length ? list.slice(1) : list));
 
-    // Every stretch is laid as points; one smooth curve is run through all of them at the end.
-    const bend = (a, b, c, d, n) => {
-      for (let i = points.length ? 1 : 0; i <= n; i += 1) {
-        const t = i / n;
-        const u = 1 - t;
-        points.push([0, 1].map((k) => u ** 3 * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t ** 3 * d[k]));
+    // Everything the thread should keep clear of: words, buttons and fields. It may tuck
+    // a little way behind the cards and the demo, the way a real thread would.
+    const SOLID = '.bw, .page, .hl-demo, .map, .note, .hole';
+    const taken = [];
+    const range = document.createRange();
+    const walk = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
+    const take = (r, by) => {
+      if (r.width > 2 * by && r.height > 2 * by) {
+        taken.push([r.left - box.left + by, r.top - box.top + by, r.right - box.left - by, r.bottom - box.top - by]);
       }
-      [x, y] = d;
     };
-    // Straight down a margin.
-    const hang = (to) => {
-      const long = to - y;
-      if (long < 1) return;
-      const n = Math.ceil(long / 45);
-      for (let i = 1; i <= n; i += 1) points.push([x, y + (long * i) / n]);
-      y = to;
+    while (walk.nextNode()) {
+      const text = walk.currentNode;
+      if (!text.data.trim() || text.parentElement.closest(`${SOLID}, style, script`)) continue;
+      range.selectNodeContents(text);
+      for (const r of range.getClientRects()) take(r, 0);
+    }
+    main.querySelectorAll('.btn, .windows img, input, form button').forEach((el) => take(el.getBoundingClientRect(), 0));
+    main.querySelectorAll('.bw, .page, .hl-demo, .map').forEach((el) => { if (!el.closest('.hole')) take(el.getBoundingClientRect(), phone ? 10 : 34); });
+    const room = phone ? 9 : 20;
+    const hits = (list) => {
+      const top = Math.min(...list.map((q) => q[1])) - room;
+      const low = Math.max(...list.map((q) => q[1])) + room;
+      const near = taken.filter((r) => r[3] > top && r[1] < low);
+      return list.filter(([x, y]) => near.some((r) => x > r[0] - room && x < r[2] + room && y > r[1] - room && y < r[3] + room)).length;
     };
-    // Across to the other margin above a section. Every other time it turns a loop on the way.
-    const cross = (to, top, bottom, loops) => {
-      hang(top);
-      const n = 120;
-      const r = loops ? Math.max(28, Math.min(56, width * 0.038)) : 0;
-      const bump = (t) => (t > 0.24 && t < 0.76 ? Math.sin(((t - 0.24) / 0.52) * Math.PI) ** 2 : 0);
-      let [go, turn] = [[0], [0]];
-      for (let i = 0; i < n; i += 1) {
-        const b = bump((i + 0.5) / n);
-        go.push(go[i] + 1 - (loops ? 0.97 * b : 0));
-        turn.push(turn[i] + b);
+
+    // A turn runs from the middle of the page out to a margin, or back. `full` is how far it
+    // swells toward a corner: 0.55 is an ellipse, and the least that clears the words is used.
+    const turn = (from, slope, to, full) => curve(from, [from[0] + (to[0] - from[0]) * full, from[1] + Math.abs(to[0] - from[0]) * full * slope * Math.sign(to[1] - from[1])],
+      [to[0], to[1] - (to[1] - from[1]) * full], to, 40);
+    const FULL = [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.86, 0.92];
+    const best = (make) => {
+      let pick = null;
+      for (const full of FULL) {
+        const list = make(full);
+        const cost = full + hits(list) * 0.15;
+        if (!pick || cost < pick.cost - 1e-6) pick = { list, cost };
       }
-      const from = x;
-      const start = y;
-      for (let i = 1; i <= n; i += 1) {
-        const t = go[i] / go[n];
-        const angle = (turn[i] / turn[n]) * 2 * Math.PI;
-        const over = t * t * (3 - 2 * t);
-        const down = 3 * t * (1 - t) ** 2 * 0.86 + 3 * t * t * (1 - t) * 0.14 + t ** 3;
-        points.push([
-          from + (to - from) * over + Math.sign(to - from) * r * Math.sin(angle),
-          start + (bottom - start) * down - r * (1 - Math.cos(angle)),
-        ]);
-      }
-      [x, y] = [to, bottom];
+      return pick;
     };
+
+    // The thread passes through the gap above each section, turning a loop in every other one.
+    const sections = [...main.querySelectorAll('[data-side]')];
+    const slope = phone ? 0.2 : 0.12;
+    const size = Math.max(26, Math.min(54, width * 0.037));
+    const gaps = sections.map((section, i) => {
+      const { top } = at(section);
+      const above = Math.max(...taken.filter((r) => r[3] < top + 1).map((r) => r[3]), i ? 0 : at(document.querySelector('.hole')).bottom);
+      const below = Math.min(...taken.filter((r) => r[1] > top).map((r) => r[1]));
+      const loops = i % 2 === 1;
+      return { x: width * (loops ? 0.53 : 0.47), y: (above + below) / 2 + (loops ? size * 0.6 : 0), loops };
+    });
+    // On each side it swings out to the margin, or right off the page and back when the
+    // section is too full to round the corners within it.
+    const swing = (left, from, to, first) => {
+      let pick = null;
+      for (const out of [inset, inset * 0.4, -width * 0.05 - 30, -width * 0.12 - 40, -width * 0.24 - 40]) {
+        const edge = [left ? out : width - out, (from[1] + to[1]) / 2];
+        const one = best((full) => turn(from, first ? 0 : slope, edge, full));
+        const two = best((full) => turn(to, slope, edge, full));
+        const cost = one.cost + two.cost + (out < 0 ? 0.25 - out / width / 2 : 0);
+        if (!pick || cost < pick.cost - 1e-6) pick = { cost, list: [...one.list, ...two.list.reverse().slice(1)] };
+      }
+      return pick.list;
+    };
+    const start = [lead.left, lead.bottom + (phone ? 2 : 4)];
+    let from = start;
+    gaps.forEach(({ x, y, loops }, i) => {
+      const left = i > 0 && sections[i - 1].dataset.side === 'l';
+      const way = left ? 1 : -1;
+      if (loops) {
+        // Dip, rise through the crossing, round the loop, and fall away through it again.
+        const before = [x - way * size * 1.9, y + size * 0.42];
+        const after = [x + way * size * 1.9, y + size * 0.72];
+        const [across, up] = [way * size * 0.8, size * 0.56];
+        const top = [x, y - size * 1.75];
+        add(swing(left, from, before, i === 0));
+        add(curve(before, [before[0] + way * size * 0.9, before[1] + slope * size * 0.9], [x - across, y + up], [x, y], 24));
+        add(curve([x, y], [x + across * 1.35, y - up * 1.35], [top[0] + across, top[1]], top, 24));
+        add(curve(top, [top[0] - across, top[1]], [x - across * 1.35, y - up * 1.35], [x, y], 24));
+        add(curve([x, y], [x + across, y + up], [after[0] - way * size * 0.9, after[1] - slope * size * 0.9], after, 24));
+        from = after;
+      } else {
+        add(swing(left, from, [x, y], i === 0));
+        from = [x, y];
+      }
+    });
+    // The last stretch swings out once more and drops into the button.
+    const end = [button.left + button.width / 2, button.top + 20];
+    const left = sections[sections.length - 1].dataset.side === 'l';
+    let tail = null;
+    for (const out of [inset, inset * 0.4, -width * 0.05 - 30]) {
+      for (const at2 of [0.4, 0.5, 0.6]) {
+        const edge = [left ? out : width - out, from[1] + (end[1] - from[1]) * at2];
+        const one = best((full) => turn(from, slope, edge, full));
+        const two = best((full) => curve(edge, [edge[0], edge[1] + (end[1] - edge[1]) * full], [end[0], end[1] - (end[1] - edge[1]) * (1.05 - full)], end, 40));
+        const cost = one.cost + two.cost + (out < 0 ? 0.1 : 0);
+        if (!tail || cost < tail.cost) tail = { cost, list: [...one.list, ...two.list.slice(1)] };
+      }
+    }
+    add(tail.list);
+
     // Round off every change of direction: even spacing, then a soft average along the line.
     const soften = (list, spread) => {
       const gap = 6;
@@ -125,20 +188,7 @@
       return soft.filter((_, i) => i % 3 === 0 || i === soft.length - 1);
     };
 
-    const reachX = width - inset;
-    bend([lead.left, under + 4], [lead.right + (reachX - lead.right) * 0.55, under - 6], [reachX, under - 4], [reachX, under + (phone ? 270 : 400)], 40);
-    main.querySelectorAll('[data-side]').forEach((section, i) => {
-      const { top } = at(section);
-      const pad = parseFloat(getComputedStyle(section).paddingTop);
-      const spare = tight ? 42 : 80;
-      cross(section.dataset.side === 'l' ? inset : width - inset, top - spare, top + pad + (tight ? 40 : 100), i % 2 === 1);
-    });
-    const end = button.left + button.width / 2;
-    const drop = tight ? 215 : 330;
-    hang(button.top - drop);
-    bend([x, y], [x, y + drop * 0.7], [end, button.top - drop * 0.58], [end, button.top + 20], 26);
-
-    const line = soften(points, tight ? 16 : 30);
+    const line = soften(points, tight ? 16 : 28);
     const f = (v) => v.toFixed(1);
     let d = `M ${f(line[0][0])} ${f(line[0][1])}`;
     for (let i = 0; i < line.length - 1; i += 1) {
