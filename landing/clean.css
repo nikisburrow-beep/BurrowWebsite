@@ -46,7 +46,7 @@ body { font-family: "Libre Baskerville", Baskerville, Georgia, serif; }
 .hl-hero-sub { line-height: 1.8; font-size: 16px; }
 .hl-hero-bunny { display: none; }
 .hl-nav { z-index: 5; }
-.bl-rain { position: absolute; inset: 0; pointer-events: none; -webkit-mask-image: linear-gradient(transparent, #000 11% 89%, transparent); mask-image: linear-gradient(transparent, #000 11% 89%, transparent); }
+.bl-rain { position: absolute; inset: 0; pointer-events: none; -webkit-mask-image: linear-gradient(transparent 64px, #000 140px 89%, transparent); mask-image: linear-gradient(transparent 64px, #000 140px 89%, transparent); }
 .bl-rain-slot { position: absolute; will-change: transform; }
 .bl-rain .bl-rain-card { pointer-events: auto; padding: 0; background: none; border: 0; border-radius: 16px; overflow: visible; box-shadow: 0 26px 50px -30px rgb(74 21 37 / .45); will-change: transform; transition: scale .55s cubic-bezier(.33, 1, .68, 1); }
 .bl-rain.is-live .bl-rain-card:hover { scale: 1.06; }
