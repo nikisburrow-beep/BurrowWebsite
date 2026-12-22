@@ -12,4 +12,17 @@ h1 em { font-size: .84em; letter-spacing: -.045em; line-height: 1.12; }
 .no { font-size: clamp(25px, 3.05vw, 44px); line-height: 1.4; letter-spacing: -.03em; }
 .welcome { font-size: clamp(36px, 4.9vw, 72px); letter-spacing: -.04em; line-height: 1.1; }
 .last > p { font-size: clamp(25px, 3.2vw, 46px); line-height: 1.22; letter-spacing: -.035em; }
+
+/* Burrow's pink wherever the green was. */
+:root { --go: #ffc3c2; --go-ink: #3b160e; }
+.is-go:hover { background: #ffb0af; }
+.pill { background: #ffe1df; color: #6b3a30; } .web > svg path { stroke: #e9a3a2; }
+.two .hot { color: #3b160e; }
+/* The burrow, top and bottom: pinky brown, lit from inside. */
+.mouth { background: radial-gradient(64% 96% at 50% 100%, #f6d3cb 0, #e3b0a6 30%, #c98f85 62%, #b0776d 100%); }
+.hole::before { background: radial-gradient(50% 50% at 50% 62%, #ffc3c2b3, #ffd9d780 48%, #fff0 100%); }
+.rise .bw { box-shadow: 0 22px 50px -26px rgb(90 45 38 / .5); }
+.last .mouth { background: radial-gradient(50% 50% at 50% 50%, #f6d3cb 0, #e3b0a6 40%, #c98f85 74%, #ddb0a8 90%, #f0d5d0 100%); }
+/* Labels in Burrow's brown, rose and blue. */
+.c1, .c4 { color: #6b3a30; } .c2, .c5 { color: #a8434f; } .c3 { color: #4167ba; }
 @media (max-width: 767px) { h1 { font-size: 11.2vw; } h1 em { font-size: .86em; } .tile h3 { font-size: 27px; } }
