@@ -39,6 +39,10 @@ h1 em { font-size: 1.12em; line-height: .95; }
 .flood h2, .flood > p { position: relative; z-index: 1; }
 /* Connection notes and lines, as the app draws them (ConnectionLine.tsx). */
 .web { height: 800px; } .web > svg path { stroke: rgb(111 93 82 / .45); stroke-width: 1.5; stroke-linecap: round; }
+/* The live site's dot grid behind the linked cards, faded at the edges so it isn't a block of its own. */
+.part:has(> .web) { position: relative; } .part > * { position: relative; }
+.part:has(> .web)::before { content: ""; position: absolute; inset: clamp(60px, 7vw, 110px) 0 -60px; background: radial-gradient(rgb(59 22 14 / .22) 1px, #0000 1.2px) 50% 0 / 22px 22px; mask-image: linear-gradient(#0000, #000 16%, #000 84%, #0000), linear-gradient(90deg, #0000, #000 12%, #000 88%, #0000); mask-composite: intersect; pointer-events: none; }
+.say:has(+ .web)::before { content: ""; position: absolute; z-index: -1; inset: -30px -60px; background: radial-gradient(50% 50%, #faf7f2 72%, #faf7f200); } .say:has(+ .web) { z-index: 0; }
 .note { position: absolute; z-index: 1; width: 206px; translate: -50% -50%; padding: 12px 16px; border: 1.5px dashed #d4848b; border-radius: 10px; background: color-mix(in srgb, #d4848b 22%, #fdf8f3); box-shadow: 0 1px 4px rgb(138 63 44 / .08); color: #4a1525; font: italic 13px/1.55 var(--sans); }
 .n1 { top: 19%; } .n2 { top: 19%; } .n3 { top: 85%; } .n4 { top: 84%; }
 .p1 { left: 32%; top: 36%; } .p2 { left: 67%; top: 36%; } .p3 { left: 33%; top: 62.5%; } .p4 { left: 68%; top: 63%; }
