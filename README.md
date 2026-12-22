@@ -20,7 +20,8 @@ Static pages served through Cloudflare on burrow.world.
   studies: Burrow's content in the structure and tone of those sites. They share
   `parts.css`, `parts.js`, `tabs.js`, the cards and the demos with the main page.
   `blend.html` combines the strongest parts of the Sublime and mymind studies in
-  one page, in their styles for now; Burrow's own branding comes later.
+  one page, in their styles. `blend-burrow.html` is the same page in Burrow's own
+  colors and fonts (`blend-burrow.css`, loaded after `blend.css`).
   `turf/` holds the scripts that made the grass wordmark (`img/turf.webp`):
   `volume.py` builds the shape from Nunito Black (`n.ttf`) and `render.html`
   draws it with three.js.

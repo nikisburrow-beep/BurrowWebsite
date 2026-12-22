@@ -1,0 +1,56 @@
+/* blend.html in Burrow's own colors and fonts, taken from the live site (live.css).
+   Loaded after blend.css. Colors, fonts and the sizing those fonts need: nothing else. */
+@font-face { font-family: "Salt Blue"; src: url(salt-blue-script.woff2) format("woff2"); font-display: swap; }
+:root { --ink: #3b160e; --grey: #6b3a30; --soft: #f3eae0; --go: #ffc3c2; --go-ink: #3b160e; --hot: #4e73c4;
+  --sans: "Libre Baskerville", Baskerville, Georgia, serif; --serif: var(--sans); --script: "Salt Blue", "Libre Baskerville", serif; --mono: "DM Mono", ui-monospace, monospace; }
+
+/* Libre Baskerville is about a fifth wider than the grotesk and can't take its tight tracking. */
+body { background: #faf7f2; font-size: 15px; line-height: 1.55; letter-spacing: 0; }
+.bw, .bw * { letter-spacing: 0; }
+h1 { font-size: clamp(38px, 7.4vw, 118px); font-weight: 400; letter-spacing: -.045em; line-height: 1; }
+h1 em, .flood h2 em, .use h3 em, .last em, .welcome { font-family: var(--script); font-style: normal; letter-spacing: 0; color: var(--hot); }
+h1 em { font-size: 1.12em; line-height: .95; }
+.mark { font-weight: 400; font-size: 25px; letter-spacing: -.03em; }
+.btn, .club button { font-size: 13px; font-weight: 400; } .is-big { font-size: 15px; }
+.btn { color: var(--grey); } .btn:hover { background: #e9ddd0; } .is-go { color: var(--go-ink); } .is-go:hover { background: #ffb0af; }
+.is-ink { background: var(--ink); color: #fff; } .is-ink:hover { background: #5a2a1f; }
+.pill { background: #dfe7f5; color: #35549b; font: 12px/1.1 var(--mono); }
+.top nav { font-size: 14px; }
+
+.mouth { background: radial-gradient(64% 96% at 50% 100%, #b5695a 0, #7d3a2c 32%, #55231a 62%, #3b160e 100%); }
+.hole::before { background: radial-gradient(50% 50% at 50% 62%, #ffc3c2cc, #ffc3c266 48%, #fff0 100%); }
+.rise .bw { box-shadow: 0 22px 50px -26px rgb(59 22 14 / .55); }
+.chips { font-size: 17px; } .chips i { font-weight: 400; font-size: 15px; background: #fff; }
+.c1, .c4 { color: #6b3a30; } .c2, .c5 { color: #a8434f; } .c3 { color: #4167ba; }
+
+.loud p { font-size: clamp(30px, 4vw, 60px); font-weight: 400; letter-spacing: -.035em; line-height: 1.08; }
+.part h2 { color: var(--ink); font-size: clamp(25px, 2.35vw, 34px); font-weight: 400; letter-spacing: -.03em; line-height: 1.15; }
+.say p { line-height: 1.45; }
+.row li > span { font: 13px/1.2 var(--mono); }
+
+.flood { color: #fff; background: linear-gradient(var(--hot) calc(100% - 330px), #8ea8dd calc(100% - 190px), #dfe7f5 calc(100% - 80px), #faf7f2); }
+.flood h2, .use h3 { font-size: clamp(34px, 5.3vw, 78px); letter-spacing: -.035em; line-height: 1.06; }
+.flood h2 { color: #fff; } .flood h2 em { color: var(--go); font-size: 1.2em; line-height: .8; } .flood > p { font-size: 16px; line-height: 1.6; }
+.screen .hl-demo { box-shadow: 0 50px 100px -50px rgb(20 35 80 / .6); } .flood .tiny { color: var(--ink); font: 13px/1.5 var(--mono); }
+.web > svg path { stroke: #4e73c4; }
+
+.tile { color: var(--grey); } .tile h3 { font-size: 29px; letter-spacing: -.03em; line-height: 1.12; } .tile p { font-size: 15px; }
+.sky { background: #dfe7f5; } .sand { background: #f3eae0; } .rose { background: #ffe1df; } .vis .bw { box-shadow: 0 24px 50px -30px rgb(59 22 14 / .5); }
+.photo { color: #f7eae2; } .photo h3 span { font: 12px/1 var(--mono); }
+
+.creed { color: #4a2a22; background: radial-gradient(120% 90% at 50% 0, #faf7f2 62%, #ffe6e4 72%, #ffc3c2 82%, #93abde 91%, #dfe7f5 96%, #faf7f2 100%); }
+.prose { font-size: clamp(21px, 2.35vw, 34px); line-height: 1.38; letter-spacing: -.02em; } .prose em { font-family: var(--script); font-style: normal; color: var(--hot); }
+.no { font-size: clamp(23px, 2.9vw, 42px); line-height: 1.45; letter-spacing: -.025em; } .no b { color: var(--hot); font-family: var(--sans); font-weight: 700; }
+.welcome { color: var(--ink); font-family: var(--script); }
+
+.tabs button { font-size: 14px; font-weight: 400; color: var(--grey); }
+.use h3 em { font-size: 1.15em; line-height: .85; } .use.u0 { background: #dfe7f5; } .use.u1 { background: #ffe1df; } .use.u2 { background: #f3eae0; } .use.u3 { background: #e9d9d0; }
+.use h3 { color: var(--ink); }
+.two article { background: #f3eae0; color: var(--grey); } .two .hot { color: var(--ink); } .two article:first-child .btn { background: #e6d8ca; }
+.two h3 { font-size: 17px; font-weight: 400; } .two h3 i { font: 12px/1 var(--mono); } .price { font-size: 66px; font-weight: 400; letter-spacing: -.05em; } .price small { font-size: 14px; }
+.club input { background: #fff; font-size: 16px; } .club input::placeholder { color: #85655b; font-size: 13px; }
+.last > p { color: #4a2a22; font-size: clamp(25px, 3.1vw, 45px); letter-spacing: -.03em; line-height: 1.25; } .last em { font-size: 1.2em; line-height: .9; }
+.last .mouth { background: radial-gradient(50% 50% at 50% 50%, #b5695a 0, #7d3a2c 40%, #55231a 72%, #3b160e 100%); }
+.huge { font-weight: 400; font-size: clamp(40px, 4.9vw, 72px); letter-spacing: -.045em; }
+footer small { font-family: var(--mono); }
+@media (max-width: 767px) { h1 { font-size: 10vw; line-height: 1.05; } h1 em { font-size: 1.2em; } .chips { font-size: 15px; } .chips i { font-size: 14px; } .tile h3 { font-size: 26px; } .tabs button { font-size: 12px; padding: 11px 9px; } }
