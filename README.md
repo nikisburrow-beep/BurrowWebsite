@@ -16,3 +16,9 @@ Static pages served through Cloudflare on burrow.world.
   the app's own cards. `demo/`, `cards.css` and the cards inside `index.html` are
   generated: change `app-demos/` and run
   `BURROW_APP=/path/to/burrow node landing/app-demos/build.mjs`.
+  `like-sublime.html`, `like-mymind.html` and `like-arena.html` are three style
+  studies: Burrow's content in the structure and tone of those sites. They share
+  `parts.css`, `parts.js`, `tabs.js`, the cards and the demos with the main page.
+  `turf/` holds the scripts that made the grass wordmark (`img/turf.webp`):
+  `volume.py` builds the shape from Nunito Black (`n.ttf`) and `render.html`
+  draws it with three.js.

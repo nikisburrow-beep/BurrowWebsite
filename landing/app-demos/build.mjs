@@ -9,7 +9,7 @@
 // 1. ../demo/            the app itself on demo data (main.tsx)
 // 2. ../demo/writings/   Writings, from the app repo's own demo-data build
 // 3. ../demo/posters/    a picture of each demo, shown until it has loaded
-// 4. ../cards.css and the cards in ../index.html (cards.tsx)
+// 4. ../cards.css and the cards in the pages beside it (cards.tsx)
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import http from "node:http";
@@ -108,13 +108,14 @@ const { cards, css } = await sheet.evaluate(() => {
 });
 const face = (s) => s.replace(/(&quot;|["']?)Fraunces\1(, ?Georgia)?/g, "$1Libre Baskerville$1, Georgia");
 fs.writeFileSync(path.resolve(here, "../cards.css"), `/* Written by app-demos/build.mjs from the Burrow app's own styles. */\n${face(css)}\n`);
-const index = path.resolve(here, "../index.html");
-let html = fs.readFileSync(index, "utf8");
-for (const [key, card] of Object.entries(cards)) {
-  html = html.replace(new RegExp(`(<!--card:${key}-->)[\\s\\S]*?(<!--/card-->)`), (_, a, b) => a + face(card) + b);
+for (const name of fs.readdirSync(path.resolve(here, "..")).filter((f) => f.endsWith(".html"))) {
+  const page = path.resolve(here, "..", name);
+  let html = fs.readFileSync(page, "utf8");
+  for (const [key, card] of Object.entries(cards)) {
+    html = html.replace(new RegExp(`(<!--card:${key}-->)[\\s\\S]*?(<!--/card-->)`, "g"), (_, a, b) => a + face(card) + b);
+  }
+  fs.writeFileSync(page, html);
 }
-fs.writeFileSync(index, html);
-console.log(`${Object.keys(cards).length} cards, ${Object.keys(shots).length} demos`);
 // Leaves at once: closing the dev server can wait forever on its dependency scan.
 await browser.close();
 process.exit(0);

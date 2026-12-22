@@ -1,0 +1,43 @@
+<body style="margin:0"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script><script type="module">
+import * as T from 'three';
+const q=new URLSearchParams(location.search),Wd=+q.get('w'),phone=q.has('phone'),Hd=Math.round(Wd*(phone?.95:.34));
+const bin=async(n,C)=>new C(await(await fetch(n)).arrayBuffer());
+const [p,n,a,m,t]=await Promise.all([bin('p.bin',Float32Array),bin('n.bin',Float32Array),bin('a.bin',Float32Array),bin('m.bin',Float32Array),bin('t.bin',Uint32Array)]);
+let sd=11;const R=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};
+const C=p.length/3,mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const moss=new Float32Array(C),col=new Float32Array(C*3),P=p;
+const soilA=new T.Color('#6b4a37'),soilB=new T.Color('#3a241b'),soilC=new T.Color('#8d6d55'),gr=new T.Color('#46602a');
+for(let i=0;i<C;i++){const up=n[i*3+1],mm=m[i*2],f=m[i*2+1],y=p[i*3+1];
+ const g=ss(.02,.46,up+mm*.34+f*.05)*(a[i]<.93?1:.2);moss[i]=g;
+ const strata=.5+.5*Math.sin(y*17+mm*2.4+p[i*3]*.7),peb=ss(.75,1.5,f);
+ const c=soilB.clone().lerp(soilA,.35+.5*strata+f*.16).lerp(soilC,peb*.35);
+ const ao=Math.pow(1-ss(.38,1.04,a[i])*.86,1.25);c.lerp(gr,g*.9).multiplyScalar(mix(.3,1.12,ao));
+ col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
+const G=new T.BufferGeometry;G.setAttribute('position',new T.BufferAttribute(p,3));G.setAttribute('normal',new T.BufferAttribute(n,3));G.setAttribute('color',new T.BufferAttribute(col,3));G.setIndex(new T.BufferAttribute(t,1));
+const S=new T.Scene,r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(Wd,Hd);r.setClearColor(0,0);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.18;document.body.append(r.domElement);
+const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.96});const M=new T.Mesh(G,mat);M.castShadow=M.receiveShadow=true;S.add(M);
+S.add(new T.HemisphereLight('#fff6ee','#a98570',1.75));const L=new T.DirectionalLight('#fff1dc',3.3);L.position.set(-6,10,8);L.castShadow=true;L.shadow.mapSize.set(4096,4096);Object.assign(L.shadow.camera,{left:-8,right:8,top:6,bottom:-6,near:1,far:30});L.shadow.bias=-.0006;L.shadow.normalBias=.02;L.shadow.radius=2;S.add(L);
+// sample the surface by area
+const F=t.length/3,cum=new Float32Array(F);let s=0;const A=new T.Vector3,B=new T.Vector3,D=new T.Vector3;
+for(let i=0;i<F;i++){const[x,y,z]=[t[i*3],t[i*3+1],t[i*3+2]];A.fromArray(p,x*3);B.fromArray(p,y*3).sub(A);D.fromArray(p,z*3).sub(A);const g=moss[x];s+=B.cross(D).length()*(p[x*3+2]<-.75?.15:1)*g*g;cum[i]=s}
+const pick=()=>{const u=R()*s;let l=0,h=F-1;while(l<h){const k=(l+h)>>1;cum[k]<u?l=k+1:h=k}let u1=R(),v1=R();if(u1+v1>1){u1=1-u1;v1=1-v1}const i=[t[l*3],t[l*3+1],t[l*3+2]],w=[1-u1-v1,u1,v1],pos=new T.Vector3,nor=new T.Vector3;i.forEach((k,j)=>{pos.add(A.fromArray(p,k*3).multiplyScalar(w[j]));nor.add(A.fromArray(n,k*3).multiplyScalar(w[j]))});return{pos,nor:nor.normalize(),i:i[0]}};
+const blade=new T.BufferGeometry;{const v=[],nn=[],c=[],ix=[];for(let k=0;k<=3;k++){const f=k/3,w=.5*(1-f*f),z=f*f*.55;v.push(-w,f,z,w,f,z);nn.push(-.35,.8,.5,.35,.8,.5);const b=mix(.38,1.12,f);c.push(b,b,b,b,b,b);if(k<3){const o=k*2;ix.push(o,o+1,o+2,o+1,o+3,o+2)}}blade.setAttribute('position',new T.Float32BufferAttribute(v,3));blade.setAttribute('normal',new T.Float32BufferAttribute(nn,3));blade.setAttribute('color',new T.Float32BufferAttribute(c,3));blade.setIndex(ix)}
+const NB=+(q.get('n')||230000),I=new T.InstancedMesh(blade,new T.MeshStandardMaterial({vertexColors:true,side:2,roughness:.8}),NB);I.castShadow=I.receiveShadow=true;
+const X=new T.Matrix4,Q=new T.Quaternion,Q2=new T.Quaternion,U=new T.Vector3(0,1,0),V=new T.Vector3,c=new T.Color,g1=new T.Color('#5f7f2c'),g2=new T.Color('#9db84a'),g3=new T.Color('#c9b765');
+for(let i=0;i<NB;i++){const o=pick();V.copy(o.nor).multiplyScalar(.75).add(U).add(A.set(R()-.5,0,R()-.5).multiplyScalar(.9)).normalize();Q.setFromUnitVectors(U,V);Q2.setFromAxisAngle(U,R()*6.283);const h=mix(.05,.13,R()*R())*(1+.35*m[o.i*2])*(R()<.02?1.7:1);X.compose(o.pos.addScaledVector(o.nor,-.008),Q.multiply(Q2),A.set(.013+R()*.008,h,h));I.setMatrixAt(i,X);c.copy(g1).lerp(g2,Math.min(1,Math.max(0,R()*.75+m[o.i*2]*.25)));if(R()<.05)c.lerp(g3,.7);const ao=1-ss(.45,1,a[o.i])*.6;I.setColorAt(i,c.multiplyScalar(ao))}
+S.add(I);
+// crumbs of soil and small stones
+{const cs=new Float32Array(F);let q0=0;for(let i=0;i<F;i++){const[x,y,z]=[t[i*3],t[i*3+1],t[i*3+2]];A.fromArray(p,x*3);B.fromArray(p,y*3).sub(A);D.fromArray(p,z*3).sub(A);q0+=B.cross(D).length()*(1-moss[x])*(n[x*3+2]>-.2?1:0);cs[i]=q0}
+const g0=new T.IcosahedronGeometry(1,1),pp=g0.attributes.position;for(let i=0;i<pp.count;i++){A.fromBufferAttribute(pp,i);const k=1+.22*Math.sin(A.x*7+A.y*5)*Math.cos(A.z*6);pp.setXYZ(i,A.x*k,A.y*k*.8,A.z*k)}g0.computeVertexNormals();
+const NC=95000,K=new T.InstancedMesh(g0,new T.MeshStandardMaterial({roughness:1,flatShading:true}),NC);K.castShadow=K.receiveShadow=true;const e=new T.Euler;
+for(let i=0;i<NC;i++){const u=R()*q0;let l=0,h=F-1;while(l<h){const k=(l+h)>>1;cs[k]<u?l=k+1:h=k}const j=t[l*3];A.fromArray(p,j*3);B.fromArray(p,t[l*3+1]*3);D.fromArray(p,t[l*3+2]*3);const a1=R(),b1=R()*(1-a1);const po=A.clone().multiplyScalar(1-a1-b1).addScaledVector(B,a1).addScaledVector(D,b1);const big=R()<.0016,z=big?mix(.05,.11,R()):mix(.008,.034,R()*R());Q.setFromEuler(e.set(R()*6,R()*6,R()*6));X.compose(po,Q,A.set(z,z,z));K.setMatrixAt(i,X);const ao=1-ss(.42,1.02,a[j])*.85;c.copy(soilB).lerp(soilC,R()*.62);if(big)c.set('#a3968a').lerp(soilC,R()*.5);K.setColorAt(i,c.multiplyScalar(ao*1.1))}S.add(K)}
+// daisies
+const pet=new T.BufferGeometry;{const v=[],nn=[],ix=[];const K=11;for(let k=0;k<K;k++){const th=k/K*6.283,ca=Math.cos(th),sa=Math.sin(th),o=v.length/3;for(const[r0,w,y]of[[.18,.1,.05],[.7,.2,.16],[1,.09,.1]]){v.push(ca*r0-sa*w,y,sa*r0+ca*w,ca*r0+sa*w,y,sa*r0-ca*w);nn.push(0,1,0,0,1,0)}ix.push(o,o+1,o+2,o+1,o+3,o+2,o+2,o+3,o+4,o+3,o+5,o+4)}pet.setAttribute('position',new T.Float32BufferAttribute(v,3));pet.setAttribute('normal',new T.Float32BufferAttribute(nn,3));pet.setIndex(ix)}
+const eye=new T.SphereGeometry(.27,8,6);eye.scale(1,.6,1);eye.translate(0,.12,0);
+const NF=900,f1=new T.InstancedMesh(pet,new T.MeshStandardMaterial({side:2,roughness:.7,emissive:'#8d7f78'}),NF),f2=new T.InstancedMesh(eye,new T.MeshStandardMaterial({color:'#e8a92c',roughness:.7}),NF);f1.castShadow=f2.castShadow=true;f1.receiveShadow=true;
+const cl=[];for(let i=0;i<34;i++)cl.push(pick().pos.clone());
+for(let i=0;i<NF;i++){let o,b=0;do{o=pick();b++}while(b<60&&R()>.05&&!cl.some(k=>k.distanceTo(o.pos)<.42));V.copy(o.nor).add(U).add(A.set(R()-.5,0,R()+.35).multiplyScalar(.9)).normalize();Q.setFromUnitVectors(U,V);const z=mix(.045,.085,R());X.compose(o.pos.addScaledVector(V,.085),Q,A.set(z,z,z));f1.setMatrixAt(i,X);f2.setMatrixAt(i,X);c.set(R()<.36?'#ffb3b0':R()<.2?'#ffd9d3':'#fffaf2');f1.setColorAt(i,c)}
+S.add(f1,f2);
+let cam;if(phone){cam=new T.PerspectiveCamera(15,Wd/Hd,.1,100);cam.position.set(-4.4,3.1,19.6);cam.lookAt(-4.35,1.72,0)}else{cam=new T.PerspectiveCamera(13.6,Wd/Hd,.1,100);cam.position.set(0,3.6,46*.0+45.5*.46*1.0+0);cam.position.z=43.5*.0+q.get('z')*1||28.6;cam.lookAt(0,1.83,0)}
+r.render(S,cam);document.title='done';
+</script></body>
