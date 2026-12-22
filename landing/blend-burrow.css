@@ -33,11 +33,9 @@ h1 em { font-size: 1.12em; line-height: .95; }
 .flood h2, .use h3 { font-size: clamp(34px, 5.3vw, 78px); letter-spacing: -.035em; line-height: 1.06; }
 .flood h2 { color: var(--ink); } .flood h2 em { font-size: 1.2em; line-height: .8; } .flood > p { font-size: 16px; line-height: 1.6; }
 .screen .hl-demo { box-shadow: 0 50px 100px -50px rgb(59 22 14 / .4); } .flood .tiny { padding-bottom: 0; color: var(--grey); font: 13px/1.5 var(--mono); }
-/* The one place color gathers: pink and blue light behind the app, gone before the next section. */
+/* The one place color gathers: pink light behind the app, gone before the next section. */
 .flood { overflow-x: clip; } .screen { position: relative; } .screen .hl-demo { position: relative; z-index: 1; }
-.screen::before { content: ""; position: absolute; inset: -110px -20% -90px; background:
-  radial-gradient(42% 45% at 27% 46%, #ff9f9ee6, #ffc3c299 45%, #ffc3c200 100%),
-  radial-gradient(42% 45% at 73% 54%, #6f90d8e6, #a9bfea99 45%, #a9bfea00 100%); }
+.screen::before { content: ""; position: absolute; inset: -110px -20% -90px; background: radial-gradient(50% 50%, #ff9f9e 30%, #ffc3c2b3 62%, #ffc3c200 100%); }
 .flood h2, .flood > p { position: relative; z-index: 1; }
 /* Connection notes and lines, as the app draws them (ConnectionLine.tsx). */
 .web { height: 800px; } .web > svg path { stroke: rgb(111 93 82 / .45); stroke-width: 1.5; stroke-linecap: round; }
