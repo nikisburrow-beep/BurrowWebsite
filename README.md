@@ -23,6 +23,9 @@ Static pages served through Cloudflare on burrow.world.
   one page, in their styles. `blend-burrow.html` is the same page in Burrow's own
   colors and fonts (`blend-burrow.css`, loaded after `blend.css`).
   `blend-niki.html` is the copy Niki is editing (`blend-niki.css`, also on top).
+  `thread.html` (`thread.css`, `thread.js`) is Burrow's own direction, on white: one
+  saved thought followed down the page by a pink thread, dictionary-entry headings, and
+  margin notes that change with the thinker type the reader picks. It stands alone.
   `turf/` holds the scripts that made the grass wordmark (`img/turf.webp`):
   `volume.py` builds the shape from Nunito Black (`n.ttf`) and `render.html`
   draws it with three.js.
