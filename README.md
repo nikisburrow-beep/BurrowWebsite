@@ -7,3 +7,6 @@ Static pages served through Cloudflare on burrow.world.
   `intentional-internet-project`, which proxies these files (GitHub Pages) and
   answers `/intentional-internet-project/api` (live Flodesk segment count +
   fallback sign-up) with the FLODESK_API_KEY secret.
+- `landing/`: Proposed redesign of the burrow.world home page. Plain HTML, CSS
+  and one small script for the Research Club form (Kit). Not served on
+  burrow.world yet; the live home page is built elsewhere.
