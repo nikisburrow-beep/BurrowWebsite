@@ -76,7 +76,7 @@
       for (const r of range.getClientRects()) take(r, 0);
     }
     main.querySelectorAll('.btn, .windows img, input, form button').forEach((el) => take(el.getBoundingClientRect(), 0));
-    main.querySelectorAll('.bw, .piece, .reader, .hl-demo, .map').forEach((el) => { if (!el.closest('.hole')) take(el.getBoundingClientRect(), phone ? 10 : 34); });
+    main.querySelectorAll('.bw, .piece, .reader, .hl-demo, .map').forEach((el) => { if (!el.closest('.hole, .drift')) take(el.getBoundingClientRect(), phone ? 10 : 34); });
     const room = phone ? 9 : 20;
     const hits = (list) => {
       const top = Math.min(...list.map((q) => q[1])) - room;
