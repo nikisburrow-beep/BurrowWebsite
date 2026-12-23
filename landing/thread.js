@@ -60,7 +60,7 @@
 
     // Everything the thread should keep clear of: words, buttons and fields. It may tuck
     // a little way behind the cards and the demo, the way a real thread would.
-    const SOLID = '.bw, .page, .hl-demo, .map, .note, .hole';
+    const SOLID = '.bw, .piece, .reader, .hl-demo, .map, .note, .hole';
     const taken = [];
     const range = document.createRange();
     const walk = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
@@ -76,7 +76,7 @@
       for (const r of range.getClientRects()) take(r, 0);
     }
     main.querySelectorAll('.btn, .windows img, input, form button').forEach((el) => take(el.getBoundingClientRect(), 0));
-    main.querySelectorAll('.bw, .page, .hl-demo, .map').forEach((el) => { if (!el.closest('.hole')) take(el.getBoundingClientRect(), phone ? 10 : 34); });
+    main.querySelectorAll('.bw, .piece, .reader, .hl-demo, .map').forEach((el) => { if (!el.closest('.hole')) take(el.getBoundingClientRect(), phone ? 10 : 34); });
     const room = phone ? 9 : 20;
     const hits = (list) => {
       const top = Math.min(...list.map((q) => q[1])) - room;
