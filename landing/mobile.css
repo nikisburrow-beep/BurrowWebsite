@@ -24,7 +24,6 @@ h1 { color: var(--ink); }
 h1 em { letter-spacing: -.055em; line-height: .92; }
 .mouth { position: absolute; left: 0; right: 0; bottom: 0; height: var(--lip); border-radius: 50%; }
 .hole { position: relative; margin: 0 auto; }
-.hole::before { content: ""; position: absolute; }
 .rise { position: absolute; inset: -60px 0 0; overflow: hidden; border-radius: 0 0 50% 50% / 0 0 calc(var(--lip) / 2) calc(var(--lip) / 2); text-align: left; }
 .rise .bw { position: absolute; rotate: var(--r); transition: translate .5s cubic-bezier(.2, .8, .2, 1); animation: rise 1.1s cubic-bezier(.16, .9, .3, 1) both; }
 .rise .bw:hover { translate: 0 -16px; }
@@ -154,7 +153,6 @@ h1 em, .flood h2 em, .use h3 em, .last em, .prose em { color: var(--hot); font-s
 .pill { background: #dfe7f5; color: #35549b; font: 12px/1.1 var(--ui); }
 .top nav, .foot li { font: 15px/1.5 var(--ui); }
 .mouth { background: radial-gradient(56% 100% at 50% 108%, #ffc3c2 0, #ffc3c2 14%, #e29a94 32%, #a85c50 50%, #6b2f23 70%, #3b160e 94%); }
-.hole::before { inset: 16% -8% -44%; background: radial-gradient(50% 50%, #ffc3c2cc, #ffc3c280 38%, #ffc3c238 66%, #ffc3c20f 85%, #ffc3c200 100%); }
 /* hole.js sets --x and --y as the page scrolls, and the cards drop back in. */
 .rise .bw { transform: rotate(calc(-1 * var(--r))) translate(var(--x, 0), var(--y, 0)) rotate(calc(var(--r) + var(--turn, 0deg))); box-shadow: 0 22px 50px -26px rgb(59 22 14 / .55); }
 .chips i { font: 400 15px/1.2 var(--ui); background: #fff; }
