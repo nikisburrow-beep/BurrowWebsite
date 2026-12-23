@@ -94,11 +94,8 @@ h1 em { letter-spacing: -.055em; line-height: .92; }
 .club form { display: grid; gap: 8px; width: min(400px, 100% - 48px); margin-top: 40px; }
 .club input { min-width: 0; padding: 14px 16px; border: 0; color: var(--ink); }
 .club button { padding: 15px; background: var(--ink); color: #fff; }
-.last { --lip: clamp(220px, calc(var(--w) * 0.32), 520px); position: relative; margin-top: clamp(130px, calc(var(--w) * 0.15), 230px); padding: 0 24px clamp(110px, calc(var(--w) * 0.13), 210px); overflow: hidden; text-align: center; }
+.last { position: relative; margin-top: clamp(130px, calc(var(--w) * 0.15), 230px); padding: 0 24px 90px; text-align: center; }
 .last > p { position: relative; z-index: 1; margin-bottom: .75em; font: 400 clamp(30px, calc(var(--w) * 0.039), 56px)/1.06 var(--serif); }
-.last .mouth { left: -14%; right: -14%; bottom: calc(var(--lip) * -.42); }
-.huge { position: relative; z-index: 1; display: inline-block; margin-top: clamp(80px, calc(var(--w) * 0.11), 170px); padding: 26px 62px 32px; background: var(--go); color: var(--go-ink); line-height: 1; transition: background .2s; }
-.huge:hover { background: #fff; }
 .foot { display: grid; max-width: 1330px; margin: auto; border-radius: 20px; background: var(--soft); color: #5d5c5a; }
 .foot li a { display: block; }
 .foot a:hover { color: var(--ink); }
@@ -226,8 +223,6 @@ h1 em, .flood h2 em, .use h3 em, .last em, .prose em { color: var(--hot); font-s
 .club input { background: #fff; font: 16px/1.2 var(--ui); }
 .club input::placeholder { color: #85655b; font-size: 15px; }
 .last > p { color: #4a2a22; font-size: clamp(25px, calc(var(--w) * 0.031), 45px); letter-spacing: -.03em; line-height: 1.25; }
-.last .mouth { background: radial-gradient(44% 62% at 50% 72%, #ffc3c2 0, #f0aaa6 20%, #c27468 42%, #7d3a2c 66%, #4a1d14 86%, #3b160e 100%); }
-.huge { border: 1px solid #eba3a1; font-weight: 400; font-size: clamp(40px, calc(var(--w) * 0.049), 72px); letter-spacing: -.045em; }
 footer small { font-family: var(--ui); }
 /* The app's map, small enough to read (MapNode.tsx, ConnectionLine.tsx). Lines and dragging: map.js. */
 .map { position: relative; width: 100%; overflow: hidden; border-radius: 12px; background: repeating-linear-gradient(#4a15250d 0 1px, #0000 1px 34px), repeating-linear-gradient(90deg, #4a15250d 0 1px, #0000 1px 34px), #faf4ec; }
@@ -342,7 +337,6 @@ h1 { font-size: calc(var(--w) * 0.092); line-height: 1.05; }
 .btn, .tabs button { border-radius: 12px; }
 .btn.is-big, .club button, .club input { border-radius: 14px; }
 .tabs { border-radius: 16px; }
-.huge { border-radius: 28px; }
 .use { min-height: 0; padding-bottom: 34px; }
 .wall .bw .shrink-0:has(> .lucide-arrow-up-right) { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wall .lucide-arrow-up-right { display: inline; margin-right: 2px; }
@@ -431,7 +425,6 @@ body { position: relative; width: var(--w); margin: 0 auto; }
 .menu summary { position: relative; width: 36px; height: 36px; border-radius: 11px; }
 .picks button { min-height: 38px; } .tabs button { min-height: 38px; }
 .two .btn { align-self: flex-start; }
-.huge { padding: 17px 38px 20px; border-radius: 22px; font-size: 31px; }
 
 /* Paintings are cards too; each one grows until both columns end together. */
 .wall .col { display: flex; flex: 1 1 0; flex-direction: column; gap: 12px; min-width: 0; }
@@ -443,3 +436,4 @@ body { position: relative; width: var(--w); margin: 0 auto; }
 .u2 .pic img { object-position: 38% 50%; }
 .u1 .pic img { object-position: 41% 50%; }
 .wall .rounded-full { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.last .acts { margin-inline: -20px; padding-inline: 0; }
