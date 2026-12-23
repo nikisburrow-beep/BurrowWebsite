@@ -29,9 +29,9 @@
   document.querySelectorAll('.hl-demo').forEach((box) => near.observe(box));
 }
 
-// Research Club sign-up. Without JavaScript the form posts straight to Kit.
-{
-  const form = document.querySelector('.hl-rc-form');
+// Research Club sign-up, on the pages that have one. Without JavaScript the form posts straight to Kit.
+const form = document.querySelector('.hl-rc-form');
+if (form) {
   const status = document.createElement('p');
   status.className = 'hl-rc-done';
   status.setAttribute('role', 'status');
