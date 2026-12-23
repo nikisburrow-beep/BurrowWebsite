@@ -293,7 +293,7 @@
     let tall = 0;
     let wide = 0;
     thinkers.forEach((t) => { fill(t); wide = Math.max(wide, title.offsetWidth); });
-    if (innerWidth > 1100) title.style.minWidth = `${Math.ceil(wide)}px`;
+    if (panel.parentElement.offsetWidth > 1100) title.style.minWidth = `${Math.ceil(wide)}px`;
     thinkers.forEach((t) => { fill(t); tall = Math.max(tall, panel.offsetHeight); });
     panel.style.minHeight = `${tall}px`;
     fill(thinkers[on]);
