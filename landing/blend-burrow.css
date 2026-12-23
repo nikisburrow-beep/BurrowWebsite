@@ -103,6 +103,11 @@ footer small { font-family: var(--ui); }
 .gather ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 64px; } .gather li { padding: 10px 16px; border: 1px solid #dcc5b8; border-radius: 99px; background: #fdf8f3; color: var(--grey); font: 14px/1.1 var(--ui); transition: background .6s, border-color .6s, color .6s; } .gather .is-set .same { border-color: #eba3a1; background: #ffc3c2; color: var(--ink); }
 @media (max-width: 767px) { .gather br { display: none; } .gather ul { gap: 9px; margin-top: 50px; } .gather li { padding: 8px 12px; font-size: 13px; } }
 
+/* The quiz is an aside, so it sits on the page like a card that popped up. */
+.quiz { position: relative; width: min(1080px, 100% - 56px); margin: clamp(120px, 13vw, 190px) auto 0; padding: 78px 24px 68px; border: 1px solid #b4c9e4; border-radius: 28px; background: #d5e2f1; box-shadow: 0 60px 110px -50px rgb(59 22 14 / .5), 0 10px 26px -14px rgb(59 22 14 / .25); }
+.quiz h2 em { color: #3a5cab; } .quiz .say p { color: var(--ink); text-wrap: balance; } .quiz > .badge { position: absolute; z-index: 1; top: 0; left: 50%; translate: -50% -50%; padding: 11px 20px; border: 1px solid #eba3a1; border-radius: 99px; background: #fdf8f3; color: var(--ink); font: 500 14px/1 var(--ui); }
+@media (max-width: 767px) { .quiz { width: calc(100% - 28px); padding: 58px 4px 44px; border-radius: 22px; } }
+
 /* "Say it at length": a finished piece as readers see it in Writings. */
 .writing { background: var(--soft); }
 .piece { position: relative; display: flex; align-items: center; width: min(690px, 100%); text-align: left; }
