@@ -431,3 +431,13 @@ body { position: relative; width: var(--w); margin: 0 auto; }
 .covers .v2 { top: 78px; }
 .covers .v3 { left: 12%; top: 222px; }
 .reader { height: 440px; }
+
+/* Small buttons that still take a full-size tap. */
+.btn { position: relative; min-height: 36px; padding: 0 15px; font-size: 13.5px; border-radius: 11px; }
+.btn.is-big, .acts .btn { min-height: 42px; padding: 0 18px; font-size: 14px; border-radius: 12px; }
+.btn::after, .menu summary::after { content: ""; position: absolute; inset: -5px -3px; }
+.acts .btn { flex: 0 1 auto; }
+.menu summary { position: relative; width: 36px; height: 36px; border-radius: 11px; }
+.picks button { min-height: 38px; } .tabs button { min-height: 38px; }
+.two .btn { align-self: flex-start; }
+.huge { padding: 17px 38px 20px; border-radius: 22px; font-size: 31px; }
