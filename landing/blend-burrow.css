@@ -61,7 +61,9 @@ h1 em, .flood h2 em, .use h3 em, .last em, .prose em { color: var(--hot); font-s
 .prose { font-size: clamp(21px, 2.35vw, 34px); line-height: 1.38; letter-spacing: -.02em; } .prose em { margin: 0; line-height: inherit; }
 
 .tabs button { font: 500 14px/1 var(--ui); color: var(--grey); }
-.use:is(.u0, .u1, .u2, .u3) { background: var(--soft); }
+/* One color for each kind of mind, all from Burrow's palette. */
+.use.u0 { background: #ffd9d6; } .use.u1 { background: #d5e2f1; } .use.u2 { background: #ecdcc3; } .use.u3 { background: #e6c5b7; }
+.use h3 em { color: #3a5cab; }
 .use h3 { color: var(--ink); }
 .two article { background: #f3eae0; color: var(--grey); } .two .hot { color: var(--ink); } .two article:first-child .btn { background: #e6d8ca; }
 .two h3 { font-size: 17px; font-weight: 400; } .two h3 i { font: 12px/1 var(--ui); } .price { font-size: 66px; font-weight: 400; letter-spacing: -.05em; } .price small { font-size: 14px; }
