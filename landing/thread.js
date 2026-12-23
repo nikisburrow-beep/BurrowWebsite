@@ -231,20 +231,46 @@
   addEventListener('resize', wake);
 }
 
-// Pick a window: the panel and every margin note change to that thinker.
+// The windows light up one after another, and the panel below says who lives there. Hovering a
+// window holds it there. Picking one stops the round and hands that thinker the margin notes.
 {
-  const windows = [...document.querySelectorAll('[data-thinker]')];
-  const [title, line] = document.querySelectorAll('.you p');
-  const show = (picked) => {
-    const thinker = JSON.parse(picked.dataset.thinker);
-    windows.forEach((w) => w.setAttribute('aria-pressed', w === picked));
-    title.querySelector('b').textContent = `The ${thinker.name}`;
-    title.querySelector('i').textContent = thinker.tag;
-    line.textContent = thinker.line;
+  const row = document.querySelector('.windows');
+  const windows = [...row.querySelectorAll('[data-thinker]')];
+  const thinkers = windows.map((w) => JSON.parse(w.dataset.thinker));
+  const panel = document.querySelector('.you');
+  const [title, line] = panel.querySelectorAll('p');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let on = windows.findIndex((w) => w.getAttribute('aria-pressed') === 'true');
+  let picked = false;
+  let held = false;
+  let turning = 0;
+
+  const fill = ({ name, tag, line: says }) => {
+    title.querySelector('b').textContent = `The ${name}`;
+    title.querySelector('i').textContent = tag;
+    line.textContent = says;
+  };
+  // Keep the lit window in sight where the row scrolls sideways, without moving the page.
+  const reveal = (behavior) => {
+    const w = windows[on];
+    row.scrollTo({ left: w.offsetLeft - row.offsetLeft - (row.clientWidth - w.clientWidth) / 2, behavior });
+  };
+  const show = (i) => {
+    if (i === on) return;
+    on = i;
+    windows.forEach((w, k) => w.classList.toggle('is-on', k === on));
+    panel.classList.add('is-turning');
+    clearTimeout(turning);
+    turning = setTimeout(() => { fill(thinkers[on]); panel.classList.remove('is-turning'); }, 180);
+  };
+  const pick = (i) => {
+    picked = true;
+    panel.setAttribute('aria-live', 'polite');
+    show(i);
+    windows.forEach((w, k) => w.setAttribute('aria-pressed', k === i));
     document.querySelectorAll('[data-note]').forEach((note) => {
       // A note marked `data-other` is a second opinion: always a different thinker from the one picked.
-      const step = Number(note.dataset.other || 0);
-      const writer = JSON.parse(windows[(windows.indexOf(picked) + step) % windows.length].dataset.thinker);
+      const writer = thinkers[(i + Number(note.dataset.other || 0)) % thinkers.length];
       note.querySelector('b').textContent = `the ${writer.name}`;
       note.querySelector('span').textContent = writer.notes[note.dataset.note];
       note.classList.remove('is-new');
@@ -252,9 +278,41 @@
       note.classList.add('is-new');
     });
   };
-  windows.forEach((w) => w.addEventListener('click', () => show(w)));
-  // On phones the row scrolls sideways, so start it at the thinker already picked.
-  const row = document.querySelector('.windows');
-  const first = row.querySelector('[aria-pressed=true]');
-  row.scrollLeft = first.offsetLeft - row.offsetLeft - (row.clientWidth - first.clientWidth) / 2;
+
+  // Make room for the longest thinker, so nothing below shifts as they change.
+  let width = 0;
+  const fit = () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    panel.style.minHeight = title.style.minWidth = '';
+    let tall = 0;
+    let wide = 0;
+    thinkers.forEach((t) => { fill(t); wide = Math.max(wide, title.offsetWidth); });
+    if (innerWidth > 1100) title.style.minWidth = `${Math.ceil(wide)}px`;
+    thinkers.forEach((t) => { fill(t); tall = Math.max(tall, panel.offsetHeight); });
+    panel.style.minHeight = `${tall}px`;
+    fill(thinkers[on]);
+  };
+
+  windows.forEach((w, i) => {
+    w.addEventListener('click', () => pick(i));
+    w.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { held = true; show(i); } });
+    w.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { held = false; if (picked) show(windows.findIndex((p) => p.getAttribute('aria-pressed') === 'true')); } });
+    w.addEventListener('focus', () => { if (w.matches(':focus-visible')) { held = true; show(i); } });
+    w.addEventListener('blur', () => { held = false; });
+  });
+  row.addEventListener('touchstart', () => { held = true; }, { passive: true });
+  row.addEventListener('touchend', () => { setTimeout(() => { held = false; }, 2500); }, { passive: true });
+  setInterval(() => {
+    if (picked || held || still.matches || document.hidden) return;
+    const box = row.getBoundingClientRect();
+    if (box.bottom < 0 || box.top > innerHeight) return;
+    show((on + 1) % windows.length);
+    if (row.scrollWidth > row.clientWidth) reveal('smooth');
+  }, 1500);
+
+  windows[on].classList.add('is-on');
+  document.fonts.ready.then(fit);
+  addEventListener('resize', fit);
+  reveal('instant');
 }
