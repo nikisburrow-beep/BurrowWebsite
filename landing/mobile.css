@@ -181,13 +181,12 @@ h1 em, .flood h2 em, .use h3 em, .last em, .prose em { color: var(--hot); font-s
 .flood h2, .use h3 { font-size: clamp(34px, calc(var(--w) * 0.053), 78px); letter-spacing: -.035em; line-height: 1.06; }
 .flood h2 { color: var(--ink); }
 .flood > p { font-size: 16px; line-height: 1.6; }
-.screen .hl-demo { box-shadow: 0 50px 100px -50px rgb(59 22 14 / .4); }
+.screen .hl-demo { border: 1px solid #dcc5b8; }
 .flood .tiny, .creed .tiny { margin: 0; padding: 26px 0 0; color: var(--grey); font: 13px/1.5 var(--ui); }
-/* The one place color gathers: pink light behind the app, gone before the next section. */
+
 .flood, .creed { overflow-x: clip; }
 .screen { position: relative; }
 .screen .hl-demo { position: relative; z-index: 1; }
-.screen::before { content: ""; position: absolute; background: radial-gradient(50% 50%, #ff9f9e 30%, #ffc3c2b3 62%, #ffc3c200 100%); }
 .flood h2, .flood > p, .creed > p, .prose { position: relative; z-index: 1; }
 /* Connection notes and lines, as the app draws them (ConnectionLine.tsx). */
 .web > svg path { stroke: rgb(111 93 82 / .45); stroke-width: 1.5; stroke-linecap: round; }
@@ -340,7 +339,6 @@ footer small { font-family: var(--ui); }
 .p1 { order: 2; }
 .p2 { order: 4; }
 .p3, .p4 { display: none; }
-.screen::before { inset: -60px -30% -60px; }
 .creed { padding-bottom: 30px; }
 h1 { font-size: calc(var(--w) * 0.092); line-height: 1.05; }
 .chips { font-size: 15px; }
