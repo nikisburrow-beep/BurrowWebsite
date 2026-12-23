@@ -48,51 +48,93 @@
   const items = [...row.children].map((li) => ({ card: li.querySelector('.bw'), name: li.querySelector(':scope > span'), li }));
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (n) => Math.min(1, Math.max(0, n));
-  let start, end, shape, waiting = false;
+  const ease = (n) => n * n * (3 - 2 * n);
+  let start, end, shape, now, last, moving = false;
 
+  // Where the scroll says we are: 0 as the hole comes into view, 1 with the row landed.
+  const goal = () => (still.matches ? 1 : clamp((scrollY - start) / (end - start)));
   const measure = () => {
     // Done while the heading is still on screen, even on a short one.
     const bottom = out.getBoundingClientRect().bottom + scrollY - innerHeight;
     end = Math.min(bottom + innerHeight * 0.3, title.getBoundingClientRect().top + scrollY - 50);
-    start = Math.min(bottom - 50, end - 200);
+    start = Math.min(bottom - 60, end - 220);
     // Cards below the hole's near edge are out of sight.
     const w = out.clientWidth, rx = mouth.offsetWidth / 2, ry = mouth.offsetHeight / 2, y = out.clientHeight - ry;
     shape = `path("M0 0H${w}V${y}H${w / 2 + rx}A${rx} ${ry} 0 0 1 ${w / 2 - rx} ${y}H0Z")`;
+    now ??= goal();
     place();
+    follow();
   };
   const place = () => {
-    waiting = false;
-    // 0 as the hole comes into view, 1 with the row landed.
-    const seen = still.matches ? 1 : clamp((scrollY - start) / (end - start));
-    row.style.clipPath = seen < 1 ? shape : '';
-    const open = clamp(seen / 0.16) * clamp((1 - seen) / 0.16);
-    mouth.style.scale = `${open * (2 - open)}`;
+    row.style.clipPath = now < 1 ? shape : '';
+    mouth.style.scale = `${ease(clamp(now / 0.2)) * ease(clamp((1 - now) / 0.14))}`;
     const middle = row.scrollLeft + row.clientWidth / 2;
     const reach = mouth.offsetWidth / 2 - 130;
     items.forEach(({ card, name, li }, i) => {
-      const t = clamp((seen - 0.08 - (i * 3 % items.length) / items.length * 0.24) / 0.52);
+      const t = clamp((now - 0.08 - (i * 3 % items.length) / items.length * 0.12) / 0.68);
       if (t === 1) {
         card.style.transform = '';
       } else {
         const home = li.offsetLeft + li.offsetWidth / 2 - middle;
         const from = Math.max(-reach, Math.min(reach, home * 0.4));
         // Clear of the hole's edge before it spreads out sideways.
-        const side = clamp((t - 0.28) / 0.72);
-        const x = (from - home) * (1 - side * side * (3 - 2 * side));
-        // Up and over: out of the hole, a little too high, then down into place.
-        const up = clamp(t / 0.6), down = clamp((t - 0.6) / 0.4);
+        const x = (from - home) * (1 - ease(clamp((t - 0.38) / 0.62)));
+        // Up out of the hole, a little too high, then down into place.
         const deep = card.offsetHeight + 90;
-        const y = t < 0.6 ? deep - (deep + 70) * (1 - (1 - up) ** 2) : -70 * (1 - down * down);
-        card.style.transform = `translate(${x}px, ${y}px) rotate(${(i % 2 ? 10 : -10) * (1 - t)}deg) scale(${0.72 + 0.28 * t})`;
+        const y = t < 0.7 ? deep - (deep + 44) * ease(t / 0.7) : -44 * (1 - ease((t - 0.7) / 0.3));
+        card.style.transform = `translate(${x}px, ${y}px) rotate(${(i % 2 ? 8 : -8) * (1 - ease(t))}deg) scale(${0.76 + 0.24 * ease(t)})`;
       }
-      name.style.opacity = clamp((seen - 0.94) / 0.06);
+      name.style.opacity = now < 1 ? 0 : 1;
     });
   };
-  addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(place); } }, { passive: true });
+  // Follow the scroll at an even pace, so a flick of the wheel doesn't fling the cards.
+  const step = (time) => {
+    const passed = Math.min(50, time - last);
+    last = time;
+    const gap = goal() - now;
+    const most = passed / 1900;
+    now = Math.abs(gap) < 0.002 ? goal() : now + Math.max(-most, Math.min(most, gap * (1 - Math.exp(-passed / 220))));
+    place();
+    moving = now !== goal();
+    if (moving) requestAnimationFrame(step);
+  };
+  const follow = () => {
+    if (moving || now === goal()) return;
+    moving = true;
+    last = performance.now();
+    requestAnimationFrame(step);
+  };
+  addEventListener('scroll', follow, { passive: true });
   row.addEventListener('scroll', place, { passive: true });
   addEventListener('resize', measure);
   addEventListener('load', measure);
   new ResizeObserver(measure).observe(document.body);
-  still.addEventListener('change', place);
+  still.addEventListener('change', follow);
   measure();
+}
+
+// Loose tags settle into rows as you reach them, and the ones that belong
+// together show up: the lead-in to the quiz.
+{
+  const tags = [...document.querySelectorAll('.gather li')];
+  const list = document.querySelector('.gather ul');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let waiting = false;
+  const place = () => {
+    waiting = false;
+    const top = list.getBoundingClientRect().top;
+    const seen = still.matches ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.98 - top) / (innerHeight * 0.45)));
+    const loose = 1 - seen * seen * (3 - 2 * seen);
+    const wide = Math.min(list.clientWidth, 1000);
+    tags.forEach((tag, i) => {
+      const x = Math.sin(i * 12.9 + 1) * wide * 0.16;
+      const y = Math.cos(i * 7.3) * 74;
+      tag.style.transform = loose ? `translate(${x * loose}px, ${y * loose}px) rotate(${Math.sin(i * 5.1) * 24 * loose}deg)` : '';
+    });
+    list.classList.toggle('is-set', seen > 0.93);
+  };
+  addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(place); } }, { passive: true });
+  addEventListener('resize', place);
+  still.addEventListener('change', place);
+  place();
 }
