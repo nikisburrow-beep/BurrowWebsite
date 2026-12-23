@@ -98,7 +98,7 @@ footer small { font-family: var(--ui); }
 .out { --lip: 84px; --half: min(330px, 46vw); position: relative; width: 100%; min-width: 0; margin-top: -10px; } .out .row { overflow-y: hidden; position: relative; margin-top: 0; padding-top: 90px; }
 .out .mouth { inset: auto auto 0 50%; width: calc(var(--half) * 2); margin-left: calc(var(--half) * -1); scale: 0; }
 
-/* From the collections into the quiz: loose tags line up, and a pattern shows. */
+/* From the collections into the quiz: what comes of returning to a thought lines up. */
 .gather { position: relative; z-index: 1; width: min(1000px, 100%); margin: clamp(110px, 12vw, 180px) auto 0; } .gather > p { max-width: none; margin: 0; color: var(--ink); font: 400 clamp(27px, 3.5vw, 50px)/1.28 var(--serif); letter-spacing: -.035em; text-wrap: balance; } .gather em { color: var(--hot); }
 .gather ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 64px; } .gather li { padding: 10px 16px; border: 1px solid #dcc5b8; border-radius: 99px; background: #fdf8f3; color: var(--grey); font: 14px/1.1 var(--ui); transition: background .6s, border-color .6s, color .6s; } .gather .is-set .same { border-color: #eba3a1; background: #ffc3c2; color: var(--ink); }
 @media (max-width: 767px) { .gather br { display: none; } .gather ul { gap: 9px; margin-top: 50px; } .gather li { padding: 8px 12px; font-size: 13px; } }

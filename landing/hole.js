@@ -113,8 +113,8 @@
   measure();
 }
 
-// Loose tags settle into rows as you reach them, and the ones that belong
-// together show up: the lead-in to the quiz.
+// What comes of returning to a thought: loose labels settle into rows as you
+// reach them, the lead-in to the quiz.
 {
   const tags = [...document.querySelectorAll('.gather li')];
   const list = document.querySelector('.gather ul');
