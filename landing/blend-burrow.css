@@ -25,9 +25,15 @@ h1 em { font-size: 1.12em; line-height: .95; }
 .c1, .c4 { color: #6b3a30; } .c2, .c5 { color: #a8434f; } .c3 { color: #4167ba; }
 
 .loud p { max-width: 19em; font-size: clamp(30px, 4vw, 60px); font-weight: 400; letter-spacing: -.035em; line-height: 1.08; }
-.part h2 { color: var(--ink); font-size: clamp(25px, 2.35vw, 34px); font-weight: 400; letter-spacing: -.03em; line-height: 1.15; }
-.say p { line-height: 1.45; }
-.row li > span { font: 13px/1.2 var(--mono); }
+/* Section headings read like the page's other large headings, with one phrase in script.
+   Where the content runs wide the heading sits left and its copy sits right. */
+.part h2 { color: var(--ink); font-size: clamp(34px, 4.7vw, 70px); font-weight: 400; letter-spacing: -.045em; line-height: 1.04; text-wrap: balance; }
+.part h2 em { font-family: var(--script); font-style: normal; font-size: 1.08em; letter-spacing: 0; line-height: .9; color: var(--hot); white-space: nowrap; }
+.say { max-width: 60rem; padding-inline: 24px; } .say p { max-width: 31em; margin: 24px auto 0; font-size: 17px; line-height: 1.6; text-wrap: pretty; }
+.say.is-split { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 28px 8%; align-items: end; width: min(1330px, 100%); max-width: none; padding-inline: clamp(24px, 4.4vw, 64px); text-align: left; }
+.say.is-split h2 em { display: block; } .say.is-split p { margin: 0 0 .5em; } .say.is-split h2:only-child { grid-column: 1 / -1; }
+.row li > span { font: italic 15px/1.2 var(--serif); }
+@media (max-width: 767px) { .say.is-split { grid-template-columns: minmax(0, 1fr); } }
 
 .flood { padding-top: 0; color: var(--grey); background: none; }
 .flood h2, .use h3 { font-size: clamp(34px, 5.3vw, 78px); letter-spacing: -.035em; line-height: 1.06; }
@@ -42,7 +48,7 @@ h1 em { font-size: 1.12em; line-height: .95; }
 /* The live site's dot grid behind the linked cards, faded at the edges so it isn't a block of its own. */
 .part:has(> .web) { position: relative; } .part > * { position: relative; }
 .part:has(> .web)::before { content: ""; position: absolute; inset: clamp(60px, 7vw, 110px) 0 -60px; background: radial-gradient(rgb(59 22 14 / .22) 1px, #0000 1.2px) 50% 0 / 22px 22px; mask-image: linear-gradient(#0000, #000 16%, #000 84%, #0000), linear-gradient(90deg, #0000, #000 12%, #000 88%, #0000); mask-composite: intersect; pointer-events: none; }
-.say:has(+ .web)::before { content: ""; position: absolute; z-index: -1; inset: -30px -60px; background: radial-gradient(50% 50%, #faf7f2 72%, #faf7f200); } .say:has(+ .web) { z-index: 0; }
+.say:has(+ .web)::before { content: ""; position: absolute; z-index: -1; inset: -30px 0; background: linear-gradient(#faf7f200, #faf7f2 18%, #faf7f2 82%, #faf7f200); } .say:has(+ .web) { z-index: 0; }
 .note { position: absolute; z-index: 1; width: 206px; translate: -50% -50%; padding: 12px 16px; border: 1.5px dashed #d4848b; border-radius: 10px; background: color-mix(in srgb, #d4848b 22%, #fdf8f3); box-shadow: 0 1px 4px rgb(138 63 44 / .08); color: #4a1525; font: italic 13px/1.55 var(--sans); }
 .n1 { top: 19%; } .n2 { top: 19%; } .n3 { top: 85%; } .n4 { top: 84%; }
 .p1 { left: 32%; top: 36%; } .p2 { left: 67%; top: 36%; } .p3 { left: 33%; top: 62.5%; } .p4 { left: 68%; top: 63%; }
