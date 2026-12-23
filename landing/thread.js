@@ -242,8 +242,11 @@
     title.querySelector('i').textContent = thinker.tag;
     line.textContent = thinker.line;
     document.querySelectorAll('[data-note]').forEach((note) => {
-      note.querySelector('b').textContent = `the ${thinker.name}`;
-      note.querySelector('span').textContent = thinker.notes[note.dataset.note];
+      // A note marked `data-other` is a second opinion: always a different thinker from the one picked.
+      const step = Number(note.dataset.other || 0);
+      const writer = JSON.parse(windows[(windows.indexOf(picked) + step) % windows.length].dataset.thinker);
+      note.querySelector('b').textContent = `the ${writer.name}`;
+      note.querySelector('span').textContent = writer.notes[note.dataset.note];
       note.classList.remove('is-new');
       void note.offsetWidth;
       note.classList.add('is-new');
