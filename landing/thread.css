@@ -35,7 +35,9 @@ h1 { color: var(--ink); font: 400 clamp(46px, 7.4vw, 122px)/1.09 var(--serif); l
 .r1 { left: 5.5%; top: 56%; --r: -9deg; animation-delay: .5s; } .r2 { left: 19%; top: 30%; --r: -5deg; animation-delay: .2s; } .r4 { left: 41%; top: 15%; --r: -2deg; } .r6 { left: 63%; top: 27%; --r: 6deg; animation-delay: .35s; } .r7 { left: 76%; top: 55%; --r: 8deg; animation-delay: .65s; } .r5 { left: 50%; top: 63%; --r: 4deg; z-index: 2; animation-delay: 1s !important; }
 
 .step, .creed { padding: var(--gap) var(--g) 0; }
-.entry { max-width: 17em; color: var(--ink); font: 400 clamp(28px, 3.35vw, 50px)/1.24 var(--serif); letter-spacing: -.035em; text-wrap: pretty; } .entry > i { margin-right: .12em; font-size: .74em; }
+.entry { max-width: 17em; color: var(--ink); font: 400 clamp(28px, 3.35vw, 50px)/1.24 var(--serif); letter-spacing: -.035em; text-wrap: pretty; }
+/* Set like a dictionary: the word in syllables, how it sounds, what it is, and under that what it means. */
+.entry b { margin-right: .16em; font-size: 1.32em; line-height: 1.1; } .entry > small, .def > small { color: var(--grey); font: 400 .46em/1 var(--serif); letter-spacing: 0; } .entry > i { margin-left: .5em; font-size: .52em; letter-spacing: 0; } .entry > span { display: block; margin-top: .42em; padding-top: .5em; border-top: 1px solid var(--line); }
 .lead { max-width: 32em; margin-top: 22px; font-size: clamp(17px, 1.35vw, 20px); }
 .when { max-width: 30em; margin-top: 26px; font: italic 15px/1.6 var(--serif); letter-spacing: 0; }
 .note { padding: 12px 16px; border: 1.5px dashed #d4848b; border-radius: 10px; background: #f5dfdd; box-shadow: 0 1px 4px rgb(138 63 44 / .08); color: #4a1525; font: italic 14px/1.5 var(--sans); }
@@ -63,9 +65,8 @@ h1 { color: var(--ink); font: 400 clamp(46px, 7.4vw, 122px)/1.09 var(--serif); l
 .node span { display: block; width: fit-content; margin-top: 9px; padding: 3px 9px; border-radius: 99px; background: #e8ddd180; font-size: 11px; line-height: 1.4; } .node i { font-style: normal; } .node i::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: #c08a4a; vertical-align: 1px; }
 .node small { display: flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 11px; line-height: 1; } .node small svg { width: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .tip { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; font: 13px/1 var(--sans); color: #85655b; } @media (hover: none) { .tip { display: none; } }
-.more { display: grid; grid-template-columns: 1fr 1fr; gap: 60px clamp(40px, 7vw, 120px); margin-top: 120px; } .more article { display: grid; grid-template-columns: 1fr minmax(0, 220px); gap: 30px; align-items: start; } h3.entry { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; letter-spacing: -.02em; } h3.entry > i { font-size: .9em; }
+.more { display: grid; grid-template-columns: 1fr 1fr; gap: 60px clamp(40px, 7vw, 120px); margin-top: 120px; } .more article { display: grid; grid-template-columns: 1fr minmax(0, 220px); gap: 30px; align-items: start; } h3.entry { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; letter-spacing: -.02em; } h3.entry b { font-size: 1.5em; } h3.entry > small, .def > small { font-size: .78em; } h3.entry > i { font-size: .85em; }
 
-.soon { display: inline-block; padding: 3px 9px; border-radius: 6px; background: var(--soft); color: #594942; font-size: 14px; line-height: 1.3; }
 .page { padding: clamp(26px, 3.4vw, 52px); border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px #3b160e14, 0 40px 70px -46px rgb(59 22 14 / .5); color: var(--ink); font: 400 17px/1.75 var(--serif); letter-spacing: -.01em; } .page h3 { margin-bottom: 18px; font: 700 28px/1.2 var(--serif); letter-spacing: -.04em; } .page p + p { margin-top: 1em; } .page mark { background: linear-gradient(#0000 58%, #ffc3c2 58% 92%, #0000 92%); color: inherit; } .page sup { margin-left: 1px; color: var(--blue); font: 600 11px/0 var(--sans); }
 .page ol { margin-top: 26px; padding: 16px 0 0 18px; border-top: 1px solid var(--line); list-style: decimal; color: var(--grey); font: 14px/1.7 var(--sans); }
 
