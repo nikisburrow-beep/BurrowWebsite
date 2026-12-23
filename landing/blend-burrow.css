@@ -12,9 +12,9 @@ body { background: #faf7f2; font-size: 15px; line-height: 1.55; letter-spacing: 
 h1 { font-size: clamp(38px, 7.4vw, 118px); font-weight: 400; letter-spacing: -.045em; line-height: 1; }
 h1 em, .flood h2 em, .use h3 em, .last em, .prose em { color: var(--hot); font-size: 1em; }
 .mark { font-weight: 400; font-size: 25px; letter-spacing: -.03em; }
-.btn, .club button { border: 1px solid var(--ink); font: 500 14px/1 var(--ui); } .is-big { font-size: 16px; }
-.btn { color: var(--grey); } .btn:hover { background: #e9ddd0; } .is-go { color: var(--go-ink); } .is-go:hover { background: #ffb0af; }
-.is-ink { background: var(--ink); color: #fff; } .is-ink:hover { background: #5a2a1f; }
+.btn, .club button { border: 1px solid #d9c2b4; font: 500 14px/1 var(--ui); } .is-big { font-size: 16px; }
+.btn { color: var(--grey); } .btn:hover { background: #e9ddd0; } .is-go { border-color: #eba3a1; color: var(--go-ink); } .is-go:hover { background: #ffb0af; }
+.is-ink, .club button { border-color: var(--ink); } .is-ink { background: var(--ink); color: #fff; } .is-ink:hover { background: #5a2a1f; }
 .pill { background: #dfe7f5; color: #35549b; font: 12px/1.1 var(--ui); }
 .top nav, .foot li { font: 15px/1.5 var(--ui); }
 
@@ -69,7 +69,7 @@ h1 em, .flood h2 em, .use h3 em, .last em, .prose em { color: var(--hot); font-s
 .club input { background: #fff; font: 16px/1.2 var(--ui); } .club input::placeholder { color: #85655b; font-size: 15px; }
 .last > p { color: #4a2a22; font-size: clamp(25px, 3.1vw, 45px); letter-spacing: -.03em; line-height: 1.25; }
 .last .mouth { background: radial-gradient(50% 50%, #ffc3c2 0, #ffc3c2 22%, #d98f88 44%, #8f4a3d 66%, #55231a 84%, #3b160e 100%); }
-.huge { border: 1px solid var(--ink); font-weight: 400; font-size: clamp(40px, 4.9vw, 72px); letter-spacing: -.045em; }
+.huge { border: 1px solid #eba3a1; font-weight: 400; font-size: clamp(40px, 4.9vw, 72px); letter-spacing: -.045em; }
 footer small { font-family: var(--ui); }
 /* The app's map, small enough to read (MapNode.tsx, ConnectionLine.tsx). Lines and dragging: map.js. */
 .map { position: relative; width: 100%; height: 390px; overflow: hidden; border-radius: 12px; background: repeating-linear-gradient(#4a15250d 0 1px, #0000 1px 34px), repeating-linear-gradient(90deg, #4a15250d 0 1px, #0000 1px 34px), #faf4ec; }
