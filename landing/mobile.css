@@ -83,8 +83,6 @@ h1 em { letter-spacing: -.055em; line-height: .92; }
 .tabs button[aria-selected=true] { background: var(--go); color: var(--go-ink); }
 .use { border-radius: 20px; overflow: hidden; }
 .wall { width: min(960px, 100%); margin: 50px auto 0; text-align: left; }
-.wall > * { width: 100%; margin-bottom: 20px; break-inside: avoid; border-radius: 16px; }
-.wall img { object-fit: cover; }
 .two { display: grid; gap: 20px; width: min(860px, 100% - 48px); margin-top: 54px; text-align: left; }
 .two article { display: flex; flex-direction: column; align-items: flex-start; padding: 32px; border-radius: 20px; }
 .two .hot { background: var(--go); }
@@ -126,8 +124,7 @@ h1 em { letter-spacing: -.055em; line-height: .92; }
 .welcome span { display: block; }
 .tabs { max-width: calc(100% - 28px); }
 .use { width: calc(100% - 28px); padding: 50px 14px 0; }
-.wall { columns: 2; column-gap: 12px; margin-top: 38px; }
-.wall img { height: 230px; }
+.wall { display: flex; gap: 12px; margin-top: 38px; }
 .two { grid-template-columns: minmax(0, 1fr); }
 .foot { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding: 26px 24px; }
 .foot .mark { grid-column: 1 / -1; }
@@ -326,7 +323,6 @@ footer small { font-family: var(--ui); }
 .aside svg { width: 58px; margin-left: auto; fill: none; stroke: #d9a09c; stroke-width: 2.6; stroke-linecap: round; }
 /* The four "for curious minds" panels grow to fit their cards, so nothing is cut off. */
 .use { height: auto; }
-.wall > :last-child { margin-bottom: 0; }
 .tip { display: none; }
 .node { padding: 9px 10px; }
 .k3, .k4 { display: none; }
@@ -350,16 +346,12 @@ h1 { font-size: calc(var(--w) * 0.092); line-height: 1.05; }
 .tabs { border-radius: 16px; }
 .huge { border-radius: 28px; }
 .use { min-height: 0; padding-bottom: 34px; }
-.wall > img { column-span: all; height: 250px; margin-top: 14px; object-position: 50% 25%; }
-.u3 .wall > img { height: 300px; object-position: 50% 78%; }
 .wall .bw .shrink-0:has(> .lucide-arrow-up-right) { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wall .lucide-arrow-up-right { display: inline; margin-right: 2px; }
 .piece { display: block; }
 .sheet figure { margin-left: 12px; }
 .sheet figure img { height: 122px; }
 .side { margin: -54px 0 0 auto; }
-.use.u0 .wall > img { object-position: 0 82%; }
-.use.u2 .wall > img { object-position: 50% 82%; }
 /* ---- What the phone page does differently ---- */
 html { background: #efe6da; scroll-padding-top: 76px; }
 body { position: relative; width: var(--w); margin: 0 auto; }
@@ -441,3 +433,14 @@ body { position: relative; width: var(--w); margin: 0 auto; }
 .picks button { min-height: 38px; } .tabs button { min-height: 38px; }
 .two .btn { align-self: flex-start; }
 .huge { padding: 17px 38px 20px; border-radius: 22px; font-size: 31px; }
+
+/* Paintings are cards too; each one grows until both columns end together. */
+.wall .col { display: flex; flex: 1 1 0; flex-direction: column; gap: 12px; min-width: 0; }
+.wall .bw { border-radius: 16px; }
+.wall .pic { display: flex; flex: 1; min-height: 290px; }
+.wall .pic > div { display: flex; flex-direction: column; }
+.wall .pic img { flex: 1 1 0; width: 100%; min-height: 0; object-fit: cover; }
+.u0 .pic img { object-position: 6% 50%; }
+.u2 .pic img { object-position: 38% 50%; }
+.u1 .pic img { object-position: 41% 50%; }
+.wall .rounded-full { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
