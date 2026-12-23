@@ -10,7 +10,7 @@
     const fit = () => {
       const width = box.clientWidth;
       if (!width) return;
-      const phone = matchMedia('(max-width: 767px)').matches;
+      const phone = 'phone' in box.dataset || matchMedia('(max-width: 767px)').matches;
       const own = phone ? width : Number(box.dataset.width) || (width < 900 ? 1024 : 1280);
       app.style.width = `${own}px`;
       app.style.height = `${(own * box.clientHeight) / width}px`;
