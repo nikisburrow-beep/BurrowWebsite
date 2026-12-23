@@ -3,7 +3,7 @@
    narrow rules applied; a design change over there has to be made here too. */
 :root { --w: min(100vw, 430px); --paper: #faf8f5; --ink: #2b1610; --grey: #6d5c56; --soft: #eeeae6; --go: #ffc3c2; --blue: #4167ba; --line: #e9e4e1;
   --sans: Archivo, system-ui, sans-serif; --serif: "Libre Baskerville", Baskerville, Georgia, serif;
-  --g: clamp(34px, calc(var(--w) * 0.09), 150px); --gap: clamp(150px, calc(var(--w) * 0.17), 270px); }
+  --g: clamp(34px, calc(var(--w) * 0.09), 150px); --gap: 176px; }
 body { background: var(--paper); color: var(--grey); font: 400 18px/1.45 var(--sans); letter-spacing: -.01em; overflow-x: clip; }
 a { text-decoration: none; }
 .bw, .bw * { font-family: var(--sans) !important; letter-spacing: -.01em; }
@@ -157,3 +157,5 @@ main { overflow-x: clip; padding-bottom: 190px; }
 .web .bw, .web .note { position: relative; inset: auto; z-index: 1; } .web .bw { border-radius: 16px; background: var(--paper); } .web .note { width: auto; max-width: 232px; }
 .back .head { gap: 0; } .creed { padding-inline: 24px; } .jot, .cite, .aside { box-shadow: 0 0 0 1px #3b160e1f; }
 .map { height: 570px; } .mapwrap > .note { margin: -12px 0 0 40px; } .screen .note { margin-top: -16px; } .screen .other { margin-top: 12px; }
+/* Gather sits on the left, forage on the right. */
+.more article + article { justify-items: end; text-align: right; } .more article + article .reader { text-align: left; }
