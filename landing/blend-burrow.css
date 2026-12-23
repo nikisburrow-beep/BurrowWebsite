@@ -19,7 +19,7 @@ h1 em { font-size: 1.12em; line-height: .95; }
 .top nav { font-size: 14px; }
 
 .mouth { background: radial-gradient(64% 96% at 50% 100%, #b5695a 0, #7d3a2c 32%, #55231a 62%, #3b160e 100%); }
-.hole::before { background: radial-gradient(50% 50% at 50% 62%, #ffc3c2cc, #ffc3c266 48%, #fff0 100%); }
+.hole::before { inset: 16% -8% -44%; background: radial-gradient(50% 50%, #ffc3c2cc, #ffc3c280 38%, #ffc3c238 66%, #ffc3c20f 85%, #ffc3c200 100%); }
 .rise .bw { box-shadow: 0 22px 50px -26px rgb(59 22 14 / .55); }
 .chips { font-size: 17px; } .chips i { font-weight: 400; font-size: 15px; background: #fff; }
 .c1, .c4 { color: #6b3a30; } .c2, .c5 { color: #a8434f; } .c3 { color: #4167ba; }
