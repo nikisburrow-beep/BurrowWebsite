@@ -38,11 +38,11 @@ h1 em { font-size: 1.12em; line-height: .95; }
 .flood { padding-top: 0; color: var(--grey); background: none; }
 .flood h2, .use h3 { font-size: clamp(34px, 5.3vw, 78px); letter-spacing: -.035em; line-height: 1.06; }
 .flood h2 { color: var(--ink); } .flood h2 em { font-size: 1.2em; line-height: .8; } .flood > p { font-size: 16px; line-height: 1.6; }
-.screen .hl-demo { box-shadow: 0 50px 100px -50px rgb(59 22 14 / .4); } .flood .tiny { padding-bottom: 0; color: var(--grey); font: 13px/1.5 var(--mono); }
+.screen .hl-demo { box-shadow: 0 50px 100px -50px rgb(59 22 14 / .4); } .flood .tiny, .creed .tiny { margin: 0; padding: 26px 0 0; color: var(--grey); font: 13px/1.5 var(--mono); }
 /* The one place color gathers: pink light behind the app, gone before the next section. */
-.flood { overflow-x: clip; } .screen { position: relative; } .screen .hl-demo { position: relative; z-index: 1; }
+.flood, .creed { overflow-x: clip; } .screen { position: relative; } .screen .hl-demo { position: relative; z-index: 1; }
 .screen::before { content: ""; position: absolute; inset: -110px -20% -90px; background: radial-gradient(50% 50%, #ff9f9e 30%, #ffc3c2b3 62%, #ffc3c200 100%); }
-.flood h2, .flood > p { position: relative; z-index: 1; }
+.flood h2, .flood > p, .creed > p, .prose { position: relative; z-index: 1; }
 /* Connection notes and lines, as the app draws them (ConnectionLine.tsx). */
 .web { height: 800px; } .web > svg path { stroke: rgb(111 93 82 / .45); stroke-width: 1.5; stroke-linecap: round; }
 /* The live site's dot grid behind the linked cards, faded at the edges so it isn't a block of its own. */
@@ -59,7 +59,6 @@ h1 em { font-size: 1.12em; line-height: .95; }
 
 .creed { padding-bottom: 60px; color: #4a2a22; background: none; }
 .prose { font-size: clamp(21px, 2.35vw, 34px); line-height: 1.38; letter-spacing: -.02em; } .prose em { font-family: var(--script); font-style: normal; color: var(--hot); }
-.no { font-size: clamp(23px, 2.9vw, 42px); line-height: 1.45; letter-spacing: -.025em; } .no b { color: var(--hot); font-family: var(--sans); font-weight: 700; }
 .welcome { color: var(--ink); font-family: var(--script); }
 
 .tabs button { font-size: 14px; font-weight: 400; color: var(--grey); }
