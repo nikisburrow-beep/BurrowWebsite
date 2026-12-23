@@ -21,6 +21,17 @@ const ours = {
   transform(code, file) {
     // The Collections page keeps its tile to itself; cards.tsx draws it too.
     if (file.endsWith("components/CollectionsPage.tsx")) return code + "\nexport { CollectionTile };";
+    // Marks the buttons that only open another page, for the main page demo.
+    const mark = (pairs) => pairs.reduce((s, [button, how]) => {
+      if (!s.includes(button)) throw new Error(`${path.basename(file)} no longer has: ${button}`);
+      return s.replace(button, `data-away="${how}" ${button}`);
+    }, code);
+    if (file.endsWith("components/HomePage.tsx")) return mark([['onClick={() => navigate("/collections")}', "hide"], ['onClick={() => navigate("/thinking")}', "hide"]]);
+    if (file.endsWith("components/CardDetailSheet.tsx")) return mark([
+      ["onClick={() => {\n                                if (conn.collectionId)", "still"],
+      ["onClick={() => { onClose(); navigate(`/collections/${col.id}`); }}", "still"],
+      ["onClick={async () => {\n                              const { data } = await supabase", "still"],
+    ]);
     // On phones the menu opens Writings by address; here that is the other demo.
     if (file.endsWith("components/MobileMoreSheet.tsx")) return code.replace("window.location.assign(item.to)", 'window.location.assign("writings/index.html")');
   },

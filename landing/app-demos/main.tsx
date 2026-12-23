@@ -2,16 +2,17 @@
 // page shows this in a frame: index.html#library, #thinking, and so on. How a
 // frame shares scrolling with the page around it is in public/still.js.
 import ReactDOM from "react-dom/client";
-import { createMemoryRouter, RouterProvider } from "react-router";
+import { createMemoryRouter, Outlet, RouterProvider } from "react-router";
 import { LazyMotion, MotionConfig, domMax } from "motion/react";
 import "@app/styles/index.css";
 import "./demo.css";
 import { ThemeProvider } from "@app/app/components/ThemeProvider";
-import { BurrowProvider } from "@app/app/components/BurrowStore";
+import { BurrowProvider, useBurrow } from "@app/app/components/BurrowStore";
 import { AuthProvider } from "@app/app/lib/auth/AuthProvider";
 import { SubscriptionProvider } from "@app/app/lib/useSubscription";
 import { ResurfaceProvider } from "@app/app/lib/useResurface";
 import { RootLayout } from "@app/app/components/RootLayout";
+import { RitualToast } from "@app/app/components/RitualToast";
 import { HomePage } from "@app/app/components/HomePage";
 import { LibraryPage } from "@app/app/components/LibraryPage";
 import { MapPage } from "@app/app/components/MapPage";
@@ -56,8 +57,19 @@ if (screen === "map") {
   }, 100);
 }
 
+// index.html#main is the main page alone: no toolbar, and nothing on it leads to
+// another page. Everything the page does by itself still works.
+const mainOnly = screen === "main";
+document.documentElement.classList.toggle("is-main", mainOnly);
+let say: (message: string) => void = () => {};
+const MainOnly = () => {
+  const { state, showToast } = useBurrow();
+  say = showToast;
+  return state.hydrated ? <><Outlet /><RitualToast /></> : null;
+};
+
 const router = createMemoryRouter([{
-  path: "/", Component: RootLayout,
+  path: "/", Component: mainOnly ? MainOnly : RootLayout,
   children: [
     { index: true, Component: HomePage },
     { path: "library", Component: LibraryPage },
@@ -70,6 +82,12 @@ const router = createMemoryRouter([{
     { path: "*", Component: Elsewhere },
   ],
 }], { initialEntries: [SCREENS[screen] ?? "/"] });
+
+if (mainOnly) {
+  router.navigate = async (to: unknown) => {
+    if (String(to).startsWith("/collections/")) say("Drag a thought onto a collection to add it.");
+  };
+}
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <LazyMotion features={domMax}>

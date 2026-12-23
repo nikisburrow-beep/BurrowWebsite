@@ -44,7 +44,7 @@ const origin = `http://localhost:${server.address().port}`;
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
 const sharp = createRequire(path.join(app, "package.json"))("sharp");
 fs.mkdirSync(`${out}/posters`, { recursive: true });
-const shots = { home: "index.html#home", thinking: "index.html#thinking", map: "index.html#map", collections: "index.html#collections", collection: "index.html#collection", "writing-0": "writings/index.html#open-0", "writing-1": "writings/index.html#open-1" };
+const shots = { home: "index.html#home", main: "index.html#main", thinking: "index.html#thinking", map: "index.html#map", collections: "index.html#collections", collection: "index.html#collection", "writing-0": "writings/index.html#open-0", "writing-1": "writings/index.html#open-1" };
 const shoot = async (name, url, width, height, file) => {
   const p = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: width < 500 ? 2 : 1.25 });
   await p.goto(`${origin}/${url}`);
