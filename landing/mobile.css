@@ -375,7 +375,7 @@ body { position: relative; width: var(--w); margin: 0 auto; }
 .r2 { left: 9%; top: 27%; }
 .r4 { left: 33%; top: 17%; }
 .r5 { --r: -5deg; left: 18%; top: 66%; }
-.r6 { left: 58%; top: 29%; }
+.r6 { left: 54.5%; top: 29%; }
 .r7 { --r: 5deg; left: 51%; top: 62%; z-index: 3; }
 .rise .bw { width: calc(var(--w) * .33); border-radius: 13px; }
 .rise .bw > * { zoom: .82; }
