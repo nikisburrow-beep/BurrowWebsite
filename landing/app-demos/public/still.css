@@ -2,3 +2,5 @@ html:not(.is-on), html:not(.is-on) body, html:not(.is-on) #root { overflow: hidd
 html:not(.is-on) :is(.overflow-auto, .overflow-y-auto, .overflow-y-scroll) { overflow: hidden !important; }
 html:not(.is-on) * { touch-action: pan-y !important; }
 html, body, #root { overscroll-behavior: auto !important; scrollbar-width: none; }
+html.page-type, .page-type body, .page-type body * { font-family: Archivo, system-ui, sans-serif !important; letter-spacing: -.01em; }
+.page-type body :is(h1, h2, h3, h4), .page-type body :is(h1, h2, h3, h4) * { font-family: "Libre Baskerville", Baskerville, Georgia, serif !important; letter-spacing: -.03em; }

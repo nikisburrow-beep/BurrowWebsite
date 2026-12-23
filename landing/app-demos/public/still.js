@@ -2,6 +2,8 @@
 // the landing page: nothing they do may move, block or outlive the page.
 {
   const root = document.documentElement;
+  // `?type=page` sets the app in the landing page's two typefaces.
+  if (new URLSearchParams(location.search).get("type") === "page") root.classList.add("page-type");
   const base = new URL(".", document.currentScript.src).href;
 
   // Storage lives in memory, so every visit starts the same (and in the light

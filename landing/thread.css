@@ -14,8 +14,7 @@ a { text-decoration: none; }
 .btn { display: inline-block; padding: 9px 17px; border-radius: 6px; background: var(--soft); color: #594942; font-size: 15px; line-height: 1; font-weight: 500; transition: background .2s; } .btn:hover { background: #e4e0dd; }
 .is-big { padding: 15px 24px; font-size: 17px; border-radius: 9px; }
 .is-go { background: var(--go); color: #3b160e; } .is-go:hover { background: #ffb0af; }
-/* The wordmark stays in Fraunces, as on burrow.world and in the app. */
-.mark { color: var(--ink); font: 400 29px/1 Fraunces, Georgia, serif; letter-spacing: -.01em; }
+.mark { color: var(--ink); font: 400 27px/1 var(--serif); letter-spacing: -.045em; }
 .top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 20px 34px 0 30px; }
 .top nav { display: flex; gap: 30px; font-size: 16px; } .top nav a:hover { color: var(--ink); } .top > div { display: flex; justify-content: flex-end; gap: 10px; }
 
