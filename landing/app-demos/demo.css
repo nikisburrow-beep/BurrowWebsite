@@ -1,0 +1,12 @@
+.demo-elsewhere { min-height: 60vh; display: grid; place-content: center; gap: 12px; text-align: center; font-size: 15px; }
+.demo-elsewhere a { color: var(--accent-text); text-decoration: underline; }
+.is-public .app-nav, .is-public nav[aria-label="Primary"], .is-public [data-testid="mobile-tab-bar"] { display: none; }
+
+/* The main page alone (index.html#main). data-away marks, in vite.config.mjs, the
+   buttons that only open another page. The box of loose thoughts is shorter, so
+   there is a collection in view to drag a thought onto. */
+.is-main [data-away="hide"] { display: none; }
+.is-main [data-away="still"], .is-main a[target="_blank"] { pointer-events: none; }
+.is-main [data-away="still"] > .lucide-arrow-right { display: none; }
+@media (min-width: 768px) { .is-main [data-testid="loose-thoughts-scroll"] { max-height: 300px !important; } .is-main header { margin-bottom: 20px; } }
+.is-main .snap-x { scroll-snap-type: none; }
