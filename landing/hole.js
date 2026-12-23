@@ -137,4 +137,19 @@
   addEventListener('resize', place);
   still.addEventListener('change', place);
   place();
+
+  // Then the highlights wander: one lets go, another lights up.
+  let next = 0;
+  const wander = () => {
+    if (still.matches || document.hidden || !list.classList.contains('is-set')) return;
+    const box = list.getBoundingClientRect();
+    if (box.bottom < 0 || box.top > innerHeight) return;
+    const lit = tags.filter((tag) => tag.classList.contains('same')).sort((a, b) => (a.lit || 0) - (b.lit || 0));
+    lit[0].classList.remove('same');
+    // Steps of 5 through 13 pills, so the next one is never beside the last.
+    do next = (next + 5) % tags.length; while (tags[next].classList.contains('same') || tags[next] === lit[0]);
+    tags[next].classList.add('same');
+    tags[next].lit = performance.now();
+  };
+  setInterval(wander, 900);
 }
