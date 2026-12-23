@@ -1,4 +1,4 @@
-// The thread: one line from under "leads" in the headline, down the margins, to "try burrow".
+// The thread: one line from under "leads" in the headline, down the margins, into the pink footer.
 // It draws itself as the reader scrolls and never moves the page.
 {
   const main = document.querySelector('main');
@@ -25,7 +25,12 @@
     const offscreen = read(level, innerHeight + 80 - (above + scrollY));
     return Math.max(offscreen, read(reach, innerHeight * (0.74 + ahead) - above));
   };
-  const paint = () => { path.style.strokeDashoffset = total - drawn; };
+  // The footer rises to meet the thread over the last stretch.
+  const pour = document.querySelector('.pour');
+  const paint = () => {
+    path.style.strokeDashoffset = total - drawn;
+    pour.style.scale = `1 ${total ? Math.min(1, Math.max(0, 1 - (total - drawn) / 160)) : 0}`;
+  };
   // Ease toward the goal, so a flick of the wheel becomes a glide.
   const tick = (now) => {
     const gap = goal() - drawn;
@@ -49,7 +54,6 @@
     const tight = width < 1360; // less room between sections, so smaller loops
     const inset = phone ? 14 : Math.max(18, Math.min(width * 0.026, 44));
     const lead = at(document.querySelector('h1 u'));
-    const button = at(document.querySelector('.huge'));
     const points = [];
     const curve = (a, b, c, d, n) => Array.from({ length: n + 1 }, (_, i) => {
       const t = i / n;
@@ -146,8 +150,8 @@
         from = [x, y];
       }
     });
-    // The last stretch swings out once more and drops into the button.
-    const end = [button.left + button.width / 2, button.top + 20];
+    // The last stretch swings out once more and drops straight into the footer.
+    const end = [width / 2, box.height - 64];
     const left = sections[sections.length - 1].dataset.side === 'l';
     let tail = null;
     for (const out of [inset, inset * 0.4, -width * 0.05 - 30]) {
@@ -160,6 +164,7 @@
       }
     }
     add(tail.list);
+    add([end, [end[0], box.height - 32], [end[0], box.height]]);
 
     // Round off every change of direction: even spacing, then a soft average along the line.
     const soften = (list, spread) => {

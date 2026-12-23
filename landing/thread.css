@@ -1,6 +1,6 @@
 /* The page follows one thought from the moment it's saved to the paragraph it becomes.
    A single pink thread (thread.js) starts under "leads" in the headline and runs down
-   the margins to "try burrow". Sections are dictionary entries; margin notes belong to
+   the margins until it pours into the pink footer. Sections are dictionary entries; margin notes belong to
    whichever thinker the reader picks. Warm off-white throughout: only the thread, the notes and
    the burrow carry color. */
 :root { --paper: #faf8f5; --ink: #2b1610; --grey: #6d5c56; --soft: #eeeae6; --go: #ffc3c2; --blue: #4167ba; --line: #e9e4e1;
@@ -92,25 +92,33 @@ h1 { color: var(--ink); font: 400 clamp(46px, 7.4vw, 122px)/1.09 var(--serif); l
 
 .two { display: grid; grid-template-columns: 1fr 1fr; margin-top: 54px; border-block: 1px solid var(--line); } .two article { display: flex; flex-direction: column; align-items: flex-start; padding: 40px clamp(24px, 4vw, 64px) 44px 0; } .two article + article { padding: 40px 0 44px clamp(24px, 4vw, 64px); border-left: 1px solid var(--line); } .two h3 { color: var(--ink); font-size: 20px; font-weight: 500; } .two h3 i { margin-left: 6px; padding: 4px 9px; border-radius: 6px; background: #ffe1df; color: #3b160e; font-style: normal; font-size: 14px; } .price { margin: 22px 0 16px; color: var(--ink); font: 700 clamp(56px, 6.4vw, 96px)/1 var(--serif); letter-spacing: -.07em; } .price small { margin-left: 8px; font: 400 18px/1 var(--sans); letter-spacing: 0; } .two article > p:not(.price) { flex: 1; max-width: 25em; } .two .btn { margin-top: 28px; }
 
-.last { --lip: clamp(220px, 32vw, 520px); padding: var(--gap) var(--g) clamp(110px, 13vw, 210px); overflow: hidden; text-align: center; }
-.last > p { margin-bottom: .75em; color: var(--ink); font: 400 clamp(23px, 2.9vw, 42px)/1.3 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
-.last .mouth { left: -14%; right: -14%; bottom: calc(var(--lip) * -.42); background: radial-gradient(50% 50% at 50% 50%, #ffd3d1 0, #ffc3c2 38%, #e8a5a1 58%, #ad6c63 75%, #6b3327 89%, #3b160e 100%); }
-.huge { position: relative; z-index: 1; display: inline-block; margin-top: clamp(110px, 12vw, 180px); padding: 28px 58px 34px; border-radius: 20px; background: var(--go); color: #3b160e; font: 700 clamp(42px, 5.2vw, 78px)/1 var(--serif); letter-spacing: -.055em; transition: background .2s; } .huge:hover { background: #fff; }
-footer { padding: 28px; } .foot { display: grid; grid-template-columns: 1.6fr repeat(3, auto); gap: 30px 76px; max-width: 1330px; margin: auto; padding: 30px 34px; } .foot li a { display: block; padding: 4px 0; } .foot a:hover { color: var(--ink); } .foot small { grid-column: 1 / -1; margin-top: 30px; font-size: 14px; }
+
+/* The thread pours into this: same pink, so the line and the footer are one thing. */
+main { padding-bottom: clamp(190px, 20vw, 320px); }
+.end { position: relative; padding: clamp(80px, 8vw, 128px) var(--g) 40px; background: var(--go); color: #6b3327; }
+.pour { position: absolute; left: 50%; bottom: calc(100% - 1px); width: 160px; margin-left: -80px; fill: var(--go); transform-origin: 50% 100%; }
+.end .in { max-width: 1330px; margin: auto; }
+.end .entry { max-width: none; } .end .entry b, .end li { color: #3b160e; } .end .entry small { color: #6b3327; } .end .entry i { color: #2f4f9c; }
+.end ol { margin-top: 26px; border-top: 1px solid #3b160e2e; list-style: none; counter-reset: n; }
+.end ol li { counter-increment: n; display: grid; grid-template-columns: 2.1em 1fr; align-items: baseline; padding: .62em 0; border-bottom: 1px solid #3b160e2e; font: 400 clamp(21px, 2.35vw, 36px)/1.3 var(--serif); letter-spacing: -.035em; } .end ol li::before { content: counter(n) "."; color: #2f4f9c; font-size: .7em; font-style: italic; letter-spacing: 0; }
+.go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 38px; }
+.is-dark { background: #3b160e; color: #fff; } .is-dark:hover { background: #59281d; } .is-clear { background: none; color: #3b160e; box-shadow: inset 0 0 0 1px #3b160e80; } .is-clear:hover { background: #ffffff66; }
+.foot { display: grid; grid-template-columns: 1.6fr repeat(3, auto); gap: 24px 76px; margin-top: clamp(80px, 8vw, 130px); font-size: 16px; } .foot .mark { color: #3b160e; } .foot li a { display: block; padding: 4px 0; } .foot a:hover { color: #3b160e; text-decoration: underline; } .foot small { grid-column: 1 / -1; margin-top: 14px; font-size: 14px; }
 
 @media (max-width: 1100px) { .windows { grid-template-columns: repeat(5, 1fr); gap: 22px 16px; } .more article { grid-template-columns: 1fr; } .more .bw, .reader { max-width: 260px; } .say { grid-template-columns: minmax(0, 1fr); } .piece { max-width: 760px; } .web .bw { width: 180px; } .web .note { width: 150px; padding: 9px 11px; font-size: 13px; } .web { height: 820px; } .node { width: 176px; padding: 11px 12px; } .you { grid-template-columns: 1fr; } }
 @media (max-width: 767px) {
   .top { grid-template-columns: 1fr auto; padding: 16px 16px 0; } .top nav { display: none; }
   .thread path { stroke-width: 6; }
-  h1 { font-size: 14.4vw; padding-inline: 14px; text-wrap: balance; } h1 span { text-wrap: balance; } .tip { display: none; } .huge { padding: 24px 34px 29px; font-size: 40px; white-space: nowrap; } .def { font-size: 17px; margin-top: 26px; }
+  h1 { font-size: 14.4vw; padding-inline: 14px; text-wrap: balance; } h1 span { text-wrap: balance; } .tip { display: none; } .def { font-size: 17px; margin-top: 26px; }
   .acts { padding-inline: 30px; } .acts .btn { flex: 1 1 100%; }
   .hole { width: 100%; height: 330px; --lip: 90px; margin-top: 26px; } .fall .bw { width: 156px; } .r1, .r7 { display: none; } .r2 { left: 3%; top: 26%; } .r4 { left: 30%; top: 8%; } .r6 { left: 57%; top: 30%; } .r5 { left: 32%; top: 62%; }
-  .step, .creed, .last { padding-inline: 38px 22px; } [data-side=r] { padding-inline: 22px 38px !important; }
+  .step, .creed { padding-inline: 38px 22px; } [data-side=r] { padding-inline: 22px 38px !important; }
   .catch, .say, .back .head, .more, .two { grid-template-columns: minmax(0, 1fr); } .piece { display: block; } .sheet { padding: 22px 18px 74px; } .sheet b { font-size: 24px; } .sheet figure { width: 100px; margin-left: 12px; } .sheet figure img { height: 128px; } .side { width: 86%; margin: -54px 0 0 auto; }
   .windows { position: relative; display: flex; margin: 40px -22px 0 0; padding-bottom: 6px; overflow-x: auto; scrollbar-width: none; } .windows button { flex: 0 0 29vw; }
   .desk .bw { width: 250px; } .desk .note { margin-left: 70px; } .screen { max-width: 380px; margin-top: 40px; } .screen .note { position: relative; right: auto; bottom: auto; margin: -20px 0 0 60px; z-index: 1; } .screen .other { top: auto; right: auto; margin: 10px 0 0 6px; } .screen .third { left: auto; top: auto; margin: 10px 0 0 74px; }
   .web { height: auto; display: grid; gap: 14px; justify-items: center; margin-top: 44px; } .web > svg { display: none; } .web .bw, .web .note { position: static; translate: none; } .web .bw { width: 240px; } .web .note { width: 206px; } .n1 { order: 1; } .p1 { order: 2; } .n0 { order: 3; } .p4 { order: 4; } .n4 { order: 5; } .n2, .n3, .p2, .p3 { display: none; }
   .map { height: 520px; } .node { width: 146px; } .node p, .node b { font-size: 12px; } .k3, .k4 { display: none; } .k1 { --x: 29% !important; --y: 15% !important; } .k2 { --x: 72% !important; --y: 32% !important; } .k0 { --x: 30% !important; --y: 53% !important; } .k5 { --x: 68% !important; --y: 81% !important; } .mapwrap > .note { position: relative; right: auto; bottom: auto; margin: -18px 0 0 40px; } .more { margin-top: 70px; }
   .two article + article { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
-  .foot { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding: 26px 14px; } .foot .mark { grid-column: 1 / -1; } footer { padding: 14px; }
+  .end { padding-inline: 22px; } .go .btn { flex: 1 1 100%; text-align: center; } .pour { width: 120px; margin-left: -60px; }
+  .foot { grid-template-columns: 1fr 1fr; gap: 28px 20px; } .foot .mark { grid-column: 1 / -1; }
 }
